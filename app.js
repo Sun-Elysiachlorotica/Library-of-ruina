@@ -2,11 +2,13 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const floors = ['全部楼层','微纳科技','自然科学','机械工程','机电控制','编程算法','产业研究','经济金融','历史人文','文学创作'];
-const sources = ['全部来源','海天学习','海天杂项'];
+const groups = [...new Set(catalog.map(b=>b.group))].sort((a,b)=>a-b);
+const groupNames = new Map(catalog.map(b=>[b.group,b.folder]));
 const modes = {all:'全部馆藏',recent:'阅读记录',saved:'我的收藏'};
 const inks = ['#dfb266','#3f9691','#536caa','#a66437','#515ba0','#66854d','#8c6834','#3a7862','#775187','#a1374b'];
 const tones = ['#e7ba74','#7bccbc','#92baf5','#efac73','#a3a9f6','#aaca84','#dfbc77','#84c8a5','#c4a1d9','#f2989f'];
 const icons = {
+  folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20',
   shelf:'M3 4h4v16H3zM10 4v16m3-15 4-1 4 15-4 1zM3 8h4m-4 8h4',
   bookmark:'M6 3h12v18l-6-4-6 4Z',
   history:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
@@ -72,8 +74,8 @@ function persist(){
 }
 const normalize = text => text.normalize('NFKC').toLowerCase();
 const title = b => normalize(b.t);
-const meta = b => normalize([b.t,b.k,b.d,floors[b.c],sources[b.s],b.p?'PDF':'网页'].join(' '));
-let mode='all',floor=0,source=0,page=1,index=null,indexRequest,toastTimer;
+const meta = b => normalize([b.t,b.k,b.d,floors[b.c],b.folder,b.p?'PDF':'网页'].join(' '));
+let mode='all',floor=0,group=0,page=1,index=null,indexRequest,toastTimer;
 function loadIndex(){
   if(!indexRequest) indexRequest=fetch('search.json').then(res=>res.json()).then(data=>{
     for(const b of catalog) data[b.id]=normalize(data[b.id]||'');
@@ -130,8 +132,7 @@ function render(){
   const q=$('query').value.trim(),words=q?normalize(q).split(/\s+/):[];
   const initial=mode==='all'?catalog:prefs[mode].map(id=>bookById.get(id));
   const hit=initial.filter(b=>words.every(w=>meta(b).includes(w)||index?.[b.id]?.includes(w)));
-  const set=hit.filter(b=>!source||source===b.s);
-  const items=set.filter(b=>!floor||floor===b.c);
+  const items=hit.filter(b=>(!floor||floor===b.c)&&(!group||b.group===group));
   const score=b=>words.reduce((s,w)=>s+(title(b).includes(w)?5:meta(b).includes(w)?1:0),0);
   switch($('sort').value){
     case 'name':items.sort((a,b)=>a.t.localeCompare(b.t,'zh-CN',{numeric:true}));break;
@@ -145,19 +146,14 @@ function render(){
   document.querySelectorAll('[data-floor]').forEach(el=>{
     const c=+el.dataset.floor;
     mark(el,c===floor);
-    el.querySelector('small').textContent=set.filter(b=>!c||b.c===c).length;
+    el.querySelector('small').textContent=hit.filter(b=>!c||b.c===c).length;
   });
-  document.querySelectorAll('[data-source]').forEach(el=>{
-    const s=+el.dataset.source;
-    mark(el,s===source);
-    const count=el.querySelector('small');
-    if(count)count.textContent=hit.filter(b=>(!floor||b.c===floor)&&(!s||s===b.s)).length;
-  });
-  $('label').textContent=q?'检索结果':mode!=='all'?modes[mode]:floor?floors[floor]:modes.all;
+  directory(q);
+  $('label').textContent=q?'检索结果':mode!=='all'?modes[mode]:group?'书目':floor?'本层书目':'全部书目';
   $('count').textContent=items.length+' 本';
-  $('status').innerHTML=[q?'“'+esc(q)+'”':'',mode!=='all'&&q?modes[mode]:'',floor&&(q||mode!=='all')?floors[floor]:'',source?sources[source]:'',
+  $('status').innerHTML=[q?'“'+esc(q)+'”':'',mode!=='all'&&q?modes[mode]:'',
     q&&!index?(index===false?'当前仅检索书目':'正在检索正文…'):'',
-    q||source||floor?'<button data-clear>清除筛选</button>':'',
+    q?'<button data-clear>清除搜索</button>':'',
     mode==='recent'&&initial.length?'<button data-forget>清空记录</button>':''
   ].filter(Boolean).map(s=>'<span>'+s+'</span>').join('');
   const pages=Math.ceil(items.length/12);
@@ -166,17 +162,58 @@ function render(){
   mark($('grid'),!prefs.rows);mark($('list'),!!prefs.rows);
   $('results').innerHTML=items.slice((page-1)*12,page*12).map(b=>card(b,words)).join('')||
     `<div class="empty"><h3>${initial.length?'没有匹配的馆藏':mode==='saved'?'尚未收藏书籍':'还没有阅读记录'}</h3>
-    <p>${initial.length?'换个关键词，或清除楼层与来源筛选。':mode==='saved'?'点击书籍右上角的书签，将它收入收藏。':'打开一本书，它就会出现在这里。'}</p><button data-mode="all">浏览全部馆藏</button></div>`;
+    <p>${initial.length?'换个关键词，或返回全部馆藏。':mode==='saved'?'点击书籍右上角的书签，将它收入收藏。':'打开一本书，它就会出现在这里。'}</p><button data-mode="all">浏览全部馆藏</button></div>`;
   document.querySelectorAll('[data-fav]').forEach(el=>markSaved(el,+el.dataset.fav));
   paginate(pages);
 }
 $('floors').innerHTML=floors.map((f,c)=>`<button class="floor" data-floor="${c}" style="--tone:${tones[c]}">${icon(c)}${f}<small></small></button>`).join('');
-for(const area of ['sources','mobileSources']){
-  $(area).innerHTML=sources.map((s,i)=>`<button data-source="${i}">${s}${area==='sources'?'<small></small>':''}</button>`).join('');
+function folderCard(c,g=0){
+  const n=catalog.filter(b=>g?b.group===g:b.c===c).length;
+  const label=g?groupNames.get(g):floors[c];
+  const sub=groups.filter(id=>Math.floor(id/100)===c).length;
+  const desc=(g?'':sub+' 个文件夹　·　')+n+' 本';
+  return `<button class="folder" style="--tone:${tones[c]};--ink:${inks[c]}" ${g?'data-group="'+g+'"':'data-open="'+c+'"'}>
+    <svg viewBox="0 0 80 65" aria-hidden="true">
+      <path d="M4 56V6h27l7 7h37v43Z" fill="var(--ink)" stroke="var(--tone)"/>
+      <path d="M10 41V14h57v27" fill="#99815c"/><path d="M14 41V17h57v24" fill="#e4c797"/>
+      <path d="M3 20h74l-4 40H7Z" fill="var(--ink)" stroke="var(--tone)"/>
+      <path d="M3 20h74l-4 40H7Z" fill="#100e12" opacity=".47"/>
+      <path d="M7 23h66l-3 34H10Z M40 22l19 18-19 18-19-18Z M13 40h8m38 0h8" fill="none" stroke="#efcd88" opacity=".85" stroke-width=".85"/>
+      <path transform="translate(30.4 30.4) scale(.8)" d="${icons[c]}" fill="none" stroke="#ffdf9b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <span><strong>${label}</strong><small>${desc}</small></span><em>›</em>
+  </button>`;
+}
+function directory(q){
+  const visible=mode==='all'&&!group&&!q;
+  $('directory').hidden=!visible;
+  $('trail').hidden=!floor;
+  $('trail').innerHTML=floor?`<button data-up="0">${modes[mode]}</button><span>›</span>${group?
+    `<button data-up="${floor}">${floors[floor]}</button><span>›</span><strong>${groupNames.get(group)}</strong>`:
+    `<strong>${floors[floor]}</strong>`}`:'';
+  $('query').placeholder=group?'在「'+groupNames.get(group)+'」中搜索…':floor?'在「'+floors[floor]+'」中搜索…':'搜索书名、主题或正文…';
+  if(!visible){$('folders').replaceChildren();return;}
+  $('dirTitle').textContent=floor?'主题文件夹':'馆藏目录';
+  $('folders').innerHTML=floor?
+    groups.filter(g=>Math.floor(g/100)===floor).map(g=>folderCard(floor,g)).join(''):
+    floors.slice(1).map((_,i)=>folderCard(i+1)).join('');
+}
+function showBooks(){ $('bookBar').scrollIntoView({block:'start'}); }
+$('toBooks').onclick=showBooks;
+$('toTop').onclick=e=>{e.preventDefault();window.scrollTo(0,0);};
+function updateLocation(){
+  const hash=group?'#folder-'+group:floor?'#floor-'+floor:'';
+  if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
+}
+function selectDirectory(c,g=0){
+  floor=c;group=g;updateLocation();refresh();goTop();
+  const active=$('floors').querySelector('.active');
+  if(active&&$('floors').scrollWidth>$('floors').clientWidth)
+    active.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function goTop(){ $('library').scrollIntoView({block:'start'}); }
 function clearFilters(){
-  floor=source=0;$('floors').scrollLeft=0;
+  floor=group=0;$('floors').scrollLeft=0;
   $('query').value='';$('sort').value='default';
 }
 function refresh(){page=1;render();}
@@ -204,11 +241,11 @@ document.addEventListener('click',e=>{
   const d=button.dataset;
   if(d.read){openBook(+d.read);return;}
   if(d.fav){toggle(+d.fav);return;}
-  if(d.page){page=+d.page;render();goTop();return;}
-  if(d.mode){mode=d.mode;clearFilters();}
-  else if(d.floor)floor=+d.floor;
-  else if(d.source)source=+d.source;
-  else if('clear' in d)clearFilters();
+  if(d.page){page=+d.page;render();showBooks();return;}
+  if(d.mode){mode=d.mode;clearFilters();updateLocation();}
+  else if(d.group){selectDirectory(Math.floor(+d.group/100),+d.group);return;}
+  else if(d.floor||d.open||d.up){selectDirectory(+(d.floor||d.open||d.up));return;}
+  else if('clear' in d)$('query').value='';
   else if('forget' in d){prefs.recent=[];persist();}
   else return;
   refresh();
@@ -256,7 +293,7 @@ async function show(b){
     if(!article)throw new Error();
     if(current!==b)return;
     paper.innerHTML=`<div class="inner"><div class="kicker">${floors[b.c]}　◆　${esc(b.k)}</div>
-      <h1>${esc(b.t)}</h1><div class="memo">${sources[b.s]}　·　约 ${b.n.toLocaleString('zh-CN')} 字</div></div>`;
+      <h1>${esc(b.t)}</h1><div class="memo">${b.folder}　·　约 ${b.n.toLocaleString('zh-CN')} 字</div></div>`;
     const content=paper.firstElementChild;
     const headings=[...article.querySelectorAll('h2')];
     if(headings.length>=3){
@@ -290,6 +327,14 @@ function route(){
     reader.close();current=null;paper.replaceChildren();
     document.title='海天的图书馆 · Library of Ruina';
     if(mode==='recent'||mode==='saved')render();
+  }
+  const match=location.hash.match(/^#(floor|folder)-(\d+)$/);
+  const id=Number(match?.[2]);
+  const g=match?.[1]==='folder'&&groupNames.has(id)?id:0;
+  const c=g?Math.floor(g/100):match?.[1]==='floor'&&floors[id]?id:0;
+  if(c!==floor||g!==group){
+    floor=c;group=g;refresh();goTop();
+    $('floors').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 }
 function openBook(id){

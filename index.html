@@ -6,8 +6,8 @@
 <meta name="description" content="海天的个人数字图书馆。按九个楼层浏览工程实验、科技产业研究、经济金融、人文与小说，检索正文，在线阅读。">
 <title>海天的图书馆 · Library of Ruina</title>
 <link rel="icon" href="assets/mark.svg"><link rel="preload" href="assets/archive.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script defer src="catalog.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=folders1">
+<script defer src="catalog.js?v=folders1"></script><script defer src="app.js?v=folders1"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -25,24 +25,27 @@
 <section class="wrap library" id="library">
 <aside><h2 class="sectionTitle"><i data-i="tower"></i>楼层索引</h2>
 <div id="floors"></div>
-<div class="asideFoot"><i data-i="diamond"></i> 馆藏来源</div><div id="sources"></div>
 </aside>
 <div class="core" id="core">
-<div class="bar"><h2 class="sectionTitle"><i data-i="open"></i><span id="label">全部馆藏</span><small id="count"></small></h2>
+<div id="trail" aria-label="当前位置"></div>
+<section id="directory" aria-label="文件夹">
+<div class="dirHead"><h2 class="sectionTitle"><i data-i="folder"></i><span id="dirTitle">馆藏目录</span></h2><button id="toBooks">浏览书目 ↓</button></div>
+<div id="folders"></div></section>
+<div class="bar" id="bookBar"><h2 class="sectionTitle"><i data-i="open"></i><span id="label">全部馆藏</span><small id="count"></small></h2>
 <div class="tools">
 <label class="sort"><i data-i="sort"></i><select id="sort" aria-label="馆藏排序"><option value="default">馆藏顺序</option><option value="name">书名排序</option><option value="long">篇幅从长到短</option><option value="short">篇幅从短到长</option></select><i data-i="down"></i></label>
 <button id="grid" aria-label="卡片视图" title="卡片视图"><i data-i="grid"></i></button><button id="list" aria-label="列表视图" title="列表视图"><i data-i="list"></i></button>
 </div></div>
-<div id="mobileSources"></div>
+
 <div id="status" aria-live="polite"></div>
 <div id="results"></div><div id="pages" aria-label="分页"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>海天藏书阁 · 个人学习与创作档案</span><a href="https://github.com/Sun-Elysiachlorotica" target="_blank" rel="noopener">@Sun-Elysiachlorotica ↗</a><button id="about">关于本馆</button><a href="#top" aria-label="回到页首">回到页首 ↑</a></div></footer>
+<footer><div class="wrap"><span>海天藏书阁 · 个人学习与创作档案</span><a href="https://github.com/Sun-Elysiachlorotica" target="_blank" rel="noopener">@Sun-Elysiachlorotica ↗</a><button id="about">关于本馆</button><a href="#top" id="toTop" aria-label="回到页首">回到页首 ↑</a></div></footer>
 <dialog id="reader" aria-label="阅读馆藏"><div class="readerBar"><button id="back"><i data-i="back"></i>返回</button><strong id="rTitle"></strong><button id="theme" title="切换纸张颜色" aria-label="切换纸张颜色"><i data-i="sun"></i></button><button id="smaller" aria-label="缩小字号">A−</button><button id="bigger" aria-label="放大字号">A+</button><button id="save" aria-label="收藏"></button><a id="download" download><i data-i="download"></i><span>下载</span></a></div>
 <div class="progress"></div><div id="paper" tabindex="0"></div></dialog>
 <dialog id="info"><button id="dismiss" aria-label="关闭"><i data-i="x"></i></button>
-<h2>关于本馆</h2><p>我是海天。这里收藏了我的课程笔记、实验记录、研究资料和创作。九个楼层按主题分区，书架上的每一本书都可打开阅读。</p>
+<h2>关于本馆</h2><p>我是海天。这里收藏了我的课程笔记、实验记录、研究资料和创作。九个楼层按主题分区，每层再按专题分成文件夹。书架上的每一本书都可打开阅读。</p>
 <p>部分资料取自课堂、公开文献或学习整理稿。网页版以正文为主，原稿中的部分图、公式和版式可能未保留。研究内容记录写作时的判断，仅供学习交流。</p>
 <p>收藏与阅读记录只保存在当前浏览器。按 / 可快速搜索，按 Esc 退出阅读。</p>
 <a href="https://github.com/Sun-Elysiachlorotica" target="_blank" rel="noopener">访问我的 GitHub ↗</a></dialog>
