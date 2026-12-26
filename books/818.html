@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工位改造网络计划</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>工位改造网络计划</h1><article><pre><code>clear; clc
+% 工作按 A 至 I 排列，节点按拓扑顺序编号
+a = [1 1 2 2 3 4 5 6 7];
+b = [2 3 4 5 5 6 6 7 8];
+D = [2 4 5 2 3 4 2 3 1];
+E = zeros(1,8);
+for j = 2:8
+    q = find(b==j);
+    E(j) = max(E(a(q))+D(q));
+end
+L = E;
+for i = 7:-1:1
+    q = find(a==i);
+    L(i) = min(L(b(q))-D(q));
+end
+ES = E(a); EF = ES+D;
+LF = L(b); LS = LF-D;
+TF = LS-ES; FF = E(b)-EF;
+id = 'ABCDEFGHI';
+fprintf('Job  ES  EF  LS  LF  TF  FF\n')
+for i = 1:length(D)
+    fprintf(' %c %4d%4d%4d%4d%4d%4d\n',id(i), ...
+        ES(i),EF(i),LS(i),LF(i),TF(i),FF(i))
+end
+fprintf('工期为 %d 天，关键工作为 %s\n',E(8),id(TF==0))
+</code></pre>
+</article></html>

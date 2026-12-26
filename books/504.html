@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOCVD 设备</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>MOCVD 设备</h1><article><blockquote>
+<p>MOCVD 不是「镀膜」，是外延。它把金属有机源和氢化物送到炽热衬底上，长出单晶层。</p>
+</blockquote>
+<h2>1. MOCVD 在做什么</h2>
+<p>MOCVD = Metal-Organic Chemical Vapor Deposition（金属有机化学气相沉积），也叫 OMVPE。它用于 III-V 族化合物半导体的外延：GaN、GaAs、InP、AlGaN、InGaN。LED、蓝光激光器、GaN 功率器件、5G 射频，核心材料基本都是 MOCVD 长出来的。</p>
+<p>与刻蚀相反，它是「加法」；与普通 CVD 不同，它长出的是跟衬底晶格对齐的单晶。</p>
+<p>需要区分：MOCVD 是<strong>连续生长</strong>，追求速度和均匀性；真正按原子层自限制的是 ALD（沉积）和 ALE（刻蚀），三者不是一回事。</p>
+<h2>2. 原理</h2>
+<p>原料分三类：</p>
+<ul>
+<li><strong>金属有机源</strong>：TMGa（三甲基镓）、TEGa、TMAl、TMIn、Cp₂Mg 等，装在鼓泡器里，由载气把饱和蒸气带出</li>
+<li><strong>氢化物</strong>：NH₃、AsH₃、PH₃，决定长氮化物、砷化物还是磷化物</li>
+<li><strong>载气</strong>：H₂ 或 N₂，负责输送和稀释</li>
+</ul>
+<p>过程：</p>
+<ol type="1">
+<li>鼓泡器/气瓶 → 质量流量计（MFC）→ 混气 → 反应腔</li>
+<li>金属有机分子在 700–1100°C 的衬底上方热解，释放出金属原子</li>
+<li>金属原子与 N/As/P 在表面反应、迁移、并入晶格</li>
+<li>副产物随气流排出</li>
+</ol>
+<p>以 GaN 为例：</p>
+<pre class="text"><code>Ga(CH₃)₃ + NH₃ → GaN + 3CH₄</code></pre>
+<p>关键参数：温度、压力、V/III 比、流量、衬底。</p>
+<h2>3. 一台 MOCVD 的五个子系统</h2>
+<ol type="1">
+<li><strong>源柜与气路</strong>：MO 鼓泡器、恒温浴、氢化物钢瓶、MFC、run/vent 切换阀组</li>
+<li><strong>反应腔</strong>：喷淋头/进气口、基座（susceptor）、旋转机构</li>
+<li><strong>加热与温控</strong>：射频感应、电阻加热或红外灯；石墨基座表面包 SiC；高温计测衬底温度</li>
+<li><strong>压力与尾气</strong>：真空泵、压力控制阀、尾气洗涤</li>
+<li><strong>原位监测</strong>：反射率、高温计、曲率测量</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDMwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNT0NWRCDorr7lpIfns7vnu5/npLrmhI8iPgogIDxzdHlsZT4KICAgIC5iZyB7IGZpbGw6ICNGN0Y3Rjg7IH0KICAgIC5mcmFtZSB7IGZpbGw6ICNGRkZGRkY7IHN0cm9rZTogI0Q0RDREODsgfQogICAgLnJlYWN0b3IgeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICMwRkRDNzg7IHN0cm9rZS13aWR0aDogMS41OyB9CiAgICAudGl0bGUgeyBmaWxsOiAjMTcxNzE3OyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDYwMDsgfQogICAgLmxhYmVsIHsgZmlsbDogIzE3MTcxNzsgZm9udC1mYW1pbHk6ICJTZWdvZSBVSSIsIlBpbmdGYW5nIFNDIiwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHg7IH0KICAgIC5zdHJvbmcgeyBmaWxsOiAjMTcxNzE3OyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJweDsgZm9udC13ZWlnaHQ6IDYwMDsgfQogICAgLm11dGVkIHsgZmlsbDogIzUyNTI1QjsgZm9udC1mYW1pbHk6ICJTZWdvZSBVSSIsIlBpbmdGYW5nIFNDIiwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHg7IH0KICAgIC5ncmVlbiB7IGZpbGw6ICMwMDREMjY7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAubW9ubyB7IGZpbGw6ICM1MjUyNUI7IGZvbnQtZmFtaWx5OiAiQ29uc29sYXMiLCJKZXRCcmFpbnMgTW9ubyIsbW9ub3NwYWNlOyBmb250LXNpemU6IDEzcHg7IH0KICAgIC53aXJlIHsgc3Ryb2tlOiAjQTFBMUFBOyBzdHJva2Utd2lkdGg6IDEuNTsgZmlsbDogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOyBzdHJva2UtbGluZWpvaW46IHJvdW5kOyB9CiAgICAuZ2FzIHsgc3Ryb2tlOiAjMEZEQzc4OyBzdHJva2Utd2lkdGg6IDEuODsgZmlsbDogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOyB9CiAgICAubGVhZGVyIHsgc3Ryb2tlOiAjQTFBMUFBOyBzdHJva2Utd2lkdGg6IDE7IGZpbGw6IG5vbmU7IHN0cm9rZS1kYXNoYXJyYXk6IDQgNDsgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJncmF5QXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTTEgMSBMNyA0IEwxIDcgWiIgZmlsbD0iI0ExQTFBQSIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJncmVlbkFycm93IiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwYXRoIGQ9Ik0xIDEgTDcgNCBMMSA3IFoiIGZpbGw9IiMwRkRDNzgiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPHJlY3QgY2xhc3M9ImJnIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQzMCIgcng9IjEyIi8+CiAgPHRleHQgeD0iMzAiIHk9IjM0IiBjbGFzcz0idGl0bGUiPk1PQ1ZEIOiuvuWkh++8mua6kOOAgeiFlOOAgeWwvuawlOS4ieS7tuS6izwvdGV4dD4KCiAgPHJlY3QgeD0iNDAiIHk9IjU2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjIwOCIgcng9IjEyIiBjbGFzcz0iZnJhbWUiLz4KICA8dGV4dCB4PSI1MiIgeT0iODAiIGNsYXNzPSJsYWJlbCIgZm9udC13ZWlnaHQ9IjYwMCI+5rqQ5p+cPC90ZXh0PgoKICA8cmVjdCB4PSI1MiIgeT0iOTIiIHdpZHRoPSIxMzYiIGhlaWdodD0iNDIiIHJ4PSI4IiBjbGFzcz0iZnJhbWUiLz4KICA8dGV4dCB4PSI2MiIgeT0iMTEwIiBjbGFzcz0ic3Ryb25nIj5NTyDpvJPms6Hlmag8L3RleHQ+CiAgPHRleHQgeD0iNjIiIHk9IjEyNiIgY2xhc3M9Im11dGVkIj5UTUdhIC8gVE1BbDwvdGV4dD4KCiAgPHJlY3QgeD0iNTIiIHk9IjE0NCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI0MiIgcng9IjgiIGNsYXNzPSJmcmFtZSIvPgogIDx0ZXh0IHg9IjYyIiB5PSIxNjIiIGNsYXNzPSJzdHJvbmciPuawouWMlueJqTwvdGV4dD4KICA8dGV4dCB4PSI2MiIgeT0iMTc4IiBjbGFzcz0ibXV0ZWQiPk5I4oKDIC8gQXNI4oKDPC90ZXh0PgoKICA8cmVjdCB4PSI1MiIgeT0iMTk2IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjQyIiByeD0iOCIgY2xhc3M9ImZyYW1lIi8+CiAgPHRleHQgeD0iNjIiIHk9IjIxNCIgY2xhc3M9InN0cm9uZyI+6L295rCUPC90ZXh0PgogIDx0ZXh0IHg9IjYyIiB5PSIyMzAiIGNsYXNzPSJtdXRlZCI+SOKCgiAvIE7igoI8L3RleHQ+CgogIDxwYXRoIGQ9Ik0yMDAgMTEzIEgyMzAiIGNsYXNzPSJ3aXJlIiBtYXJrZXItZW5kPSJ1cmwoI2dyYXlBcnJvdykiLz4KICA8cGF0aCBkPSJNMjAwIDE2NSBIMjMwIiBjbGFzcz0id2lyZSIgbWFya2VyLWVuZD0idXJsKCNncmF5QXJyb3cpIi8+CiAgPHBhdGggZD0iTTIwMCAyMTcgSDIzMCIgY2xhc3M9IndpcmUiIG1hcmtlci1lbmQ9InVybCgjZ3JheUFycm93KSIvPgoKICA8cmVjdCB4PSIyMzAiIHk9Ijk2IiB3aWR0aD0iOTAiIGhlaWdodD0iMTU0IiByeD0iMTAiIGNsYXNzPSJmcmFtZSIvPgogIDx0ZXh0IHg9IjI3NSIgeT0iMTMyIiBjbGFzcz0ic3Ryb25nIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NRkM8L3RleHQ+CiAgPHRleHQgeD0iMjc1IiB5PSIxNTIiIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5re35rCUIC8g5YiH5o2iPC90ZXh0PgogIDx0ZXh0IHg9IjI3NSIgeT0iMTcyIiBjbGFzcz0ibW9ubyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cnVuIC8gdmVudDwvdGV4dD4KICA8dGV4dCB4PSIyNzUiIHk9IjIwNCIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mjInphY3mlrnliIfmjaI8L3RleHQ+CgogIDxwYXRoIGQ9Ik0zMjAgMTczIEgzMzggVjkyIEgzNzUiIGNsYXNzPSJ3aXJlIiBtYXJrZXItZW5kPSJ1cmwoI2dyYXlBcnJvdykiLz4KCiAgPHJlY3QgeD0iMzUwIiB5PSI1NiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyNzQiIHJ4PSIxMiIgY2xhc3M9InJlYWN0b3IiLz4KICA8dGV4dCB4PSI0NzUiIHk9Ijc4IiBjbGFzcz0ibXV0ZWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWWt+a3i+WktDwvdGV4dD4KICA8cmVjdCB4PSIzNzUiIHk9Ijg0IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI0U0RTRFNyIgc3Ryb2tlPSIjQTFBMUFBIi8+CiAgPGNpcmNsZSBjeD0iMzkwIiBjeT0iOTIiIHI9IjEuNiIgZmlsbD0iI0ExQTFBQSIvPgogIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjkyIiByPSIxLjYiIGZpbGw9IiNBMUExQUEiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSI5MiIgcj0iMS42IiBmaWxsPSIjQTFBMUFBIi8+CiAgPGNpcmNsZSBjeD0iNDgwIiBjeT0iOTIiIHI9IjEuNiIgZmlsbD0iI0ExQTFBQSIvPgogIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjkyIiByPSIxLjYiIGZpbGw9IiNBMUExQUEiLz4KICA8Y2lyY2xlIGN4PSI1NDAiIGN5PSI5MiIgcj0iMS42IiBmaWxsPSIjQTFBMUFBIi8+CiAgPGNpcmNsZSBjeD0iNTYwIiBjeT0iOTIiIHI9IjEuNiIgZmlsbD0iI0ExQTFBQSIvPgoKICA8cGF0aCBkPSJNNDIwIDEwNCBWMjIwIiBjbGFzcz0iZ2FzIiBtYXJrZXItZW5kPSJ1cmwoI2dyZWVuQXJyb3cpIi8+CiAgPHBhdGggZD0iTTQ3NSAxMDQgVjIxNCIgY2xhc3M9ImdhcyIgbWFya2VyLWVuZD0idXJsKCNncmVlbkFycm93KSIvPgogIDxwYXRoIGQ9Ik01MzAgMTA0IFYyMjAiIGNsYXNzPSJnYXMiIG1hcmtlci1lbmQ9InVybCgjZ3JlZW5BcnJvdykiLz4KCiAgPHJlY3QgeD0iNDAwIiB5PSIyNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjRTRFNEU3IiBzdHJva2U9IiNBMUExQUEiLz4KICA8cmVjdCB4PSI0MzAiIHk9IjIzNCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjYiIGZpbGw9IiNBMUExQUEiLz4KICA8dGV4dCB4PSI0NzUiIHk9IjIzMCIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ooazlupU8L3RleHQ+CgogIDxyZWN0IHg9IjQxNSIgeT0iMjU4IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iI0VGRUZGMiIgc3Ryb2tlPSIjRDRENEQ4Ii8+CiAgPHRleHQgeD0iNDc1IiB5PSIyNjkiIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Yqg54OtPC90ZXh0PgoKICA8dGV4dCB4PSI0NzUiIHk9IjMwMCIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kvY7ljosgNTDigJM1MDAgVG9ycjwvdGV4dD4KCiAgPHBhdGggZD0iTTQ3NSAzMzAgVjM1OCIgY2xhc3M9IndpcmUiIG1hcmtlci1lbmQ9InVybCgjZ3JheUFycm93KSIvPgogIDxyZWN0IHg9IjM3MCIgeT0iMzU4IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjQwIiByeD0iOCIgY2xhc3M9ImZyYW1lIi8+CiAgPHRleHQgeD0iNDc1IiB5PSIzODMiIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+55yf56m65rO1ICsg5bC+5rCU5rSX5rakPC90ZXh0PgoKICA8cGF0aCBkPSJNNjAwIDE4MCBINjIwIiBjbGFzcz0ibGVhZGVyIi8+CiAgPHJlY3QgeD0iNjIwIiB5PSIxNTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjgiIGNsYXNzPSJmcmFtZSIvPgogIDx0ZXh0IHg9IjY1MCIgeT0iMTc0IiBjbGFzcz0ibXV0ZWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWOn+S9jTwvdGV4dD4KICA8dGV4dCB4PSI2NTAiIHk9IjE5MiIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nm5HmtYs8L3RleHQ+Cjwvc3ZnPgo=" alt="MOCVD 设备系统"></p>
+<h3>3.1 鼓泡器为什么重要</h3>
+<p>MO 源装在鼓泡器里，恒温浴控制温度；载气从底部鼓泡穿过，带出饱和蒸气。温度变一点，蒸气压就变，所以源温控制是 MOCVD 的命门之一。MFC 控制流量；run/vent 在切换时先走旁路，等流量稳定再进腔，避免异质界面处的组分瞬变。</p>
+<h2>4. 两种主流腔体</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>腔体</th>
+<th>气流</th>
+<th>均匀性手段</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行星式</td>
+<td>水平</td>
+<td>公转 + 自转托盘</td>
+<td>多片 LED 量产</td>
+</tr>
+<tr>
+<td>旋转盘式</td>
+<td>垂直喷淋</td>
+<td>高速旋转基座</td>
+<td>大尺寸、高均匀性</td>
+</tr>
+</tbody>
+</table>
+</div><p>早期还有水平式、桶式：结构简单，但气流沿程消耗，均匀性难做。今天以行星式和旋转盘式为主。</p>
+<h2>5. 工艺难点</h2>
+<ul>
+<li><strong>安全</strong>：AsH₃、PH₃ 剧毒，TMGa/TMAl 遇空气自燃，H₂ 易燃易爆</li>
+<li><strong>均匀性</strong>：温度差几度、流场偏一点，厚度和组分就不均；晶圆越大越难</li>
+<li><strong>寄生反应</strong>：TMGa 和 NH₃ 在气相里形成加合物（adduct），长成颗粒；Al 还有「记忆效应」</li>
+<li><strong>温度窗口窄</strong>：GaN 要 1000–1100°C，InGaN 量子阱却要 700–800°C，温度高了 In 就跑掉</li>
+<li><strong>掺杂激活</strong>：p-GaN 的 Mg 被 H 钝化，长完还要退火激活</li>
+</ul>
+<h2>6. 历史</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年代</th>
+<th>进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1968</td>
+<td>Rockwell 的 Harold Manasevit 用 TMGa + AsH₃ 长出 GaAs，MOCVD 诞生</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>GaAs/AlGaAs 激光器、太阳能电池推动 MOCVD 进入产线</td>
+</tr>
+<tr>
+<td>1989–1993</td>
+<td>Nichia 的 Shuji Nakamura 用双流 MOCVD 改善 GaN 均匀性，随后解决 p-GaN 激活，1993 年蓝光 LED 商业化</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>固态照明、GaN 功率器件；AIXTRON、Veeco 等把产能推到一次几十片</td>
+</tr>
+<tr>
+<td>2010s–2020s</td>
+<td>microLED、8 英寸 GaN-on-Si；中微（AMEC）等中国设备商进入 MOCVD 市场</td>
+</tr>
+</tbody>
+</table>
+</div><h2>7. 产业与分工</h2>
+<ul>
+<li><strong>设备商</strong>：AIXTRON、Veeco、AMEC（中微）、Taiyo Nippon Sanso、LPE 等</li>
+<li><strong>应用</strong>：LED、激光器、射频、功率、太阳能电池、microLED</li>
+</ul>
+<h2>8. 一句话总结</h2>
+<p>MOCVD 设备的核心，不是「一个高温炉子」，而是<strong>把几种危险气体精确、均匀、干净地送到一个炽热表面上方</strong>的一套系统。外延决定材料质量，光刻和刻蚀决定图形。</p>
+</article></html>

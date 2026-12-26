@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="CCP 腔体与鞘层示意">
+  <style>
+    .bg { fill: #F7F7F8; }
+    .frame { fill: #FFFFFF; stroke: #D4D4D8; }
+    .title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 600; }
+    .label { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .muted { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .green-label { fill: #004D26; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; font-weight: 600; }
+    .mono { fill: #171717; font-family: "Consolas","JetBrains Mono",monospace; font-size: 13px; }
+    .plate { fill: #E4E4E7; stroke: #A1A1AA; }
+    .plasma { fill: #E5FFF2; }
+    .sheath { fill: #FFFFFF; stroke: #0FDC78; stroke-width: 1.5; }
+    .wafer { fill: #D4D4D8; stroke: #A1A1AA; }
+    .wire { stroke: #A1A1AA; stroke-width: 1.5; fill: none; }
+    .ion { stroke: #0FDC78; stroke-width: 2; fill: none; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#0FDC78"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="720" height="400" rx="12"/>
+  <text x="30" y="34" class="title">CCP：平行板 + 鞘层加速</text>
+
+  <rect x="90" y="64" width="540" height="260" rx="12" class="frame"/>
+
+  <rect x="190" y="92" width="340" height="22" rx="4" class="plate"/>
+  <text x="360" y="107" class="muted" text-anchor="middle">上电极（RF）</text>
+
+  <rect x="150" y="114" width="420" height="140" class="plasma"/>
+  <text x="360" y="136" class="green-label" text-anchor="middle">等离子体（辉光区）</text>
+
+  <text x="230" y="164" class="green-label" text-anchor="middle">+</text>
+  <text x="300" y="192" class="green-label" text-anchor="middle">+</text>
+  <text x="430" y="156" class="green-label" text-anchor="middle">+</text>
+  <text x="500" y="200" class="green-label" text-anchor="middle">+</text>
+  <text x="265" y="214" class="muted" text-anchor="middle">−</text>
+  <text x="390" y="182" class="muted" text-anchor="middle">−</text>
+  <text x="540" y="224" class="muted" text-anchor="middle">−</text>
+
+  <rect x="170" y="230" width="380" height="32" rx="6" class="sheath"/>
+  <text x="190" y="251" class="green-label">鞘层：离子加速</text>
+
+  <path d="M350 180 V256" class="ion" marker-end="url(#arrow)"/>
+  <path d="M410 190 V256" class="ion" marker-end="url(#arrow)"/>
+  <path d="M470 180 V256" class="ion" marker-end="url(#arrow)"/>
+
+  <rect x="240" y="262" width="240" height="14" class="wafer"/>
+  <text x="360" y="273" class="muted" text-anchor="middle">晶圆</text>
+
+  <rect x="190" y="276" width="340" height="24" rx="4" class="plate"/>
+  <text x="360" y="293" class="muted" text-anchor="middle">下电极（偏压）</text>
+
+  <path d="M360 300 V332" class="wire"/>
+  <rect x="250" y="332" width="220" height="42" rx="8" class="frame"/>
+  <text x="360" y="358" class="mono" text-anchor="middle">RF 13.56 MHz</text>
+</svg>

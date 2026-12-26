@@ -1,0 +1,412 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扫描隧道显微学</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>扫描隧道显微学</h1><article><h2>Introduction to Scanning Tunneling Microscopy (3rd Ed.) 知识点摘要</h2>
+<p><strong>作者</strong>: C. Julian Chen (陈俊逸)<br>
+<strong>出版社</strong>: Oxford University Press<br>
+<strong>版本</strong>: 第三版（基于第二版修订）</p>
+<hr>
+<h2>全书概览</h2>
+<p>本书是STM领域的经典教材，由IBM研究部的前物理学家、STM设计的亲历者C. Julian Chen撰写。全书分为两大部分共15章，外加5个附录，系统覆盖了扫描隧道显微镜（STM）和原子力显微镜（AFM）的基本原理与仪器设计。</p>
+<ul>
+<li><strong>第一部分：原理（Principles）</strong>——第2至第8章，共7章，涵盖隧穿现象的物理基础、隧穿矩阵元、原子力、力与隧穿的关系、纳米尺度成像、原子尺度成像以及纳米力学效应。</li>
+<li><strong>第二部分：仪器（Instrumentation）</strong>——第9至第15章，共7章，涵盖压电扫描器、振动隔离、电子学与控制、机械设计、针尖处理、扫描隧道谱学以及原子力显微镜。</li>
+<li><strong>第1章：概述（Overview）</strong>——独立成章，提供全书的宏大图景。</li>
+<li><strong>附录A-E</strong>：Green函数、实球谐函数、球修正Bessel函数、平面群与不变函数、基础弹性理论。</li>
+</ul>
+<hr>
+<h2>第1章：概述（Overview）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>STM的基本结构</strong>：探针针尖（W或Pt-Ir合金）安装在压电驱动器（x、y、z三个互相垂直的压电换能器）上，通过粗调定位器和z压电将针尖与样品距离控制在亚纳米量级。</li>
+<li><strong>隧穿的基本概念</strong>：当针尖的电子波函数与样品表面波函数重叠时，施加偏压即可产生隧穿电流。隧穿电流对距离极其敏感，约每皮米（pm）变化2%。</li>
+<li><strong>半经典近似（Semiclassical approximation）</strong>：隧穿电导 G ∝ exp(-2κz)，κ = √(2mφ)/ħ，φ为功函数。</li>
+<li><strong>Landauer理论</strong>：隧穿电导 G = G₀ T，其中 G₀ = 2e²/h ≈ 77.5 μS 为电导量子，T为透射系数。</li>
+<li><strong>隧穿谱学（Tunneling spectroscopy）</strong>：通过改变偏压测量dI/dV，可获取样品局域电子态密度（LDOS）信息。</li>
+<li><strong>原子分辨率的起源</strong>：STM的原子分辨率来自于针尖尖端原子与样品表面原子之间部分共价键的形成与断裂，是一个量子力学共振过程。</li>
+<li><strong>AFM的基本原理</strong>：检测针尖与样品之间的原子力，通过悬臂梁（cantilever）的静态偏转或动态频率变化成像。</li>
+<li><strong>AFM中原子分辨率的起源</strong>：共价键合（covalent bonding）在AFM成像中起核心作用。</li>
+<li><strong>应用示例</strong>：催化研究（MoS₂纳米簇的加氢脱硫）、液-固界面原子尺度成像（电化学STM）、原子操控（atom manipulation）、DNA的AFM操控与成像。</li>
+<li><strong>偏压极性约定</strong>：针尖虚拟接地，样品电压V。V &gt; 0时电子从针尖占据态隧穿到样品空态；V &lt; 0时则相反。</li>
+</ol>
+<hr>
+<h2>第一部分：原理（Principles）</h2>
+<hr>
+<h2>第2章：隧穿现象（Tunneling Phenomenon）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>金属-绝缘体-金属（MIM）隧穿结</strong>：经典隧穿实验的基础构型。若两电极均为普通金属，隧穿谱应为无结构特征。</li>
+<li><strong>Bardeen隧穿理论</strong>：隧穿电流 I = (4πe/ħ) Σ |M_μν|² δ(E_ν - E_μ)，其中M_μν为隧穿矩阵元，δ函数保证了弹性隧穿条件。</li>
+<li><strong>一维隧穿矩阵元公式</strong>：M = (ħ²/2m) ∫ (ψ ∇χ* - χ* ∇ψ) · dS，是分离面上的面积分。</li>
+<li><strong>隧穿谱学（Tunneling spectroscopy）</strong>：通过测量dI/dV和d²I/dV²来获取电子态密度信息。</li>
+<li><strong>能量依赖的隧穿矩阵元</strong>：矩阵元随能量变化的特性影响谱学解释。</li>
+<li><strong>隧穿谱的不对称性</strong>：正负偏压下谱的不对称反映了针尖和样品DOS的能量分布差异。</li>
+<li><strong>三维Bardeen公式</strong>：G = 2π²e²G₀ |M_μν|² ρ_B(E_F) ρ_A(E_F)。</li>
+<li><strong>传递哈密顿量形式（Transfer-Hamiltonian formalism）</strong>：利用二次量子化和Green函数方法处理隧穿问题。</li>
+<li><strong>隧穿矩阵的矩阵形式</strong>：将整个系统的哈密顿量按能量本征值分块，自然引出"隧穿矩阵元"概念。</li>
+<li><strong>与Landauer理论的关系</strong>：定义透射系数 T = 2π²|M_μν|²ρ_Bρ_A，Bardeen公式可转化为Landauer形式。</li>
+</ol>
+<p><strong>重要公式：</strong></p>
+<ul>
+<li>隧穿电流：I = (4πe/ħ) Σ |M_μν|² δ(E_ν - E_μ)</li>
+<li>隧穿电导：G = 2π²e²G₀ |M_μν|² ρ_B(E_F) ρ_A(E_F)</li>
+<li>矩阵元：M_μν = (ħ²/2m) ∫_Σ (ψ_ν ∇χ*_μ - χ*_μ ∇ψ_ν) · dS</li>
+</ul>
+<hr>
+<h3>2.3 非弹性隧穿（Inelastic tunneling）</h3>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>IETS的发现</strong>：Jaklevic和Lambe（1966）在MIM结中含有分子时发现隧穿电子与分子振动模式的相互作用。</li>
+<li><strong>频率条件</strong>：在偏压 eV = ħω 处，隧穿电导G出现拐点，d²I/dV²出现尖峰。</li>
+<li><strong>同位素取代验证</strong>：通过同位素取代实验确认了峰的来源。</li>
+<li><strong>有限温度效应</strong>：温度展宽影响IETS谱的分辨率。</li>
+<li><strong>STM-IETS</strong>：将IETS技术推广到STM结，实现了单分子振动谱的观测。</li>
+</ol>
+<hr>
+<h3>2.4 自旋极化隧穿（Spin-polarized tunneling）</h3>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>一般形式</strong>：用二分量旋量（spinor）表示电子态，隧穿电导依赖于针尖和样品的自旋极化方向。</li>
+<li><strong>自旋阀效应（Spin-valve effect）</strong>：隧穿电导随针尖和样品磁化方向的相对取向变化。</li>
+<li><strong>实验观测</strong>：在磁性表面和薄膜上实现了原子尺度的磁畴成像。</li>
+</ol>
+<hr>
+<h2>第3章：隧穿矩阵元（Tunneling Matrix Elements）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>球谐函数展开</strong>：针尖波函数在真空区用球谐函数展开是自然选择。</li>
+<li><strong>针尖波函数的一般形式</strong>：在真空渐近区，波函数可用球修正Bessel函数k_l(κr)与球谐函数Y_lm的乘积表示。</li>
+<li><strong>针尖波函数作为Green函数</strong>：针尖波函数可视为带边界的Green函数。</li>
+<li><strong>导数规则（Derivative rule）——s波针尖态</strong>：M ∝ ψ(r₀)，即隧穿矩阵元正比于针尖曲率中心处的样品波函数值。</li>
+<li><strong>导数规则——p波、d波针尖态</strong>：M ∝ ∂ψ/∂x, ∂ψ/∂y, ∂ψ/∂z（p波），M ∝ ∂²ψ/∂x²等（d波）。</li>
+<li><strong>复数针尖态</strong>：实际针尖态是多种角动量分量的叠加。</li>
+<li><strong>导数规则的一般形式</strong>：对于任意针尖态，隧穿矩阵元等于样品波函数在针尖顶原子核处的相应角动量分量。</li>
+<li><strong>求和规则（Sum rule）</strong>：M = (ħ²/2m) × (4π/κ) Σ α_lm ψ_lm(r₀)。</li>
+<li><strong>直观解释</strong>：隧穿矩阵元本质上是针尖态与样品态在分离面上的重叠积分，其物理意义是Heisenberg共振能。</li>
+<li><strong>与AFM的关系</strong>：隧穿矩阵元同时也是共价键力的核心量，是连接STM和AFM的理论桥梁。</li>
+</ol>
+<p><strong>重要公式：</strong></p>
+<ul>
+<li>求和规则：M = (ħ²/2m) × (4π/κ) Σ α_lm ψ_lm(r₀)</li>
+<li>s波近似：M ∝ ψ(r₀)，即Tersoff-Hamann模型的基础</li>
+</ul>
+<hr>
+<h2>第4章：原子力（Atomic Forces）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>van der Waals力</strong>：普遍存在于原子、分子和固体之间，起源于量子力学零点能。</li>
+<li><strong>van der Waals状态方程</strong>：(P + a/V²)(V - b) = RT，其中a代表分子间吸引力，b代表分子体积。</li>
+<li><strong>van der Waals力的起源</strong>：London证明其为Heisenberg不确定性原理的一般结果，来源于瞬时偶极-偶极相互作用。</li>
+<li><strong>针尖-样品间的van der Waals力</strong>：可用Hamaker常数和几何因子描述。</li>
+<li><strong>硬核排斥（Hard-core repulsion）</strong>：当原子间距极小时，Pauli不相容原理导致的强排斥力。</li>
+<li><strong>离子键（Ionic bond）</strong>：正负离子间的静电Coulomb吸引力。</li>
+<li><strong>共价键——Heisenberg共振模型</strong>：两个相似量子系统间的共振导致能级分裂，形成成键态（能量降低）和反键态（能量升高）。</li>
+<li><strong>氢分子离子（H₂⁺）模型</strong>：最简单的共价键量子力学模型，对称态（gerade）能量更低，表示吸引力。</li>
+<li><strong>三种相互作用区间</strong>：长程van der Waals吸引区、中间共价键区、短程硬核排斥区。</li>
+<li><strong>修正Bardeen积分的计算</strong>：共价键共振能可通过修正的Bardeen面积分来定量计算。</li>
+</ol>
+<p><strong>重要公式：</strong></p>
+<ul>
+<li>Morse势：U(r) = U₀(e^{-2κ(r-r₀)} - 2e^{-κ(r-r₀)})</li>
+<li>共振能：E_± = E₀ ± M（M为隧穿矩阵元）</li>
+</ul>
+<hr>
+<h2>第5章：原子力与隧穿（Atomic Forces and Tunneling）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>等效原理（Principle of equivalence）</strong>：隧穿电导与共价键力之间存在普遍关系，两者均可通过Bardeen隧穿矩阵元表达。</li>
+<li><strong>双阱问题（Double-well problem）</strong>：两个耦合量子阱的能级分裂是共价键的物理本质。</li>
+<li><strong>传递哈密顿量的正则变换</strong>：通过正则变换将隧穿矩阵对角化，直观展示共振能。</li>
+<li><strong>金属针尖与金属样品</strong>：金属中费米能级附近的电子态参与隧穿和成键。</li>
+<li><strong>van der Waals力与共振能的区分</strong>：金属电极间的van der Waals力贡献和共振能贡献可独立分析。</li>
+<li><strong>可测量的推论</strong>：力与隧穿电导的关系可通过实验验证。</li>
+<li><strong>排斥力（Repulsive force）</strong>：极短距离下的硬核排斥力。</li>
+<li><strong>早期实验验证</strong>：Dürig等人的实验首次定量验证了力与隧穿电导的关系。</li>
+<li><strong>频率调制AFM（FM-AFM）实验</strong>：通过频移测量力梯度，验证了等效原理。</li>
+<li><strong>原子操控中的阈值电阻（Threshold resistance）</strong>：原子操控所需的力与隧穿电阻之间存在阈值关系。</li>
+</ol>
+<hr>
+<h2>第6章：纳米尺度成像（Nanometer-Scale Imaging）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>STM/AFM图像类型</strong>：灰度图（gray-scale）、等高线图（contour plot）、三维渲染图等。</li>
+<li><strong>Tersoff-Hamann模型</strong>：将针尖近似为结构less几何点，STM图像正比于针尖曲率中心处费米能级的LDOS等值面。</li>
+<li><strong>原始推导</strong>：基于s波针尖态假设，I ∝ ρ(r₀, E_F)。</li>
+<li><strong>表面重构的轮廓</strong>：模型成功预测了多种表面重构（如Au(111)-22×√3）的STM图像。</li>
+<li><strong>有限偏压推广</strong>：G(V) ∝ ρ_S(E_F + eV, r₀)，即动态隧穿电导正比于能量E_F+eV处的LDOS。</li>
+<li><strong>表面态（Surface states）</strong>：在固体表面存在的局域电子态，其能级在体态带隙中。</li>
+<li><strong>表面态的STM观测</strong>：台阶边缘或缺陷处的散射波形成驻波图案，可直接在实空间观测。</li>
+<li><strong>贵金属表面态</strong>：Au(111)、Cu(111)、Ag(111)等表面存在Shockley型表面态，有效质量m* ≈ 0.28 m_e。</li>
+<li><strong>异质表面（Heterogeneous surfaces）</strong>：不同化学组分区域的STM成像对比。</li>
+<li><strong>Tersoff-Hamann模型的局限性</strong>：无法解释金属表面的原子分辨率，因为金属表面费米能级LDOS的起伏远小于实际观测到的起伏。</li>
+</ol>
+<hr>
+<h2>第7章：原子尺度成像（Atomic-Scale Imaging）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>原子分辨率的普遍性</strong>：在大量金属表面（Au、Al、Cu、Pt、Ru、Ni等）低Miller指数面上均观察到原子分辨率。</li>
+<li><strong>起伏反演（Corrugation inversion）</strong>：m ≠ 0的针尖态（如d_{xz}、d_{yz}）会导致STM图像中原子位置呈现为凹陷而非凸起。</li>
+<li><strong>针尖态依赖性</strong>：STM图像强烈依赖于针尖顶端原子的电子态类型（s、p_z、d_{3z²-r²}等）。</li>
+<li><strong>起伏的距离依赖性</strong>：起伏幅度随针尖-样品距离呈指数衰减。</li>
+<li><strong>针尖态的锐度（Sharpness）</strong>：d_{3z²-r²}态比s态更局域，能产生更大起伏。</li>
+<li><strong>相位效应（Phase effect）</strong>：不同针尖态的波函数相位差异导致不同的成像特征。</li>
+<li><strong>互易原理（Reciprocity principle）</strong>：针尖和样品的角色可以互换，STM图像可视为样品态的针尖探测或针尖态的样品探测。</li>
+<li><strong>独立轨道近似（Independent-orbital approximation）</strong>：将每个表面原子的贡献独立相加，简化图像计算。</li>
+<li><strong>第一性原理研究</strong>：W团簇作为STM针尖模型、过渡金属锥形针尖、W基底上吸附过渡金属原子的DFT研究。</li>
+<li><strong>表面原子的化学识别</strong>：通过比较不同偏压下的图像和谱学特征，可识别不同化学种类的表面原子。</li>
+</ol>
+<p><strong>实验事实：</strong></p>
+<ul>
+<li>金属表面的原子起伏幅度比Tersoff-Hamann模型预测大1-2个数量级</li>
+<li>在单次扫描中针尖态常发生自发变化，导致图像半幅截然不同</li>
+</ul>
+<hr>
+<h3>7.6 自旋极化STM（Spin-polarized STM）</h3>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>独立轨道近似下的SP-STM理论</strong>：每个表面原子的隧穿电导 G_n = π²G₀|M_n0|²(ρ_T ρ_n + m_T m_n cos θ_n)。</li>
+<li><strong>针尖极化参数</strong>：P_T = m_T/ρ_T，表征针尖自旋极化的程度。</li>
+<li><strong>表面原子极化方向</strong>：各表面原子的自旋极化方向e_n可各不相同。</li>
+<li><strong>空间分辨能力</strong>：SP-STM可实现原子尺度的磁结构成像。</li>
+<li><strong>应用</strong>：反铁磁晶体Mn₃N₂、纳米Co岛、Dy薄膜的磁畴成像。</li>
+</ol>
+<hr>
+<h2>第8章：纳米力学效应（Nanomechanical Effects）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>针尖-样品结的力学稳定性</strong>：吸引力（约几个nN）在极小的接触面积（&lt; 1 nm²）下可产生高应力。</li>
+<li><strong>力学稳定性条件</strong>：引入无量纲参数γ，当γ较大时出现"跳触"（jump to contact）和滞后现象。</li>
+<li><strong>软表面（石墨等）</strong>：γ ≈ 1.5，出现跳触；硬表面（金属）：γ ≈ 0.3，稳定性良好。</li>
+<li><strong>弛豫与表观G-z关系</strong>：力学弛豫导致实测G-z曲线偏离纯指数关系。</li>
+<li><strong>力对观测起伏的影响</strong>：软表面上力放大表观起伏；硬表面上力减小表观起伏。</li>
+<li><strong>Pethica机制</strong>：纳米尺度接触力学的一种解释模型。</li>
+<li><strong>表观势垒高度测量</strong>：通过z压电调制（锁相放大器）测量表观隧穿势垒高度，可定量确定力和形变。</li>
+<li><strong>单分子力学性质</strong>：用STM研究单个分子的力学性质。</li>
+<li><strong>第一性原理模拟</strong>：Di Ventra和Pantelides（1999）首次对针尖-样品组合系统进行了全ab initio DFT计算。</li>
+<li><strong>针尖刚度</strong>：对bcc金属（W、Mo、Cr）锥形针尖，刚度kT ≈ 12aE/π²，典型值100-150 N/m。</li>
+</ol>
+<hr>
+<h2>第二部分：仪器（Instrumentation）</h2>
+<hr>
+<h2>第9章：压电扫描器（Piezoelectric Scanner）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>压电效应（Piezoelectric effect）</strong>：居里兄弟于1880年发现，应力产生电荷。</li>
+<li><strong>逆压电效应</strong>：施加电场产生应变，是STM中压电驱动的基础。</li>
+<li><strong>石英（Quartz）</strong>：最重要的压电单晶，具有x（电轴）、y（机械轴）、z（光轴）三个不同轴。</li>
+<li><strong>PZT陶瓷（Lead Zirconate Titanate）</strong>：锆钛酸铅陶瓷，机电耦合系数k = 0.5-0.7，是STM中最常用的压电材料。</li>
+<li><strong>PZT的老化</strong>：压电性随时间对数衰减，k(t) = k(0)(1 + δ log₁₀ t)。</li>
+<li><strong>三角架扫描器（Tripod scanner）</strong>：三个独立的压电棒分别驱动x、y、z方向。</li>
+<li><strong>双压电晶片（Bimorph）</strong>：两片压电材料粘合，一片膨胀一片收缩产生弯曲，类似双金属温度计。</li>
+<li><strong>管状扫描器（Tube scanner）</strong>：最广泛使用的STM压电驱动器，一个压电管提供x、y、z三维运动。</li>
+<li><strong>管状扫描器的偏转公式</strong>：Δx = (√2 d₃₁ L²)/(π D h) V。</li>
+<li><strong>共振频率</strong>：最低共振频率由声速c = √(Y/ρ)决定，限制扫描速度。</li>
+</ol>
+<p><strong>关键材料参数：</strong></p>
+<ul>
+<li>PZT-5H: d₃₁ = -262 pm/V, d₃₃ = 583 pm/V</li>
+<li>PZT-7A: d₃₁ = -60 pm/V, d₃₃ = 150 pm/V</li>
+</ul>
+<hr>
+<h2>第10章：振动隔离（Vibration Isolation）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>基本要求</strong>：STM图像起伏约10 pm，外部振动必须降到1 pm以下。</li>
+<li><strong>单自由度振动系统</strong>：质量M通过弹簧k和阻尼c连接到框架，自然频率ω₀ = √(k/M)。</li>
+<li><strong>传递函数</strong>：T(ω) = ω₀²/(ω₀² - ω² + 2iγω)，低频区T≈1，高频区T≈ω₀²/ω²。</li>
+<li><strong>阻尼与Q因子</strong>：Q = ω₀/2γ，Q越大振动衰减越慢。</li>
+<li><strong>环境振动测量</strong>：通过加速度计或地震仪测量建筑振动频谱。</li>
+<li><strong>基础隔振</strong>：将整个STM系统放置在隔振基础上。</li>
+<li><strong>STM的振动免疫性</strong>：STM本身的刚性决定外部振动对针尖-样品距离变化的影响。闭框设计优于开框设计。</li>
+<li><strong>悬挂弹簧系统</strong>：两级弹簧系统提供约120 dB的隔振。自然频率f₀ = (1/2π)√(g/ΔL) ≈ 5/√ΔL。</li>
+<li><strong>弹簧的选择</strong>：预加载拉伸弹簧可在较小的总长度下实现低共振频率。</li>
+<li><strong>涡流阻尼器（Eddy-current damper）</strong>：导体在磁场中运动产生涡流，提供非接触式阻尼。</li>
+</ol>
+<p><strong>设计原则：</strong></p>
+<ul>
+<li>令STM的f_S ∼ 2 kHz，隔振系统f_I ∼ 2 Hz，中间频率区传递函数为常数约10⁻⁶（-120 dB）</li>
+<li>STM的刚性是最重要的隔振因素</li>
+</ul>
+<hr>
+<h2>第11章：电子学与控制（Electronics and Control）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>电流放大器（Current amplifier）</strong>：将pA-nA级隧穿电流转换为可测量的电压信号。</li>
+<li><strong>Johnson噪声和散粒噪声（Shot noise）</strong>：隧穿电流的基本噪声源，限制信噪比。</li>
+<li><strong>频率响应</strong>：电流放大器的带宽决定了STM的扫描速度上限。</li>
+<li><strong>麦克风效应（Microphone effect）</strong>：电缆和元件的机械振动产生寄生电信号。</li>
+<li><strong>对数放大器（Logarithmic amplifier）</strong>：将指数依赖的隧穿电流转换为线性信号，便于反馈控制。</li>
+<li><strong>反馈电路</strong>：误差信号e = -2κ K_V [z_T - z(x)]，经放大后驱动z压电。</li>
+<li><strong>开环增益</strong>：G = 2κ K_V K_F K_Z，典型值10²-10⁴。</li>
+<li><strong>稳态响应</strong>：z_T = [G/(1+G)] z(x)，闭环增益接近1；G越大，针尖越精确跟随等流面。</li>
+<li><strong>瞬态响应</strong>：通过RC补偿网络优化反馈的瞬态行为，使用Laplace变换分析。</li>
+<li><strong>计算机接口</strong>：D/A转换器（12位，步长约0.03 nm）、A/D转换器（16位，步长约0.6 pm）实现数字化控制。</li>
+</ol>
+<hr>
+<h2>第12章：机械设计（Mechanical Design）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>粗调定位器的重要性</strong>：粗调定位器使针尖-样品相对位置以超过压电驱动器范围的步长移动。</li>
+<li><strong>虱子（The louse）</strong>：第一种成功的UHV STM压电步进器，由压电板和三个静电夹持脚组成，每步6个子步骤。</li>
+<li><strong>口袋型STM（Pocket-size STM）</strong>：尺寸10×6×4 cm³，可装入UHV SEM腔体，早期许多精彩图像由此获得。</li>
+<li><strong>单管STM（Single-tube STM）</strong>：结构简单紧凑的设计。</li>
+<li><strong>Besocke型STM（The beetle）</strong>：利用斜坡和惯性滑动的步进设计。</li>
+<li><strong>步行者（The walker）</strong>：利用剪切压电的步进机制。</li>
+<li><strong>袋鼠（The kangaroo）</strong>：惯性驱动的步进器。</li>
+<li><strong>尺蠖（The Inchworm）</strong>：商用压电步进马达，利用夹持-释放-步进序列。</li>
+<li><strong>火柴（The match）</strong>：另一种简约的STM设计。</li>
+<li><strong>设计原则</strong>：刚性最大化、结构紧凑、对称设计以减小热漂移。</li>
+</ol>
+<hr>
+<h2>第13章：针尖处理（Tip Treatment）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>针尖的重要性</strong>：Binnig和Rohrer从一开始就认识到针尖处理对STM分辨率的关键作用。</li>
+<li><strong>电化学腐蚀（Electrochemical etching）</strong>：制备W针尖的标准方法，但刚腐蚀完的针尖通常不能立即提供原子分辨率。</li>
+<li><strong>退火（Annealing）</strong>：在真空中加热去除针尖表面的氧化层和污染物。</li>
+<li><strong>场蒸发与可控沉积（Field evaporation）</strong>：在高电场下原子从针尖表面蒸发，使针尖尖锐化。</li>
+<li><strong>场退火（Annealing with a field）</strong>：同时加热和施加电场，可制备极尖锐的针尖。</li>
+<li><strong>原子金属离子发射（Atomic metallic ion emission）</strong>：制备单原子针尖的方法。</li>
+<li><strong>场辅助氮气反应（Field-assisted reaction with nitrogen）</strong>：用氮气处理W针尖提高稳定性。</li>
+<li><strong>原位处理</strong>：高场处理、可控碰撞（轻触样品表面后针尖往往变得更尖锐）。</li>
+<li><strong>自旋极化STM针尖</strong>：涂覆铁磁材料（如Fe、Co）或反铁磁材料（如Cr），或与磁性表面可控碰撞。</li>
+<li><strong>电化学STM针尖</strong>：除尖端外全部绝缘（如用Apiezon蜡或玻璃包覆），仅暴露极小的尖端区域。</li>
+</ol>
+<p><strong>有趣的事实：</strong></p>
+<ul>
+<li>即使SEM/TEM显示完美光滑的针尖，通常也不能立即提供原子分辨率</li>
+<li>原子分辨率可能自发出现，或通过反复扫描和隧穿意外的时长后出现</li>
+<li>撞坏的针尖往往能自发恢复</li>
+</ul>
+<hr>
+<h2>第14章：扫描隧道谱学（Scanning Tunneling Spectroscopy）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>STS的基本原理</strong>：中断反馈回路保持隧穿间隙恒定，施加电压斜坡，记录I-V曲线。</li>
+<li><strong>STS电子学</strong>：使用FET输入运算放大器和簧片继电器（reed relay）作为采样保持电路，保持时间达数秒。</li>
+<li><strong>观测谱的性质</strong>：STS谱是针尖DOS和样品DOS的卷积。</li>
+<li><strong>针尖处理对谱学的重要性</strong>：谱学测量需要具有平坦DOS特征的针尖。</li>
+<li><strong>Feenstra参数</strong>：归一化微分电导(dI/dV)/(I/V)，可消除针尖-样品距离的指数依赖，更好地反映DOS特征。</li>
+<li><strong>针尖DOS的确定</strong>：通过测量已知DOS的标准样品（如Au(111)）来反推针尖DOS。</li>
+<li><strong>原位方法</strong>：在同一实验中通过谱学特征推断针尖DOS。</li>
+<li><strong>非原位方法</strong>：预先用场离子显微镜（FIM）或场发射显微镜（FEM）表征针尖。</li>
+<li><strong>非弹性扫描隧道谱学（STM-IETS）</strong>：在STM结中观测单个分子的振动模式，推动单分子化学达到新水平。</li>
+<li><strong>有限调制电压效应</strong>：锁相放大器的调制电压展宽导致谱学特征的分辨率下降。</li>
+</ol>
+<hr>
+<h2>第15章：原子力显微镜（Atomic Force Microscopy）</h2>
+<p><strong>核心知识点：</strong></p>
+<ol type="1">
+<li><strong>AFM的发明</strong>：Binnig、Quate和Gerber（1986）基于STM实验中观察到的原子力效应创建了AFM。</li>
+<li><strong>静态模式与动态模式</strong>：静态模式直接检测悬臂梁偏转；动态模式使悬臂梁在其共振频率附近振荡，检测力对振幅/频率/相位的影响。</li>
+<li><strong>悬臂梁（Cantilever）</strong>：基本要求是低弹性常数（&lt; 1 N/m）和高共振频率（&gt; 10 kHz）。</li>
+<li><strong>悬臂梁制造</strong>：通常用微加工技术从Si或Si₃N₄制造。</li>
+<li><strong>光偏转检测（Optical beam deflection）</strong>：激光束照射悬臂梁背面，通过四象限光电探测器检测偏转。</li>
+<li><strong>光学干涉检测（Optical interferometry）</strong>：利用干涉原理检测悬臂梁位移，灵敏度更高。</li>
+<li><strong>轻敲模式（Tapping-mode AFM）</strong>：在空气中或液体中操作的主流模式，减少针尖磨损和样品损伤。</li>
+<li><strong>液体中的声学驱动</strong>：在液体环境中使用压电元件驱动悬臂梁振荡。</li>
+<li><strong>非接触AFM（Non-contact AFM）</strong>：在吸引力区间操作，频率调制模式（FM-AFM）实现真正的原子分辨率。</li>
+<li><strong>频率调制AFM</strong>：小振幅近似下频移Δf ∝ ⟨k_ts⟩/2k（平均力梯度除以悬臂刚度）；大振幅情况需用振动展开处理。</li>
+</ol>
+<p><strong>重要概念：</strong></p>
+<ul>
+<li>频率调制（FM）模式利用频率偏移作为反馈信号</li>
+<li>二阶谐波信号可提供额外的力信息</li>
+<li>平均隧穿电流在振荡针尖上的表达式</li>
+</ul>
+<hr>
+<h2>附录（Appendices）</h2>
+<ul>
+<li><strong>附录A：Green函数</strong>——用于处理量子隧穿问题的数学工具。</li>
+<li><strong>附录B：实球谐函数</strong>——在没有磁场的系统中描述角动量态的自然基底。</li>
+<li><strong>附录C：球修正Bessel函数</strong>——描述真空区电子波函数衰减的数学函数。</li>
+<li><strong>附录D：平面群与不变函数</strong>——二维周期结构的对称性分析和不变函数构造。</li>
+<li><strong>附录E：基础弹性理论</strong>——应力应变、梁的小挠度、梁的振动、扭转、螺旋弹簧、接触应力的Hertz公式。</li>
+</ul>
+<hr>
+<h2>全书最重要的公式和原理</h2>
+<h3>隧穿电导的基本公式</h3>
+<p>[ G = G_0 e^{-2\kappa z}, \quad \kappa = \frac{\sqrt{2m\phi}}{\hbar}, \quad G_0 = \frac{2e^2}{h} \approx 77.5\ \mu\text{S} ]</p>
+<h3>Bardeen隧穿公式</h3>
+<p>[ I = \frac{4\pi e}{\hbar} \sum_{\mu,\nu} |M_{\mu\nu}|^2 \delta(E_\nu - E_\mu) ]</p>
+<h3>隧穿矩阵元</h3>
+<p>[ M_{\mu\nu} = \frac{\hbar^2}{2m} \int_\Sigma (\psi_\nu \nabla\chi^<em>_\mu - \chi^\mu \nabla\psi</em>\nu) \cdot d\mathbf{S} ]</p>
+<h3>Tersoff-Hamann模型（s波针尖）</h3>
+<p>[ I \propto \rho(\mathbf{r}<em>0, E_F) = \sum</em>\nu |\psi_\nu(\mathbf{r}<em>0)|^2 \delta(E</em>\nu - E_F) ]</p>
+<h3>导数规则（Derivative rule）</h3>
+<p>[ M \propto \frac{\partial^{l}}{\partial x^{a}\partial y^{b}\partial z^{c}} \psi(\mathbf{r}_0), \quad a+b+c = l ]</p>
+<h3>共振能（共价键能）</h3>
+<p>[ E_{\pm} = E_0 \pm M ]</p>
+<h3>自旋极化STM电导</h3>
+<p>[ G_n = \pi^2 G_0 |M_{n0}|^2 (\rho_T \rho_n + m_T m_n \cos\theta_n) ]</p>
+<h3>力与隧穿的等效关系</h3>
+<p>[ F \propto \frac{\partial M}{\partial z}, \quad G \propto |M|^2 ]</p>
+<hr>
+<h2>涉及的实验技术</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>恒流模式STM成像</td>
+<td>反馈控制z压电使隧穿电流恒定，z电压代表形貌</td>
+</tr>
+<tr>
+<td>恒高模式STM成像</td>
+<td>固定z，直接记录隧穿电流变化</td>
+</tr>
+<tr>
+<td>扫描隧道谱学（STS）</td>
+<td>测量I-V和dI/dV-V曲线，获取局域电子态密度</td>
+</tr>
+<tr>
+<td>非弹性隧穿谱学（STM-IETS）</td>
+<td>观测单分子振动模式，d²I/dV²峰</td>
+</tr>
+<tr>
+<td>自旋极化STM（SP-STM）</td>
+<td>用磁性针尖成像磁畴和自旋结构</td>
+</tr>
+<tr>
+<td>静态AFM（接触模式）</td>
+<td>检测悬臂梁静态偏转</td>
+</tr>
+<tr>
+<td>轻敲模式AFM（Tapping-mode）</td>
+<td>悬臂梁大振幅振荡，间歇接触</td>
+</tr>
+<tr>
+<td>频率调制AFM（FM-AFM/NC-AFM）</td>
+<td>检测频移，实现真正原子分辨率</td>
+</tr>
+<tr>
+<td>电化学STM</td>
+<td>在液体电解质中操作，研究液-固界面</td>
+</tr>
+<tr>
+<td>原子操控</td>
+<td>利用STM针尖移动、放置单个原子/分子</td>
+</tr>
+<tr>
+<td>表观势垒高度测量</td>
+<td>通过z调制测量dI/dz，获取局域功函数</td>
+</tr>
+<tr>
+<td>场离子显微镜（FIM）</td>
+<td>针尖表征，原子级分辨率成像针尖结构</td>
+</tr>
+<tr>
+<td>场蒸发</td>
+<td>高电场下原子蒸发，制备尖锐针尖</td>
+</tr>
+<tr>
+<td>电化学腐蚀</td>
+<td>制备W针尖的标准方法</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<p><em>本摘要基于C. Julian Chen "Introduction to Scanning Tunneling Microscopy" 第三版（Oxford University Press）的已提取页面文本整理而成。</em></p>
+</article></html>

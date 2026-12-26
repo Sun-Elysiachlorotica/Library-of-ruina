@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>波动率计算</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>波动率计算</h1><article><pre><code>import numpy as np
+from scipy.stats import norm
+
+def black_scholes(S: float, K: float, T: float, r: float, sigma: float, option_type: str = "call") -&gt; float:
+    """
+    Black-Scholes 期权定价公式
+    :param S: 标的资产现价
+    :param K: 行权价
+    :param T: 到期时间（年化，如1年=1，3个月=0.25）
+    :param r: 无风险利率（年化，如5%=0.05）
+    :param sigma: 波动率（年化，如20%=0.2）
+    :param option_type: 期权类型，call(看涨)/put(看跌)
+    :return: 期权理论价格
+    """
+    # 处理到期时间为0的边界情况
+    if T &lt;= 0:
+        if option_type == "call":
+            return max(S - K, 0.0)
+        else:
+            return max(K - S, 0.0)
+
+    # BS公式核心参数
+    d1 = (np.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * np.sqrt(T))
+    d2 = d1 - sigma * np.sqrt(T)
+
+    if option_type == "call":
+        price = S * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2)
+    elif option_type == "put":
+        price = K * np.exp(-r * T) * norm.cdf(-d2) - S * norm.cdf(-d1)
+    else:
+        raise ValueError("期权类型必须是call或put")
+    return price
+
+def vega(S: float, K: float, T: float, r: float, sigma: float) -&gt; float:
+    """
+    计算期权的Vega值（价格对波动率的导数，牛顿迭代必需）
+    """
+    if T &lt;= 0:
+        return 0.0
+    d1 = (np.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * np.sqrt(T))
+    v = S * norm.pdf(d1) * np.sqrt(T)
+    return v
+
+def implied_volatility(
+    market_price: float,
+    S: float,
+    K: float,
+    T: float,
+    r: float,
+    option_type: str = "call",
+    initial_guess: float = 0.2,
+    tol: float = 1e-5,
+    max_iter: int = 100
+) -&gt; float:
+    """
+    牛顿迭代法计算隐含波动率
+    :param market_price: 期权市场实际价格
+    :param initial_guess: 波动率初始猜测值（默认20%）
+    :param tol: 收敛阈值（价格误差小于该值停止迭代）
+    :param max_iter: 最大迭代次数（防止死循环）
+    :return: 年化隐含波动率
+    """
+    # 边界校验：市场价格低于内在价值（无套利区间），无有效波动率
+    intrinsic = max(S - K, 0) if option_type == "call" else max(K - S, 0)
+    if market_price &lt; intrinsic - tol:
+        return np.nan  # 无效价格，返回空值
+
+    sigma = initial_guess
+    for _ in range(max_iter):
+        # 计算当前波动率下的理论价格
+        bs_price = black_scholes(S, K, T, r, sigma, option_type)
+        # 价格误差
+        price_diff = bs_price - market_price
+        # 达到收敛条件，退出迭代
+        if abs(price_diff) &lt; tol:
+            return sigma
+        # 计算Vega，避免除零错误
+        v = vega(S, K, T, r, sigma)
+        if v &lt; 1e-6:
+            return np.nan
+        # 牛顿法更新波动率
+        sigma -= price_diff / v
+        # 波动率不能为负，边界修正
+        sigma = max(sigma, 1e-5)
+
+    # 迭代次数耗尽仍未收敛
+    return np.nan
+# 输入参数
+market_price = 0.0291  # 期权市场价格
+S = 4.749               # 标的现价
+K = 5               # 行权价
+T = 0.5                 # 0.5年到期
+r = 0.0117              # 无风险利率1.17%
+option_type = "call"  # 看涨期权
+
+# 计算隐含波动率
+iv = implied_volatility(market_price, S, K, T, r, option_type)
+print(f"隐含波动率（年化）: {iv:.2%}")</code></pre>
+</article></html>

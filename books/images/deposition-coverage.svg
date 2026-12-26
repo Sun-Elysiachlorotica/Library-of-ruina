@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="PVD、CVD、ALD 在深槽中的覆盖对比">
+  <style>
+    .bg { fill: #F7F7F8; }
+    .panel { fill: #FFFFFF; stroke: #D4D4D8; }
+    .panel-green { fill: #FFFFFF; stroke: #0FDC78; stroke-width: 1.5; }
+    .title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 600; }
+    .panel-title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 14px; font-weight: 600; }
+    .muted { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .green { fill: #004D26; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; font-weight: 600; }
+    .film { fill: #E5FFF2; stroke: #0FDC78; stroke-width: 1; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#EFEFF2"/>
+      <path d="M0 7 L7 0" stroke="#D4D4D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect class="bg" width="720" height="320" rx="12"/>
+  <text x="30" y="34" class="title">同一条深槽，三种沉积方式的覆盖结果</text>
+
+  <rect x="40" y="52" width="200" height="200" rx="12" class="panel"/>
+  <text x="140" y="78" class="panel-title" text-anchor="middle">① PVD 溅射</text>
+  <rect x="56" y="200" width="168" height="26" fill="#171717" fill-opacity="0.08" stroke="#D4D4D8"/>
+  <rect x="56" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <rect x="160" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <rect x="56" y="110" width="64" height="5" class="film"/>
+  <rect x="160" y="110" width="64" height="5" class="film"/>
+  <polygon points="120,110 136,110 128,122 120,122" class="film"/>
+  <polygon points="144,110 160,110 160,122 152,122" class="film"/>
+  <rect x="120" y="122" width="4" height="68" class="film"/>
+  <rect x="156" y="122" width="4" height="68" class="film"/>
+  <rect x="124" y="194" width="12" height="5" class="film"/>
+  <rect x="144" y="194" width="12" height="5" class="film"/>
+  <ellipse cx="140" cy="196" rx="4" ry="3" fill="none" stroke="#A1A1AA" stroke-dasharray="2 2"/>
+  <text x="140" y="242" class="muted" text-anchor="middle">顶部悬垂 · 底部空洞</text>
+
+  <rect x="260" y="52" width="200" height="200" rx="12" class="panel"/>
+  <text x="360" y="78" class="panel-title" text-anchor="middle">② CVD 反应</text>
+  <rect x="276" y="200" width="168" height="26" fill="#171717" fill-opacity="0.08" stroke="#D4D4D8"/>
+  <rect x="276" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <rect x="380" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <path d="M280 114 H340 V196 H380 V114 H440" fill="none" stroke="#0FDC78" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M360 186 V202" stroke="#A1A1AA" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="360" y="242" class="muted" text-anchor="middle">接近共形 · 可能有缝</text>
+
+  <rect x="480" y="52" width="200" height="200" rx="12" class="panel-green"/>
+  <text x="580" y="78" class="panel-title" text-anchor="middle">③ ALD 自限制</text>
+  <rect x="496" y="200" width="168" height="26" fill="#171717" fill-opacity="0.08" stroke="#D4D4D8"/>
+  <rect x="496" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <rect x="600" y="110" width="64" height="90" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <path d="M500 112 H560 V198 H600 V112 H660" fill="none" stroke="#0FDC78" stroke-width="4" stroke-linejoin="round"/>
+  <text x="580" y="242" class="green" text-anchor="middle">完全共形 · 原子级</text>
+
+  <rect x="40" y="272" width="14" height="14" rx="3" class="film"/>
+  <text x="62" y="283" class="muted">沉积薄膜</text>
+  <rect x="190" y="272" width="14" height="14" rx="3" fill="url(#hatch)" stroke="#D4D4D8"/>
+  <text x="212" y="283" class="muted">介质层</text>
+  <rect x="320" y="272" width="14" height="14" rx="3" fill="#171717" fill-opacity="0.08" stroke="#D4D4D8"/>
+  <text x="342" y="283" class="muted">衬底</text>
+</svg>

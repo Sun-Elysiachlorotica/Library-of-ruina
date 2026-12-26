@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="光通信收发模块信号链示意">
+  <style>
+    .bg { fill: #F7F7F8; }
+    .box { fill: #FFFFFF; stroke: #D4D4D8; }
+    .focus { fill: #FFFFFF; stroke: #0FDC78; stroke-width: 1.5; }
+    .group { fill: none; stroke: #A1A1AA; stroke-dasharray: 4 3; }
+    .title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 600; }
+    .box-title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; font-weight: 600; }
+    .box-sub { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .group-label { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .legend { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .elec { stroke: #A1A1AA; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .opt { stroke: #0FDC78; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="eArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="oArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#0FDC78"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="720" height="400" rx="12"/>
+  <text x="30" y="34" class="title">光模块：电进光出，光进电出</text>
+
+  <rect x="40" y="160" width="90" height="80" rx="8" class="box"/>
+  <text x="85" y="195" class="box-title" text-anchor="middle">Host</text>
+  <text x="85" y="213" class="box-sub" text-anchor="middle">SerDes</text>
+
+  <rect x="170" y="130" width="110" height="140" rx="10" class="focus"/>
+  <text x="225" y="185" class="box-title" text-anchor="middle">DSP + CDR</text>
+  <text x="225" y="205" class="box-sub" text-anchor="middle">均衡 · FEC</text>
+  <text x="225" y="223" class="box-sub" text-anchor="middle">PAM4</text>
+
+  <path d="M130 190 H170" class="elec" marker-end="url(#eArrow)"/>
+  <path d="M170 210 H130" class="elec" marker-end="url(#eArrow)"/>
+
+  <rect x="320" y="60" width="300" height="90" rx="10" class="group"/>
+  <text x="330" y="78" class="group-label">TOSA 光发射组件</text>
+
+  <rect x="335" y="88" width="75" height="30" rx="6" class="box"/>
+  <text x="372.5" y="107" class="box-sub" text-anchor="middle">驱动</text>
+
+  <rect x="425" y="88" width="80" height="30" rx="6" class="box"/>
+  <text x="465" y="107" class="box-sub" text-anchor="middle">激光器</text>
+
+  <rect x="520" y="88" width="85" height="30" rx="6" class="box"/>
+  <text x="562.5" y="107" class="box-sub" text-anchor="middle">合波器</text>
+
+  <path d="M410 103 H425" class="elec" marker-end="url(#eArrow)"/>
+  <path d="M505 103 H520" class="opt" marker-end="url(#oArrow)"/>
+  <path d="M280 150 H305 V103 H335" class="elec" marker-end="url(#eArrow)"/>
+
+  <path d="M605 103 H650" class="opt" marker-end="url(#oArrow)"/>
+  <path d="M650 103 V313" class="opt"/>
+  <path d="M650 313 H605" class="opt" marker-end="url(#oArrow)"/>
+  <text x="665" y="208" class="box-sub" text-anchor="middle">光纤</text>
+
+  <rect x="320" y="270" width="300" height="90" rx="10" class="group"/>
+  <text x="330" y="288" class="group-label">ROSA 光接收组件</text>
+
+  <rect x="425" y="298" width="80" height="30" rx="6" class="box"/>
+  <text x="465" y="317" class="box-sub" text-anchor="middle">TIA</text>
+
+  <rect x="520" y="298" width="85" height="30" rx="6" class="box"/>
+  <text x="562.5" y="317" class="box-sub" text-anchor="middle">探测器</text>
+
+  <path d="M520 313 H505" class="elec" marker-end="url(#eArrow)"/>
+  <path d="M425 313 H305 V260 H280" class="elec" marker-end="url(#eArrow)"/>
+
+  <line x1="40" y1="372" x2="70" y2="372" class="elec"/>
+  <text x="78" y="376" class="legend">电信号</text>
+  <line x1="160" y1="372" x2="190" y2="372" class="opt"/>
+  <text x="198" y="376" class="legend">光信号</text>
+</svg>

@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>价值投资5年成长 DDM</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>价值投资5年成长 DDM</h1><article><pre><code>def ddm_valuation(initial_dividend,       # 基期每股股利（元），仅恒定增长率模式使用
+                  growth_rates,           # 恒定增长率(float) 或 未来5年每股股利列表(长度5)
+                  discount_rate,          # 权益资本成本（折现率），如 0.14
+                  terminal_growth_rate,   # 永续增长率，如 0.03
+                  verbose=True):
+    """
+    两阶段股利贴现模型（DDM）估值：
+    第一阶段：未来5年详细预测每股股利；
+    第二阶段：第5年后采用戈登增长模型计算永续价值，并折现。
+
+    支持两种模式：
+    1. 恒定增长率模式：growth_rates 传入数字，用基期股利 * (1+增长率)^年 计算未来5年每股股利。
+    2. 直接预测模式：growth_rates 传入长度为5的列表，直接作为未来5年的每股股利。
+    """
+    # ---------- 模式判断 ----------
+    if isinstance(growth_rates, (int, float)):
+        # 恒定增长率模式
+        growth_list = [growth_rates] * 5
+        dividend_list = []
+        div = initial_dividend
+        for g in growth_list:
+            div = div * (1 + g)
+            dividend_list.append(div)
+    elif isinstance(growth_rates, list):
+        if len(growth_rates) != 5:
+            raise ValueError("growth_rates 若为列表，长度必须为5（未来5年每股股利）")
+        # 直接使用传入的列表
+        dividend_list = list(growth_rates)
+    else:
+        raise TypeError("growth_rates 必须是数字或长度为5的列表")
+
+    # 永续价值依赖第5年股利为正
+    if dividend_list[-1] &lt;= 0:
+        raise ValueError("用于计算永续价值的第5年每股股利必须为正，请调整预测")
+
+    # ---------- 折现计算（前5年） ----------
+    pv_dividends = 0.0
+    if verbose:
+        print("\n=== 未来5年每股股利折现 ===")
+        print("年份\t每股股利(元)\t折现因子\t现值(元)")
+
+    for i, d in enumerate(dividend_list, start=1):
+        pv_factor = 1 / ((1 + discount_rate) ** i)
+        pv = d * pv_factor
+        pv_dividends += pv
+        if verbose:
+            print(f"{i}\t{d:.2f}\t\t{pv_factor:.4f}\t\t{pv:.2f}")
+
+    if verbose:
+        print(f"\n前5年股利现值总和: {pv_dividends:.2f} 元")
+
+    # 永续价值（基于第5年股利计算第6年，并折现到当前）
+    div_6 = dividend_list[-1] * (1 + terminal_growth_rate)          # 第6年每股股利
+    terminal_value = div_6 / (discount_rate - terminal_growth_rate) # 第5年末的永续价值
+    terminal_pv = terminal_value / ((1 + discount_rate) ** 5)       # 永续价值折现到当前
+
+    if verbose:
+        print(f"\n第6年每股股利: {div_6:.2f} 元")
+        print(f"永续价值(第5年末): {terminal_value:.2f} 元")
+        print(f"永续价值现值: {terminal_pv:.2f} 元")
+
+    # 每股内在价值 = 前5年股利现值 + 永续价值现值
+    intrinsic_value_per_share = pv_dividends + terminal_pv
+
+    if verbose:
+        print(f"\n每股内在价值: {intrinsic_value_per_share:.2f} 元")
+
+    return intrinsic_value_per_share
+
+if __name__ == "__main__":
+    # ========== 示例1：直接预测未来5年每股股利（列表模式） ==========
+    print("========== 模式1：直接预测每股股利 ==========")
+    dividend_forecast = [2.0, 2.2, 2.5, 2.8, 3.0]  # 未来5年每股股利预测（元）
+    value1 = ddm_valuation(
+        initial_dividend=None,      # 列表模式下该参数不会被使用
+        growth_rates=dividend_forecast,
+        discount_rate=0.14,
+        terminal_growth_rate=0.03
+    )
+    print(f"-&gt; 每股内在价值 = {value1:.2f} 元\n")
+
+    # ========== 示例2：恒定增长率模式 ==========
+    print("========== 模式2：恒定增长率 ==========")
+    value2 = ddm_valuation(
+        initial_dividend=0.249,       # 基期每股股利
+        growth_rates=0.03,          # 未来5年每年增长
+        discount_rate=0.065,
+        terminal_growth_rate=0.03
+    )
+    print(f"-&gt; 每股内在价值 = {value2:.2f} 元")</code></pre>
+</article></html>

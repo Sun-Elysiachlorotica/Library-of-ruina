@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移动荷载与连续梁</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>移动荷载与连续梁</h1><article><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+plt.rcParams['font.sans-serif'] = ['SimHei']
+plt.rcParams['axes.unicode_minus'] = False
+
+# ========== 参数设置 ==========
+l = 1.0          # 每跨长度
+EI = 1.0         # 抗弯刚度
+F = -1.0         # 集中力，向下为负（计算时统一使用向下为负）
+n_frames = 120
+x_positions = np.linspace(0, 3*l, n_frames)
+
+def w_up(x, a, P, L, EI):
+    """
+    简支梁挠度函数
+    坐标系：向上为正
+    x     : 所求挠度位置
+    a     : 集中力作用位置
+    P     : 集中力大小（向上为正，向下为负）
+    L     : 简支梁总跨长
+    EI    : 抗弯刚度
+    返回   : 向上位移（正值表示向上）
+    """
+    # 转换为向下为正的力，然后用标准向下挠度公式，最后取负
+    P_down = -P
+    if x &lt;= a:
+        wd = (P_down * (L - a) * x / (6 * EI * L)) * (L**2 - x**2 - (L - a)**2)
+    else:
+        wd = (P_down * a * (L - x) / (6 * EI * L)) * (L**2 - (L - x)**2 - a**2)
+    return -wd
+
+def solve_continuous_beam(xf):
+    """
+    力法求解三跨连续梁（以支座反力 RB, RC 为多余未知力）
+    基本结构：去掉中间支座的三跨简支梁 (全长 3l)
+    """
+    L = 3 * l
+    # ----- 判断荷载所在跨及距左端距离 a,b -----
+    if xf &lt;= l:
+        elem = 0
+        a = xf
+    elif xf &lt;= 2*l:
+        elem = 1
+        a = xf - l
+    else:
+        elem = 2
+        a = xf - 2*l
+    b = l - a
+
+    tol = 1e-12
+    on_node = False
+    if a &lt;= tol or a &gt;= l - tol:
+        on_node = True
+    loaded_elem = -1 if on_node else elem
+
+    # ----- 柔度矩阵（与荷载位置无关） -----
+    delta11 = w_up(l, l, 1.0, L, EI)        # X1=1 向上，B点向上位移
+    delta12 = w_up(l, 2*l, 1.0, L, EI)      # X1=1 向上，C点向上位移
+    delta22 = w_up(2*l, 2*l, 1.0, L, EI)    # X2=1 向上，C点向上位移
+
+    # ----- 自由项（外荷载 F 作用）-----
+    Delta1F = w_up(l, xf, F, L, EI)         # F为负，得到向下位移(负值)
+    Delta2F = w_up(2*l, xf, F, L, EI)
+
+    # ----- 求解力法方程 [δ]{X} = -{ΔF} -----
+    det = delta11 * delta22 - delta12**2
+    X1 = (delta22 * (-Delta1F) - delta12 * (-Delta2F)) / det   # RB
+    X2 = (delta11 * (-Delta2F) - delta12 * (-Delta1F)) / det   # RC
+
+    # ----- 支座反力（叠加基本结构反力）-----
+    # 基本结构在 F 作用下的反力（向上正）
+  # 简支梁在集中力 P（向上为正）作用下，A 端反力（向上正）
+    RA_F = -F * (L - xf) / L    # F 为负时得到正反力
+    RA_1 = -X1 * (L - l) / L    # X1 为正时得到负反力
+    RA_2 = -X2 * (L - 2*l) / L
+    RD_F = -F * xf / L
+    RD_1 = -X1 * l / L
+    RD_2 = -X2 * 2*l / L
+
+    RA = RA_F + RA_1 + RA_2
+    RD = RD_F + RD_1 + RD_2
+    reactions = np.array([RA, X1, X2, RD])
+
+    # ----- 杆端弯矩（叠加法，以向下力为正的公式）-----
+    forces = [(-F, xf), (-X1, l), (-X2, 2*l)]  # (向下正值, 位置)
+
+    def M(x):
+        total = 0.0
+        for W, pos in forces:
+            if x &lt;= pos:
+                total += (W * (L - pos) / L) * x
+            else:
+                total += (W * pos / L) * (L - x)
+        return total
+
+    M_A = 0.0
+    M_B = M(l)
+    M_C = M(2*l)
+    M_D = 0.0
+    M_ends = [(M_A, M_B), (M_B, M_C), (M_C, M_D)]
+
+    # ----- 杆端剪力（沿用原代码逻辑，保证兼容性）-----
+    V_ends = []
+    for e in range(3):
+        Mi, Mj = M_ends[e]
+        if e == loaded_elem and not on_node:
+            # 有集中力的单元
+            Vi = (Mj - Mi - F * b) / l
+            Vj = -F - Vi
+        else:
+            Vi = (Mj - Mi) / l
+            Vj = -Vi
+        V_ends.append((Vi, Vj))
+
+    theta = np.zeros(4)
+    return theta, M_ends, V_ends, reactions, loaded_elem, a
+
+# ========== 计算所有位置的反力（影响线） ==========
+reactions_all = np.zeros((n_frames, 4))
+for i, xf in enumerate(x_positions):
+    _, _, _, R, _, _ = solve_continuous_beam(xf)
+    reactions_all[i] = R
+
+# ========== 1. 支座反力影响线 ==========
+plt.figure(figsize=(10, 5))
+labels = ['R_A', 'R_B', 'R_C', 'R_D']
+for j in range(4):
+    plt.plot(x_positions, reactions_all[:, j], label=labels[j])
+plt.axhline(0, color='gray', linestyle='--')
+plt.xlabel('荷载位置 x / l')
+plt.ylabel('支座反力 (向上为正)')
+plt.title('支座反力影响线 (力法)')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+
+# ========== 2. 动态绘制剪力、弯矩、挠度 ==========
+fig, axes = plt.subplots(3, 1, figsize=(10, 12))
+plt.subplots_adjust(hspace=0.3)
+
+x_plot = np.linspace(0, 3*l, 300)
+
+def compute_curves(xf):
+    theta, M_ends, V_ends, _, loaded_elem, a = solve_continuous_beam(xf)
+    V_curve = np.zeros_like(x_plot)
+    M_curve = np.zeros_like(x_plot)
+    w_curve = np.zeros_like(x_plot)
+
+    for e in range(3):
+        idx = (x_plot &gt;= e*l) &amp; (x_plot &lt;= (e+1)*l)
+        x_local = x_plot[idx] - e*l
+        Mi, Mj = M_ends[e]
+
+        # 弯矩
+        if e == loaded_elem:
+            Vi = V_ends[e][0]
+            b = l - a
+            for k, xk in enumerate(x_local):
+                if xk &lt;= a:
+                    M_curve[idx][k] = Mi + Vi * xk
+                else:
+                    M_curve[idx][k] = Mi + Vi * xk + F * (xk - a)  # F为负
+        else:
+            Vi = V_ends[e][0]
+            M_curve[idx] = Mi + Vi * x_local
+
+        # 剪力
+        if e == loaded_elem:
+            Vi = V_ends[e][0]
+            for k, xk in enumerate(x_local):
+                if xk &lt;= a:
+                    V_curve[idx][k] = Vi
+                else:
+                    V_curve[idx][k] = Vi + F   # 集中力处跳跃
+        else:
+            V_curve[idx] = V_ends[e][0]
+
+        # 挠度（经典材料力学公式叠加）
+        xi = x_local / l
+        vM = (1/EI) * (Mi * (x_local**2)/2 + (Mj - Mi) * (x_local**3)/(6*l)
+                        - (2*Mi + Mj) * l * x_local / 6)
+        vF = np.zeros_like(x_local)
+        if e == loaded_elem:
+            b = l - a
+            mask1 = x_local &lt;= a
+            mask2 = x_local &gt; a
+            x1 = x_local[mask1]
+            x2 = x_local[mask2]
+            vF[mask1] = F * b * x1 * (l**2 - b**2 - x1**2) / (6 * EI * l)
+            vF[mask2] = F * a * (l - x2) * (2*l*x2 - x2**2 - a**2) / (6 * EI * l)
+        w_curve[idx] = vM + vF
+
+    return V_curve, M_curve, w_curve
+
+def init():
+    for ax in axes:
+        ax.clear()
+    return []
+
+def animate(i):
+    xf = x_positions[i]
+    V, M, w = compute_curves(xf)
+
+    for ax in axes:
+        ax.clear()
+        ax.set_xlim(0, 3)
+        if ax == axes[0]:
+            ax.set_ylim(-0.2, 0.2)
+            ax.set_ylabel('剪力 V')
+        elif ax == axes[1]:
+            ax.set_ylim(-0.15, 0.15)
+            ax.invert_yaxis()
+            ax.set_ylabel('弯矩 M')
+        else:
+            ax.set_ylim(-0.05, 0.1)
+            ax.set_ylabel('挠度 (向下为正)')
+            ax.set_xlabel('位置 x / l')
+        ax.grid(True)
+        ax.axhline(0, color='gray', linestyle='--')
+
+    axes[0].set_title(f'荷载位置 x = {xf:.2f} l')
+    axes[0].plot(x_plot, V, 'b')
+    axes[1].plot(x_plot, M, 'r')
+    axes[2].plot(x_plot, -w, 'g')   # 向下为正
+    return []
+
+ani = FuncAnimation(fig, animate, frames=n_frames, init_func=init,
+                    interval=100, blit=False)
+plt.tight_layout()
+
+ani.save('continuous_beam_force_method.gif', writer='pillow')
+plt.show()
+
+# ========== 补充：计算并输出 x = 1.5 时的具体解答 ==========
+xf_static = 1.5  # 荷载位置 (l=1.0)
+_, M_ends_static, V_ends_static, R_static, loaded_elem_static, a_static = solve_continuous_beam(xf_static)
+
+print("\n========== 荷载位于 x = {:.2f} l 时的计算结果 ==========".format(xf_static))
+print("支座反力 (向上为正):")
+print(f"  R_A = {R_static[0]:+.6f}")
+print(f"  R_B = {R_static[1]:+.6f}")
+print(f"  R_C = {R_static[2]:+.6f}")
+print(f"  R_D = {R_static[3]:+.6f}")
+
+print("\n杆端弯矩 (使梁下侧受拉为正):")
+for i, (Mi, Mj) in enumerate(M_ends_static):
+    print(f"  单元 {i+1} (跨 {i}): M_left = {Mi:+.6f}, M_right = {Mj:+.6f}")
+
+print("\n杆端剪力 (向上为正):")
+for i, (Vi, Vj) in enumerate(V_ends_static):
+    print(f"  单元 {i+1} (跨 {i}): V_left = {Vi:+.6f}, V_right = {Vj:+.6f}")
+
+print("\n备注：力法计算基于简支梁基本结构，挠度动态图已包含完整曲线。")</code></pre>
+</article></html>

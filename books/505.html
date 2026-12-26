@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>薄膜沉积设备</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>薄膜沉积设备</h1><article><blockquote>
+<p>薄膜沉积是「加法」家族的总称。PVD、CVD、ALD、电镀，各干一段。</p>
+</blockquote>
+<h2>1. 为什么沉积设备有这么多门派</h2>
+<p>芯片需要的薄膜，按材料分就有好几类：</p>
+<ul>
+<li><strong>介质</strong>：SiO₂、SiN、low-k、high-k</li>
+<li><strong>金属</strong>：Al、Cu、W、TiN、TaN</li>
+<li><strong>半导体</strong>：poly-Si、SiGe、III-V 外延</li>
+</ul>
+<p>再加上地形和约束：平面、深孔、高深宽比、3D NAND/DRAM 的立体结构；前道可以 1000°C，后道（BEOL）通常要低于 400°C；厚度从几十纳米到一两纳米。</p>
+<p>没有一种设备能同时满足这些要求，于是分成几个门派。</p>
+<h2>2. PVD：把靶材原子「砸」出来</h2>
+<p>PVD 是物理气相沉积，全程没有化学反应。两条路线：</p>
+<ul>
+<li><strong>蒸发</strong>：加热坩埚，原子蒸发，直线飞到衬底。简单、纯度高，但台阶覆盖差。</li>
+<li><strong>溅射</strong>：Ar 等离子体轰击靶材，把靶材原子「砸」出来，沉积到衬底。磁控溅射用磁场约束电子，提高离化率、降低工作气压。</li>
+</ul>
+<p>设备核心：真空腔、靶材、磁控阴极、Ar 进气、基片台、负载锁。</p>
+<p>优点是金属/合金、低温、大面积；缺点是<strong>视线沉积</strong>——深孔顶部容易悬垂，底部薄，甚至出现空洞。解决办法有准直、离子化 PVD、基片偏压、回流。典型膜：Al、Ti/TiN、Ta/TaN、Cu seed、ITO、硬掩膜。</p>
+<h2>3. CVD：让气体在表面反应</h2>
+<p>CVD 是化学气相沉积：气体在衬底表面反应，长出固态膜。</p>
+<ul>
+<li><strong>热 CVD / LPCVD</strong>：500–800°C，长 SiO₂（TEOS/O₂）、SiN（DCS/NH₃）、poly-Si（SiH₄）、W（WF₆/H₂）</li>
+<li><strong>PECVD</strong>：等离子体提供能量，300–400°C，用于 BEOL 介质和钝化层</li>
+<li><strong>HDP-CVD</strong>：高密度等离子体 + 偏压，沉积和溅射同时进行，擅长填孔</li>
+<li><strong>MOCVD</strong>：外延 III-V，见 02 MOCVD 设备</li>
+</ul>
+<p>CVD 的共形性好、产能高、材料范围广；代价是温度、前驱体安全、颗粒和负载效应。</p>
+<h2>4. ALD：一次只长一层</h2>
+<p>ALD 是原子层沉积。它把 CVD 的一个反应拆成两个半反应：</p>
+<ol type="1">
+<li>前驱体 A 脉冲，表面吸附饱和</li>
+<li>吹扫，把多余气体抽走</li>
+<li>反应气 B 脉冲，与吸附层反应</li>
+<li>吹扫</li>
+</ol>
+<p>每一步都<strong>自限制</strong>，所以每个循环只长一层原子。优点是极致共形、原子级厚度、高深宽比；缺点是慢、贵、前驱体有限。典型应用：HfO₂ high-k、Al₂O₃、TiN 阻挡层、DRAM 电容、3D NAND、侧墙 spacer。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzIwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQVkTjgIFDVkTjgIFBTEQg5Zyo5rex5qe95Lit55qE6KaG55uW5a+55q+UIj4KICA8c3R5bGU+CiAgICAuYmcgeyBmaWxsOiAjRjdGN0Y4OyB9CiAgICAucGFuZWwgeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICNENEQ0RDg7IH0KICAgIC5wYW5lbC1ncmVlbiB7IGZpbGw6ICNGRkZGRkY7IHN0cm9rZTogIzBGREM3ODsgc3Ryb2tlLXdpZHRoOiAxLjU7IH0KICAgIC50aXRsZSB7IGZpbGw6ICMxNzE3MTc7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAucGFuZWwtdGl0bGUgeyBmaWxsOiAjMTcxNzE3OyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTRweDsgZm9udC13ZWlnaHQ6IDYwMDsgfQogICAgLm11dGVkIHsgZmlsbDogIzUyNTI1QjsgZm9udC1mYW1pbHk6ICJTZWdvZSBVSSIsIlBpbmdGYW5nIFNDIiwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHg7IH0KICAgIC5ncmVlbiB7IGZpbGw6ICMwMDREMjY7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAuZmlsbSB7IGZpbGw6ICNFNUZGRjI7IHN0cm9rZTogIzBGREM3ODsgc3Ryb2tlLXdpZHRoOiAxOyB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJoYXRjaCIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIGZpbGw9IiNFRkVGRjIiLz4KICAgICAgPHBhdGggZD0iTTAgNyBMNyAwIiBzdHJva2U9IiNENEQ0RDgiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KCiAgPHJlY3QgY2xhc3M9ImJnIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjMyMCIgcng9IjEyIi8+CiAgPHRleHQgeD0iMzAiIHk9IjM0IiBjbGFzcz0idGl0bGUiPuWQjOS4gOadoea3seanve+8jOS4ieenjeayieenr+aWueW8j+eahOimhueblue7k+aenDwvdGV4dD4KCiAgPHJlY3QgeD0iNDAiIHk9IjUyIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjEyIiBjbGFzcz0icGFuZWwiLz4KICA8dGV4dCB4PSIxNDAiIHk9Ijc4IiBjbGFzcz0icGFuZWwtdGl0bGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKRoCBQVkQg5rqF5bCEPC90ZXh0PgogIDxyZWN0IHg9IjU2IiB5PSIyMDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjYiIGZpbGw9IiMxNzE3MTciIGZpbGwtb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjRDRENEQ4Ii8+CiAgPHJlY3QgeD0iNTYiIHk9IjExMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjkwIiBmaWxsPSJ1cmwoI2hhdGNoKSIgc3Ryb2tlPSIjRDRENEQ4Ii8+CiAgPHJlY3QgeD0iMTYwIiB5PSIxMTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI5MCIgZmlsbD0idXJsKCNoYXRjaCkiIHN0cm9rZT0iI0Q0RDREOCIvPgogIDxyZWN0IHg9IjU2IiB5PSIxMTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI1IiBjbGFzcz0iZmlsbSIvPgogIDxyZWN0IHg9IjE2MCIgeT0iMTEwIiB3aWR0aD0iNjQiIGhlaWdodD0iNSIgY2xhc3M9ImZpbG0iLz4KICA8cG9seWdvbiBwb2ludHM9IjEyMCwxMTAgMTM2LDExMCAxMjgsMTIyIDEyMCwxMjIiIGNsYXNzPSJmaWxtIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxNDQsMTEwIDE2MCwxMTAgMTYwLDEyMiAxNTIsMTIyIiBjbGFzcz0iZmlsbSIvPgogIDxyZWN0IHg9IjEyMCIgeT0iMTIyIiB3aWR0aD0iNCIgaGVpZ2h0PSI2OCIgY2xhc3M9ImZpbG0iLz4KICA8cmVjdCB4PSIxNTYiIHk9IjEyMiIgd2lkdGg9IjQiIGhlaWdodD0iNjgiIGNsYXNzPSJmaWxtIi8+CiAgPHJlY3QgeD0iMTI0IiB5PSIxOTQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI1IiBjbGFzcz0iZmlsbSIvPgogIDxyZWN0IHg9IjE0NCIgeT0iMTk0IiB3aWR0aD0iMTIiIGhlaWdodD0iNSIgY2xhc3M9ImZpbG0iLz4KICA8ZWxsaXBzZSBjeD0iMTQwIiBjeT0iMTk2IiByeD0iNCIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ExQTFBQSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CiAgPHRleHQgeD0iMTQwIiB5PSIyNDIiIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6aG26YOo5oKs5Z6CIMK3IOW6lemDqOepuua0njwvdGV4dD4KCiAgPHJlY3QgeD0iMjYwIiB5PSI1MiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIxMiIgY2xhc3M9InBhbmVsIi8+CiAgPHRleHQgeD0iMzYwIiB5PSI3OCIgY2xhc3M9InBhbmVsLXRpdGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ikaEgQ1ZEIOWPjeW6lDwvdGV4dD4KICA8cmVjdCB4PSIyNzYiIHk9IjIwMCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIyNiIgZmlsbD0iIzE3MTcxNyIgZmlsbC1vcGFjaXR5PSIwLjA4IiBzdHJva2U9IiNENEQ0RDgiLz4KICA8cmVjdCB4PSIyNzYiIHk9IjExMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjkwIiBmaWxsPSJ1cmwoI2hhdGNoKSIgc3Ryb2tlPSIjRDRENEQ4Ii8+CiAgPHJlY3QgeD0iMzgwIiB5PSIxMTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI5MCIgZmlsbD0idXJsKCNoYXRjaCkiIHN0cm9rZT0iI0Q0RDREOCIvPgogIDxwYXRoIGQ9Ik0yODAgMTE0IEgzNDAgVjE5NiBIMzgwIFYxMTQgSDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEZEQzc4IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zNjAgMTg2IFYyMDIiIHN0cm9rZT0iI0ExQTFBQSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMjQyIiBjbGFzcz0ibXV0ZWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaOpei/keWFseW9oiDCtyDlj6/og73mnInnvJ08L3RleHQ+CgogIDxyZWN0IHg9IjQ4MCIgeT0iNTIiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMTIiIGNsYXNzPSJwYW5lbC1ncmVlbiIvPgogIDx0ZXh0IHg9IjU4MCIgeT0iNzgiIGNsYXNzPSJwYW5lbC10aXRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4pGiIEFMRCDoh6rpmZDliLY8L3RleHQ+CiAgPHJlY3QgeD0iNDk2IiB5PSIyMDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjYiIGZpbGw9IiMxNzE3MTciIGZpbGwtb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjRDRENEQ4Ii8+CiAgPHJlY3QgeD0iNDk2IiB5PSIxMTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI5MCIgZmlsbD0idXJsKCNoYXRjaCkiIHN0cm9rZT0iI0Q0RDREOCIvPgogIDxyZWN0IHg9IjYwMCIgeT0iMTEwIiB3aWR0aD0iNjQiIGhlaWdodD0iOTAiIGZpbGw9InVybCgjaGF0Y2gpIiBzdHJva2U9IiNENEQ0RDgiLz4KICA8cGF0aCBkPSJNNTAwIDExMiBINTYwIFYxOTggSDYwMCBWMTEyIEg2NjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBGREM3OCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHRleHQgeD0iNTgwIiB5PSIyNDIiIGNsYXNzPSJncmVlbiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5a6M5YWo5YWx5b2iIMK3IOWOn+WtkOe6pzwvdGV4dD4KCiAgPHJlY3QgeD0iNDAiIHk9IjI3MiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMyIgY2xhc3M9ImZpbG0iLz4KICA8dGV4dCB4PSI2MiIgeT0iMjgzIiBjbGFzcz0ibXV0ZWQiPuayieenr+iWhOiGnDwvdGV4dD4KICA8cmVjdCB4PSIxOTAiIHk9IjI3MiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0idXJsKCNoYXRjaCkiIHN0cm9rZT0iI0Q0RDREOCIvPgogIDx0ZXh0IHg9IjIxMiIgeT0iMjgzIiBjbGFzcz0ibXV0ZWQiPuS7i+i0qOWxgjwvdGV4dD4KICA8cmVjdCB4PSIzMjAiIHk9IjI3MiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iIzE3MTcxNyIgZmlsbC1vcGFjaXR5PSIwLjA4IiBzdHJva2U9IiNENEQ0RDgiLz4KICA8dGV4dCB4PSIzNDIiIHk9IjI4MyIgY2xhc3M9Im11dGVkIj7ooazlupU8L3RleHQ+Cjwvc3ZnPgo=" alt="PVD/CVD/ALD 覆盖对比"></p>
+<h2>5. 电镀：铜互连的例外</h2>
+<p>先进互连的铜，不是用 PVD/CVD 填的，而是<strong>电镀</strong>。流程：</p>
+<pre class="text"><code>刻槽/孔 → 溅射 TaN/Ta 阻挡层 + Cu seed → 电镀填铜 → CMP 平坦化</code></pre>
+<p>电镀液里的添加剂让铜从底部向上填（superfilling），避免空洞。设备是湿法槽体，不是真空腔。</p>
+<h2>6. 四类设备对比</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>核心机制</th>
+<th>温度</th>
+<th>覆盖能力</th>
+<th>速率</th>
+<th>典型膜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PVD</td>
+<td>溅射 / 蒸发</td>
+<td>低</td>
+<td>差（视线）</td>
+<td>快</td>
+<td>Al、TiN、TaN、Cu seed</td>
+</tr>
+<tr>
+<td>CVD</td>
+<td>气相反应</td>
+<td>中高</td>
+<td>好</td>
+<td>快</td>
+<td>SiO₂、SiN、poly-Si、W</td>
+</tr>
+<tr>
+<td>ALD</td>
+<td>自限制表面反应</td>
+<td>中低</td>
+<td>极好</td>
+<td>慢</td>
+<td>HfO₂、Al₂O₃、TiN</td>
+</tr>
+<tr>
+<td>电镀</td>
+<td>电化学</td>
+<td>低</td>
+<td>好（填孔）</td>
+<td>中</td>
+<td>Cu</td>
+</tr>
+</tbody>
+</table>
+</div><h2>7. 选择逻辑</h2>
+<p>选设备不是选「先进」，而是选「匹配」。五个约束：</p>
+<ol type="1">
+<li>膜的材料</li>
+<li>地形深宽比</li>
+<li>温度预算</li>
+<li>厚度精度</li>
+<li>产能</li>
+</ol>
+<p>先进逻辑厂里，同一层膜常常是接力：<strong>ALD 长阻挡层 → PVD 长种子层 → 电镀填铜</strong>。不是互相替代，而是各干一段。</p>
+<h2>8. 历史</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年代</th>
+<th>进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1950s–60s</td>
+<td>蒸发、热氧化、APCVD</td>
+</tr>
+<tr>
+<td>1970s</td>
+<td>磁控溅射、LPCVD、PECVD</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>钨 CVD、多层金属</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>铜电镀 + Damascene、HDP-CVD</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>ALD 高 k、45 nm 节点</td>
+</tr>
+<tr>
+<td>2010s–2020s</td>
+<td>3D NAND/DRAM、ALD 普及、Mo/Ru、面积选择性沉积</td>
+</tr>
+</tbody>
+</table>
+</div><h2>9. 一句话总结</h2>
+<p>PVD 是直线喷射，CVD 是气相化学反应，ALD 是自限制表面反应，电镀是电化学填孔。从「镀一层」到「一层一层原子」，薄膜沉积和刻蚀走的是同一条路：把工艺自由度不断拆开、控住。</p>
+</article></html>

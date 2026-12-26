@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>备用件可靠性计算</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>备用件可靠性计算</h1><article><pre><code>% 六类模块的备用件配置，各行依次为可靠度、费用、重量
+r = [.88 .92 .83 .90 .86 .94];
+c = [6 4 8 5 3 7]; w = [3 5 2 4 6 2];
+C = 45; W = 29;
+% 扩大状态范围，供后面的灵敏度分析使用
+F = ones(7,51,34); U = zeros(6,51,34);
+for k = 6:-1:1
+    for x = 0:50
+        for y = 0:33
+            m = min([3 floor(x/c(k)) floor(y/w(k))]);
+            v = zeros(1,m+1);
+            for u = 0:m
+                a = x-c(k)*u; b = y-w(k)*u;
+                p = 1-(1-r(k))^(u+1);
+                v(u+1) = p*F(k+1,a+1,b+1);
+            end
+            [F(k,x+1,y+1),j] = max(v);
+            U(k,x+1,y+1) = j-1;
+        end
+    end
+end
+fprintf('u1    x2   y2       p1          f2         p1*f2\n')
+for u = 0:3
+    a = C-c(1)*u; b = W-w(1)*u;
+    p = 1-(1-r(1))^(u+1); f = F(2,a+1,b+1);
+    fprintf('%2d%6d%5d%11.6f%12.8f%12.8f\n',u,a,b,p,f,p*f)
+end
+%% 按记录的决策顺推
+fprintf('---\nk   x   y   u     p(k)        f(k)     xNext yNext\n')
+x = C; y = W; q = zeros(1,6);
+for k = 1:6
+    u = U(k,x+1,y+1); q(k) = u;
+    a = x-c(k)*u; b = y-w(k)*u;
+    p = 1-(1-r(k))^(u+1);
+    fprintf('%d%4d%4d%4d%11.6f%12.8f%6d%6d\n', ...
+        k,x,y,u,p,F(k,x+1,y+1),a,b)
+    x = a; y = b;
+end
+fprintf('cost = %d, weight = %d\n',c*q',w*q')
+%% 四进制枚举，用另一种方法核对
+T = dec2base(0:4095,4,6)-'0';
+ok = T*c'&lt;=C &amp; T*w'&lt;=W; T = T(ok,:);
+R = prod(1-(1-r).^(T+1),2);
+[z,I] = sort(R,'descend');
+assert(abs(z(1)-F(1,C+1,W+1))&lt;1e-12)
+fprintf('---\nfeasible = %d / 4096\n',length(z))
+fprintf('u1 u2 u3 u4 u5 u6   cost   kg    reliability\n')
+for j = 1:5
+    t = T(I(j),:);
+    fprintf('%2d %2d %2d %2d %2d %2d %6d%5d%14.9f\n', ...
+        t,c*t',w*t',z(j))
+end
+fprintf('---\n C / W      29        30        31        32        33\n')
+for x = 45:50
+    fprintf('%4d  %10.6f%10.6f%10.6f%10.6f%10.6f\n', ...
+        x,F(1,x+1,30:34))
+end
+%% 画出不同重量限制下的最优可靠度
+figure('Color','w','Position',[120 100 740 320])
+plot(45:50,100*squeeze(F(1,46:51,30)),'ko-', ...
+     45:50,100*squeeze(F(1,46:51,31)),'ks--', ...
+     45:50,100*squeeze(F(1,46:51,34)),'k^:', ...
+     'LineWidth',1.3,'MarkerSize',7)
+xlabel('费用上限（百元）'); ylabel('最优可靠度（%）')
+legend('29 kg','30 kg','33 kg','Location','northwest')
+set(gca,'FontSize',12,'FontName','Microsoft YaHei')
+grid on
+%% 查找达到 95% 所需的最低费用和重量
+L = dec2base(0:4095,4,6)-'0';
+cost = L*c'; mass = L*w';
+lambda = -log(r)/500;
+lim = [45 29;46 29;45 30;50 33];
+fprintf('---\n  h     s      q    45/29    46/29    45/30    50/33\n')
+for j = 1:4
+    hours = [400 500 600 500];
+    a = exp(-lambda*hours(j));
+    s = 1-.01*(j==4); q0 = .005*(j==4);
+    P = (1-q0)*prod(a+(1-a).*s.*(1-(1-a).^L),2);
+    for i = 1:4
+        ok = cost&lt;=lim(i,1) &amp; mass&lt;=lim(i,2);
+        best(i) = max(P(ok));
+    end
+    fprintf('%3d%6.2f%7.3f%9.6f%9.6f%9.6f%9.6f\n', ...
+        hours(j),s,q0,best)
+    for C0 = 40:55
+        v = mass(P&gt;=.95 &amp; cost&lt;=C0);
+        if isempty(v), v = NaN; end
+        Wmin(j,C0-39) = min(v);
+    end
+end
+figure('Color','w','Position',[100 100 760 330])
+stairs(40:55,Wmin(2,:),'ko-','LineWidth',1.3)
+hold on
+stairs(40:55,Wmin(4,:),'ks--','LineWidth',1.3)
+plot(45,29,'kp','MarkerSize',12,'MarkerFaceColor','k')
+xlabel('费用上限（百元）'); ylabel('达标所需最小承重（kg）')
+legend('理想切换','考虑切换与共因失效','现有条件', ...
+    'Location','northeast')
+set(gca,'FontSize',12,'FontName','Microsoft YaHei')
+grid on
+</code></pre>
+</article></html>

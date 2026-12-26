@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>光通信收发模块</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>光通信收发模块</h1><article><blockquote>
+<p>光模块是光纤两端的「翻译器」——把电信号变成光，把光变回电。</p>
+</blockquote>
+<h2>1. 它在系统里的位置</h2>
+<p>数据中心和电信网络里，交换机、路由器的电信号跑不远：高速铜缆几米就到极限。光模块把电信号转成光，送进光纤；对端再转回电。</p>
+<ul>
+<li><strong>电进光出</strong>：发射端（Tx）</li>
+<li><strong>光进电出</strong>：接收端（Rx）</li>
+</ul>
+<p>所以光模块本质上是一个「电—光—电」转换器，只不过跑得很快：今天单模块已经做到 800G、1.6T。</p>
+<h2>2. 一条链路怎么走</h2>
+<p>发射方向：</p>
+<pre class="text"><code>Host SerDes → DSP/CDR → Driver → Laser → MUX → Fiber</code></pre>
+<p>接收方向：</p>
+<pre class="text"><code>Fiber → PD → TIA → DSP/CDR → Host</code></pre>
+<p>各块的分工：</p>
+<ul>
+<li><strong>DSP/CDR</strong>：均衡、时钟恢复、PAM4 编解码、FEC。很多模块把 CDR 集成进 DSP。</li>
+<li><strong>Driver</strong>：给激光器提供偏置电流和调制电流。</li>
+<li><strong>Laser</strong>：VCSEL（850 nm，多模，短距）、DML/EML（1310/1550 nm，单模，2–40 km）、CW 激光器 + 硅光调制器。</li>
+<li><strong>MUX</strong>：WDM 模块的合波器；并行短距模块可以没有。</li>
+<li><strong>PD</strong>：PIN 或 APD，把光变成电流。</li>
+<li><strong>TIA</strong>：跨阻放大器，把微弱电流变成电压。</li>
+<li><strong>MCU/TEC</strong>：监控、温控、偏置控制；不是每个模块都有 TEC。</li>
+</ul>
+<p>TOSA（光发射组件）通常包含 Driver、Laser、MUX 和光学耦合；ROSA（光接收组件）通常包含 PD、TIA。它们合起来，就是光模块的「光引擎」。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDAwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlhYnpgJrkv6HmlLblj5HmqKHlnZfkv6Hlj7fpk77npLrmhI8iPgogIDxzdHlsZT4KICAgIC5iZyB7IGZpbGw6ICNGN0Y3Rjg7IH0KICAgIC5ib3ggeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICNENEQ0RDg7IH0KICAgIC5mb2N1cyB7IGZpbGw6ICNGRkZGRkY7IHN0cm9rZTogIzBGREM3ODsgc3Ryb2tlLXdpZHRoOiAxLjU7IH0KICAgIC5ncm91cCB7IGZpbGw6IG5vbmU7IHN0cm9rZTogI0ExQTFBQTsgc3Ryb2tlLWRhc2hhcnJheTogNCAzOyB9CiAgICAudGl0bGUgeyBmaWxsOiAjMTcxNzE3OyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDYwMDsgfQogICAgLmJveC10aXRsZSB7IGZpbGw6ICMxNzE3MTc7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAuYm94LXN1YiB7IGZpbGw6ICM1MjUyNUI7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyB9CiAgICAuZ3JvdXAtbGFiZWwgeyBmaWxsOiAjNTI1MjVCOyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJweDsgfQogICAgLmxlZ2VuZCB7IGZpbGw6ICM1MjUyNUI7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyB9CiAgICAuZWxlYyB7IHN0cm9rZTogI0ExQTFBQTsgc3Ryb2tlLXdpZHRoOiAxLjU7IGZpbGw6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiByb3VuZDsgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsgfQogICAgLm9wdCB7IHN0cm9rZTogIzBGREM3ODsgc3Ryb2tlLXdpZHRoOiAyOyBmaWxsOiBub25lOyBzdHJva2UtbGluZWNhcDogcm91bmQ7IHN0cm9rZS1saW5lam9pbjogcm91bmQ7IH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iZUFycm93IiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwYXRoIGQ9Ik0xIDEgTDcgNCBMMSA3IFoiIGZpbGw9IiNBMUExQUEiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0ib0Fycm93IiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwYXRoIGQ9Ik0xIDEgTDcgNCBMMSA3IFoiIGZpbGw9IiMwRkRDNzgiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPHJlY3QgY2xhc3M9ImJnIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQwMCIgcng9IjEyIi8+CiAgPHRleHQgeD0iMzAiIHk9IjM0IiBjbGFzcz0idGl0bGUiPuWFieaooeWdl++8mueUtei/m+WFieWHuu+8jOWFiei/m+eUteWHujwvdGV4dD4KCiAgPHJlY3QgeD0iNDAiIHk9IjE2MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjgwIiByeD0iOCIgY2xhc3M9ImJveCIvPgogIDx0ZXh0IHg9Ijg1IiB5PSIxOTUiIGNsYXNzPSJib3gtdGl0bGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkhvc3Q8L3RleHQ+CiAgPHRleHQgeD0iODUiIHk9IjIxMyIgY2xhc3M9ImJveC1zdWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNlckRlczwvdGV4dD4KCiAgPHJlY3QgeD0iMTcwIiB5PSIxMzAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTQwIiByeD0iMTAiIGNsYXNzPSJmb2N1cyIvPgogIDx0ZXh0IHg9IjIyNSIgeT0iMTg1IiBjbGFzcz0iYm94LXRpdGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EU1AgKyBDRFI8L3RleHQ+CiAgPHRleHQgeD0iMjI1IiB5PSIyMDUiIGNsYXNzPSJib3gtc3ViIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lnYfooaEgwrcgRkVDPC90ZXh0PgogIDx0ZXh0IHg9IjIyNSIgeT0iMjIzIiBjbGFzcz0iYm94LXN1YiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UEFNNDwvdGV4dD4KCiAgPHBhdGggZD0iTTEzMCAxOTAgSDE3MCIgY2xhc3M9ImVsZWMiIG1hcmtlci1lbmQ9InVybCgjZUFycm93KSIvPgogIDxwYXRoIGQ9Ik0xNzAgMjEwIEgxMzAiIGNsYXNzPSJlbGVjIiBtYXJrZXItZW5kPSJ1cmwoI2VBcnJvdykiLz4KCiAgPHJlY3QgeD0iMzIwIiB5PSI2MCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI5MCIgcng9IjEwIiBjbGFzcz0iZ3JvdXAiLz4KICA8dGV4dCB4PSIzMzAiIHk9Ijc4IiBjbGFzcz0iZ3JvdXAtbGFiZWwiPlRPU0Eg5YWJ5Y+R5bCE57uE5Lu2PC90ZXh0PgoKICA8cmVjdCB4PSIzMzUiIHk9Ijg4IiB3aWR0aD0iNzUiIGhlaWdodD0iMzAiIHJ4PSI2IiBjbGFzcz0iYm94Ii8+CiAgPHRleHQgeD0iMzcyLjUiIHk9IjEwNyIgY2xhc3M9ImJveC1zdWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPumpseWKqDwvdGV4dD4KCiAgPHJlY3QgeD0iNDI1IiB5PSI4OCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjMwIiByeD0iNiIgY2xhc3M9ImJveCIvPgogIDx0ZXh0IHg9IjQ2NSIgeT0iMTA3IiBjbGFzcz0iYm94LXN1YiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5r+A5YWJ5ZmoPC90ZXh0PgoKICA8cmVjdCB4PSI1MjAiIHk9Ijg4IiB3aWR0aD0iODUiIGhlaWdodD0iMzAiIHJ4PSI2IiBjbGFzcz0iYm94Ii8+CiAgPHRleHQgeD0iNTYyLjUiIHk9IjEwNyIgY2xhc3M9ImJveC1zdWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWQiOazouWZqDwvdGV4dD4KCiAgPHBhdGggZD0iTTQxMCAxMDMgSDQyNSIgY2xhc3M9ImVsZWMiIG1hcmtlci1lbmQ9InVybCgjZUFycm93KSIvPgogIDxwYXRoIGQ9Ik01MDUgMTAzIEg1MjAiIGNsYXNzPSJvcHQiIG1hcmtlci1lbmQ9InVybCgjb0Fycm93KSIvPgogIDxwYXRoIGQ9Ik0yODAgMTUwIEgzMDUgVjEwMyBIMzM1IiBjbGFzcz0iZWxlYyIgbWFya2VyLWVuZD0idXJsKCNlQXJyb3cpIi8+CgogIDxwYXRoIGQ9Ik02MDUgMTAzIEg2NTAiIGNsYXNzPSJvcHQiIG1hcmtlci1lbmQ9InVybCgjb0Fycm93KSIvPgogIDxwYXRoIGQ9Ik02NTAgMTAzIFYzMTMiIGNsYXNzPSJvcHQiLz4KICA8cGF0aCBkPSJNNjUwIDMxMyBINjA1IiBjbGFzcz0ib3B0IiBtYXJrZXItZW5kPSJ1cmwoI29BcnJvdykiLz4KICA8dGV4dCB4PSI2NjUiIHk9IjIwOCIgY2xhc3M9ImJveC1zdWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFiee6pDwvdGV4dD4KCiAgPHJlY3QgeD0iMzIwIiB5PSIyNzAiIHdpZHRoPSIzMDAiIGhlaWdodD0iOTAiIHJ4PSIxMCIgY2xhc3M9Imdyb3VwIi8+CiAgPHRleHQgeD0iMzMwIiB5PSIyODgiIGNsYXNzPSJncm91cC1sYWJlbCI+Uk9TQSDlhYnmjqXmlLbnu4Tku7Y8L3RleHQ+CgogIDxyZWN0IHg9IjQyNSIgeT0iMjk4IiB3aWR0aD0iODAiIGhlaWdodD0iMzAiIHJ4PSI2IiBjbGFzcz0iYm94Ii8+CiAgPHRleHQgeD0iNDY1IiB5PSIzMTciIGNsYXNzPSJib3gtc3ViIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5USUE8L3RleHQ+CgogIDxyZWN0IHg9IjUyMCIgeT0iMjk4IiB3aWR0aD0iODUiIGhlaWdodD0iMzAiIHJ4PSI2IiBjbGFzcz0iYm94Ii8+CiAgPHRleHQgeD0iNTYyLjUiIHk9IjMxNyIgY2xhc3M9ImJveC1zdWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaOoua1i+WZqDwvdGV4dD4KCiAgPHBhdGggZD0iTTUyMCAzMTMgSDUwNSIgY2xhc3M9ImVsZWMiIG1hcmtlci1lbmQ9InVybCgjZUFycm93KSIvPgogIDxwYXRoIGQ9Ik00MjUgMzEzIEgzMDUgVjI2MCBIMjgwIiBjbGFzcz0iZWxlYyIgbWFya2VyLWVuZD0idXJsKCNlQXJyb3cpIi8+CgogIDxsaW5lIHgxPSI0MCIgeTE9IjM3MiIgeDI9IjcwIiB5Mj0iMzcyIiBjbGFzcz0iZWxlYyIvPgogIDx0ZXh0IHg9Ijc4IiB5PSIzNzYiIGNsYXNzPSJsZWdlbmQiPueUteS/oeWPtzwvdGV4dD4KICA8bGluZSB4MT0iMTYwIiB5MT0iMzcyIiB4Mj0iMTkwIiB5Mj0iMzcyIiBjbGFzcz0ib3B0Ii8+CiAgPHRleHQgeD0iMTk4IiB5PSIzNzYiIGNsYXNzPSJsZWdlbmQiPuWFieS/oeWPtzwvdGV4dD4KPC9zdmc+Cg==" alt="光模块信号链"></p>
+<h2>3. 模块形态与标准</h2>
+<p>光模块的形态，基本围绕「可插拔」展开：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>典型速率</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SFP/SFP+</td>
+<td>1G/10G</td>
+<td>小体积，电信接入与短距</td>
+</tr>
+<tr>
+<td>QSFP+/QSFP28</td>
+<td>40G/100G</td>
+<td>4 通道，数据中心主力</td>
+</tr>
+<tr>
+<td>QSFP-DD</td>
+<td>400G/800G</td>
+<td>8 通道，向后兼容 QSFP</td>
+</tr>
+<tr>
+<td>OSFP</td>
+<td>400G/800G/1.6T</td>
+<td>8 通道，散热更好，面向 AI 集群</td>
+</tr>
+</tbody>
+</table>
+</div><p>电气侧常见 100G/lane PAM4，正在往 200G/lane 走。光学侧按距离分：</p>
+<ul>
+<li><strong>SR</strong>：850 nm，多模光纤，几十米</li>
+<li><strong>DR/FR</strong>：1310 nm，单模，500 m / 2 km</li>
+<li><strong>ER/ZR</strong>：1550 nm，单模，40 km / 80 km</li>
+<li><strong>CWDM/LWDM/DWDM</strong>：用不同波长在一根光纤里并行</li>
+</ul>
+<h2>4. 三条技术路线</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>光源/器件</th>
+<th>典型距离</th>
+<th>场景</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCSEL + 多模</td>
+<td>850 nm VCSEL、MMF</td>
+<td>&lt;100 m</td>
+<td>数据中心短距</td>
+<td>便宜、低功耗</td>
+</tr>
+<tr>
+<td>EML/DML + 单模</td>
+<td>1310/1550 nm</td>
+<td>500 m–40 km</td>
+<td>数据中心互联、电信</td>
+<td>成熟、长距</td>
+</tr>
+<tr>
+<td>硅光/相干</td>
+<td>CW + 硅光调制器；相干 DSP</td>
+<td>2 km–80 km+</td>
+<td>800G/1.6T、长距</td>
+<td>高集成、高速</td>
+</tr>
+</tbody>
+</table>
+</div><p>再往前一步是 <strong>CPO（共封装光学）</strong>：把光引擎搬到交换芯片旁边，缩短电链路、降低功耗；代价是散热、维修和良率。**LPO（线性可插拔光学）**则是另一个方向：去掉模块里的 DSP，把均衡交给主机 SerDes，换取更低功耗和时延。</p>
+<p>相干模块是另一条线：它不只调强度，还调相位，用 DP-QPSK、16QAM 等格式，把更多比特塞进一个波长，适合长距和骨干网。</p>
+<h2>5. 关键指标</h2>
+<ul>
+<li><strong>速率</strong>：单模块 400G、800G、1.6T；单 lane 100G、200G</li>
+<li><strong>距离</strong>：SR/DR/FR/ER/ZR</li>
+<li><strong>波长</strong>：850/1310/1550 nm，CWDM/LWDM/DWDM</li>
+<li><strong>灵敏度与过载</strong>：接收端能分辨多弱的光</li>
+<li><strong>功耗</strong>：400G 大约 10–15 W，800G 大约 15–30 W；CPO/LPO 的目标是把这个数字压下来</li>
+<li><strong>BER/FEC</strong>：误码率和前向纠错开销</li>
+<li><strong>互操作与成本</strong>：能不能和别家的交换机、光纤、模块互通</li>
+</ul>
+<h2>6. 怎么制造</h2>
+<p>光模块的制造，核心是「把光对准」：</p>
+<ol type="1">
+<li><strong>贴片</strong>：激光器、探测器、Driver/TIA、硅光芯片贴到基板上</li>
+<li><strong>引线/倒装</strong>：金线键合或 flip chip</li>
+<li><strong>光学耦合</strong>：主动对准，把光纤/透镜/波导的耦合损耗压到最低</li>
+<li><strong>封装</strong>：气密或非气密、TEC、散热、外壳</li>
+<li><strong>测试</strong>：burn-in、光功率、眼图、BER、温度循环</li>
+</ol>
+<p>设备上会用到 die bonder、wire bonder、主动对准台、AOI、误码仪和光谱仪。机械和热设计在这里很关键：激光器的波长随温度漂移，TEC 和散热结构直接决定模块能不能稳定工作。</p>
+<h2>7. 历史</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年代</th>
+<th>进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1970s</td>
+<td>第一代光纤通信：850 nm GaAs 光源、多模光纤，几十 Mb/s</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>单模光纤、1.3/1.55 μm InGaAsP 激光器，2.5G/10G</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>EDFA、WDM、10G/40G 传输系统，光模块开始独立成产品</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>可插拔模块：SFP、XFP、QSFP，10G/40G/100G</td>
+</tr>
+<tr>
+<td>2010s</td>
+<td>PAM4、400G、硅光、QSFP-DD/OSFP</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>800G/1.6T、CPO/LPO、相干下沉，AI 集群成为最大驱动力</td>
+</tr>
+</tbody>
+</table>
+</div><h2>8. 产业</h2>
+<ul>
+<li><strong>模块厂</strong>：中际旭创、新易盛、光迅科技、华工正源、海信宽带；Broadcom、Coherent、Lumentum、Fabrinet</li>
+<li><strong>DSP/芯片</strong>：Broadcom、Marvell（Inphi）、MACOM、Semtech</li>
+<li><strong>硅光/CPO</strong>：Intel、Cisco/Acacia、Broadcom</li>
+</ul>
+<p>中国厂商在模块组装和光引擎上份额很高；上游的高速 DSP、部分激光器芯片和硅光平台，仍然是竞争焦点。</p>
+<h2>9. 一句话总结</h2>
+<p>光模块的历史，是把更多带宽塞进更小的封装、更低的功耗：从 1G 到 1.6T，从可插拔到 CPO。它看起来只是一个「小盒子」，里面却同时装着高速电芯片、光芯片、精密光学和热管理——是半导体、光学和精密制造的交汇点。</p>
+</article></html>

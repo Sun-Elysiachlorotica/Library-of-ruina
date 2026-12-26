@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文本语义相似度分析</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>文本语义相似度分析</h1><article><p>《人工智能基础A》实验报告七</p>
+<p>自然语言处理之语义相似度分析</p>
+<h2>实验目的</h2>
+<p>通过本次实验，了解并实现文本语义相似度计算的常见方法，具体目标要求如下：</p>
+<p>理解文本语义相似度计算的基本原理。</p>
+<p>实现常见的语义相似度计算方法（如Word2Vec）等。</p>
+<p>对比不同算法在文本相似度计算中的表现。</p>
+<p>实验内容及要求</p>
+<p>实验步骤（仔细阅读，按照步骤完成实验）</p>
+<p>完成下列题目（形式任意）</p>
+<p>根据下面的表格，计算苹果和大米的余弦相似度和广义Jaccard相似度。</p>
+<p>苹果和大米的余弦相似度为0.358，广义Jaccard相似度为0.171。</p>
+<p>词袋模型实践（注意截图）</p>
+<p>构建两句话的词袋模型并计算相似度</p>
+<p>准备工作</p>
+<p>from sklearn.feature_extraction.text import CountVectorizer from sklearn.metrics.pairwise import cosine_similarity # 输入的两个句子 sentence1 = "……" sentence2 = "……"from sklearn.feature_extraction.text import CountVectorizer from sklearn.metrics.pairwise import cosine_similarity # 输入的两个句子 sentence1 = "……" sentence2 = "……"首先导入所需的模块，然后准备需要计算相似度的句子。在这个例子中，我们将使用 CountVectorizer 来构建词袋模型，并通过 cosine_similarity 来计算句子之间的相似度。大家可以自行输入两个相似但不相同的两个中文句子。</p>
+<p>分词</p>
+<p>import jieba# 使用jieba进行分词def jieba_cut(sentence): return " ".join(jieba.cut(sentence))sentence1_cut = jieba_cut(sentence1)sentence2_cut = jieba_cut(sentence2)import jieba# 使用jieba进行分词def jieba_cut(sentence): return " ".join(jieba.cut(sentence))sentence1_cut = jieba_cut(sentence1)sentence2_cut = jieba_cut(sentence2)下面对中文句子进行分词。</p>
+<p>构建词袋模型</p>
+<h2>使用CountVectorizer构建词袋模型vectorizer = CountVectorizer()# 将两个句子转换为词袋向量X = vectorizer.fit_transform([sentence1_cut, sentence2_cut])# 使用CountVectorizer构建词袋模型vectorizer = CountVectorizer()# 将两个句子转换为词袋向量X = vectorizer.fit_transform([sentence1_cut, sentence2_cut])首先需要把句子转化为词袋模型，每个句子的词袋模型是一个向量，向量的每个维度对应词汇表中的一个词，值是该词在句子中的出现频率。</h2>
+<p>计算余弦相似度</p>
+<h2>计算余弦相似度cosine_sim = cosine_similarity(X[0:1], X[1:2])# 输出相似度print(f"两个句子的余弦相似度为: {cosine_sim[0][0]:.4f}")# 计算余弦相似度cosine_sim = cosine_similarity(X[0:1], X[1:2])# 输出相似度print(f"两个句子的余弦相似度为: {cosine_sim[0][0]:.4f}")通过计算两个向量之间的余弦相似度，我们可以衡量两个句子在词袋空间中的相似度。</h2>
+<p>参考上述代码，尝试构建两句话以上的词袋模型并计算相似度</p>
+<p>from sklearn.feature_extraction.text import CountVectorizer</p>
+<p>from sklearn.metrics.pairwise import cosine_similarity</p>
+<h2>输入的两个句子</h2>
+<p>sentence1 = "今天是端午节我要吃粽子"</p>
+<p>sentence2 = "端午节过后我就要准备考试"</p>
+<p>import jieba</p>
+<h2>使用jieba进行分词</h2>
+<p>def jieba_cut(sentence):</p>
+<p>return " ".join(jieba.cut(sentence))</p>
+<p>sentence1_cut = jieba_cut(sentence1)</p>
+<p>sentence2_cut = jieba_cut(sentence2)</p>
+<h2>使用CountVectorizer构建词袋模型</h2>
+<p>vectorizer = CountVectorizer()</p>
+<h2>将两个句子转换为词袋向量</h2>
+<p>X = vectorizer.fit_transform([sentence1_cut, sentence2_cut])</p>
+<h2>计算余弦相似度</h2>
+<p>cosine_sim = cosine_similarity(X[0:1], X[1:2])</p>
+<h2>输出相似度</h2>
+<p>print(f"两个句子的余弦相似度为: {cosine_sim[0][0]:.4f}")</p>
+<h2>计算余弦相似度</h2>
+<p>cosine_sim = cosine_similarity(X[0:1], X[1:2])</p>
+<h2>输出相似度</h2>
+<p>print(f"两个句子的余弦相似度为: {cosine_sim[0][0]:.4f}")</p>
+<p>两个句子的余弦相似度为: 0.2236</p>
+<p>使用Word2Vec计算文本相似度（注意截图）</p>
+<p>准备工作</p>
+<p>import jiebafrom gensim.models import Word2Vecfrom sklearn.metrics.pairwise import cosine_similarityimport jiebafrom gensim.models import Word2Vecfrom sklearn.metrics.pairwise import cosine_similarity首先导入所需库。我们利用jieba 库来对中文句子进行分词，它能够将句子分解成一个个词语；gensim.models.Word2Vec 用来训练 Word2Vec 模型；cosine_similarity 用于计算句子之间的余弦相似度。</p>
+<p>sentences = [ "我喜欢在清晨喝一杯热茶，享受安静的时光。", "今天是我生日，我准备和家人一起庆祝。", "科技改变了我们的生活，尤其是人工智能的发展。", "早晨的阳光洒在大地上，给一切带来了温暖。", "我喜欢在每天下午来一杯咖啡，它能让我更加集中精神。", "每当下雨时，我喜欢在窗前静静地看着雨滴落下。", "昨晚我和朋友一起去看了一场电影，感觉很放松。", "电脑和手机已经成为现代社会不可或缺的一部分。", "他每天都在健身房锻炼，已经养成了好习惯。", "今天是我的生日，但我与朋友约好了一起在海底捞庆祝。", "我喜欢读科幻小说，因为它们带我进入了另一个未知的世界。"]sentences = [ "我喜欢在清晨喝一杯热茶，享受安静的时光。", "今天是我生日，我准备和家人一起庆祝。", "科技改变了我们的生活，尤其是人工智能的发展。", "早晨的阳光洒在大地上，给一切带来了温暖。", "我喜欢在每天下午来一杯咖啡，它能让我更加集中精神。", "每当下雨时，我喜欢在窗前静静地看着雨滴落下。", "昨晚我和朋友一起去看了一场电影，感觉很放松。", "电脑和手机已经成为现代社会不可或缺的一部分。", "他每天都在健身房锻炼，已经养成了好习惯。", "今天是我的生日，但我与朋友约好了一起在海底捞庆祝。", "我喜欢读科幻小说，因为它们带我进入了另一个未知的世界。"]接下来准备句子数据，可以用下面提供的，也可以自行定义。</p>
+<p>分词</p>
+<p>将输入的句子列表进行中文分词，并输出每个句子的分词结果。</p>
+<h2>使用jieba对句子进行分词def cut_sentences(sentences): return [list(jieba.cut(sentence)) for sentence in sentences]tokenized_sentences = cut_sentences(sentences)# 打印分词后的结果for sentence in tokenized_sentences: print(" ".join(sentence))# 使用jieba对句子进行分词def cut_sentences(sentences): return [list(jieba.cut(sentence)) for sentence in sentences]tokenized_sentences = cut_sentences(sentences)# 打印分词后的结果for sentence in tokenized_sentences: print(" ".join(sentence))</h2>
+<p>模型训练</p>
+<h2>训练Word2Vec模型model = Word2Vec(tokenized_sentences, size=100, window=5, min_count=1, sg=0)# 训练Word2Vec模型model = Word2Vec(tokenized_sentences, size=100, window=5, min_count=1, sg=0) Word2Vec 是一个将单词转换为向量的模型，训练时会从文本中学习词与词之间的语义关系。</h2>
+<p>计算句子向量</p>
+<p>import numpy as np# 计算句子向量def sentence_vector(tokens): vectors = [model.wv[word] for word in tokens if word in model.wv] return np.mean(vectors, axis=0) if vectors else np.zeros(100)# 获取每个句子的词向量sentence_vectors = [sentence_vector(sentence) for sentence in tokenized_sentences]import numpy as np# 计算句子向量def sentence_vector(tokens): vectors = [model.wv[word] for word in tokens if word in model.wv] return np.mean(vectors, axis=0) if vectors else np.zeros(100)# 获取每个句子的词向量sentence_vectors = [sentence_vector(sentence) for sentence in tokenized_sentences] 计算每个句子的词向量平均值，作为句子的向量表示。</p>
+<p>计算相似度</p>
+<h2>计算余弦相似度from sklearn.metrics.pairwise import cosine_similaritycosine_sim = cosine_similarity(sentence_vectors)# 计算余弦相似度from sklearn.metrics.pairwise import cosine_similaritycosine_sim = cosine_similarity(sentence_vectors)利用cosine_similarity 来计算句子之间的余弦相似度。</h2>
+<p>可视化结果</p>
+<p>可以用热图来可视化结果，热图中的每个格子表示两个句子之间的余弦相似度。</p>
+<p>import seaborn as snsimport matplotlib.pyplot as pltplt.figure(figsize=(10, 8))sns.heatmap(cosine_sim, annot=True, cmap="coolwarm", xticklabels=[f"句子{i+1}" for i in range(len(sentences))], yticklabels=[f"句子{i+1}" for i in range(len(sentences))], fmt=".2f")plt.title("句子余弦相似度热图")plt.show()import seaborn as snsimport matplotlib.pyplot as pltplt.figure(figsize=(10, 8))sns.heatmap(cosine_sim, annot=True, cmap="coolwarm", xticklabels=[f"句子{i+1}" for i in range(len(sentences))], yticklabels=[f"句子{i+1}" for i in range(len(sentences))], fmt=".2f")plt.title("句子余弦相似度热图")plt.show()</p>
+<p>作业上交内容与事项：</p>
+<p>按照要求完成实验并将关键步骤实验结果进行截图记录，注意文档工整。</p>
+<p>请在截止日期内提交，若逾期提交，成绩会被适当打折。</p>
+<p>本次作业上交内容：</p>
+<p>实验报告文档(.docx)</p>
+<h2>三、实验感受与记录</h2>
+<p>3-1、实验感受（总结实验过程中的收获或疑问）</p>
+<p>Jutyternote 对于我们这种入门级开发者非常友好。</p>
+<p>就是实验中途总是要注意环境以及配置文件的完整性，以及是否因为更新导致的关键变量名改变而做出调整。</p>
+<p>3-2、实验记录（截取一些操作界面放置于如下）</p>
+</article></html>

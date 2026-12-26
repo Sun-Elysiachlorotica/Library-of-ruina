@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>波动率图像</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>波动率图像</h1><article><pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+from scipy.interpolate import make_interp_spline
+from mpl_toolkits.mplot3d import Axes3D
+
+# ===================== BSM 强制计算隐含波动率（无价格过滤） =====================
+def bsm_price(S, K, T, r, q, sigma, opt_type="call"):
+    d1 = (np.log(S/K) + (r - q + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
+    d2 = d1 - sigma * np.sqrt(T)
+    if opt_type == "call":
+        return S * np.exp(-q*T) * norm.cdf(d1) - K * np.exp(-r*T) * norm.cdf(d2)
+    return K * np.exp(-r*T) * norm.cdf(-d2) - S * np.exp(-q*T) * norm.cdf(-d1)
+
+def bsm_vega(S, K, T, r, q, sigma):
+    d1 = (np.log(S/K) + (r - q + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
+    return S * np.exp(-q*T) * norm.pdf(d1) * np.sqrt(T)
+
+def calc_iv(price, S, K, T, r, q, opt_type="call"):
+    sigma = 0.3
+    tol = 1e-6
+    max_iter = 200
+    for _ in range(max_iter):
+        p = bsm_price(S, K, T, r, q, sigma, opt_type)
+        diff = p - price
+        v = bsm_vega(S, K, T, r, q, sigma)
+        if abs(diff) &lt; tol:
+            return round(sigma, 4)
+        if abs(v) &lt; 1e-8:
+            break
+        sigma -= diff / v
+        sigma = max(1e-4, min(sigma, 3.0))
+    return round(sigma, 4)
+
+# ===================== 剔除极端异常值（3σ原则） =====================
+def remove_outliers(df, col):
+    mean = df[col].mean()
+    std = df[col].std()
+    return df[(df[col] &gt;= mean - 3*std) &amp; (df[col] &lt;= mean + 3*std)]
+
+# ===================== 3D 光滑曲线拟合（核心：曲线，非曲面） =====================
+def smooth_3d_curve(x, y, z):
+    # 按X轴（行权价）排序，保证曲线流畅
+    sorted_idx = np.argsort(x)
+    x = np.array(x)[sorted_idx]
+    y = np.array(y)[sorted_idx]
+    z = np.array(z)[sorted_idx]
+
+    # 样条插值生成光滑曲线
+    x_smooth = np.linspace(x.min(), x.max(), 300)
+    y_smooth = make_interp_spline(x, y)(x_smooth)
+    z_smooth = make_interp_spline(x, z)(x_smooth)
+    return x_smooth, y_smooth, z_smooth
+
+# ===================== 基础参数 =====================
+S = 4.749
+r = 0.02
+q = 0.0
+T = 0.1
+
+# ===================== 读取数据 + 计算全部波动率 =====================
+df = pd.read_excel("期权价格.xlsx")
+df.columns = ["认购权利金", "行权价", "认沽权利金", "到期时间"]
+
+# 计算所有期权的隐含波动率
+df["认购波动率(IV)"] = df.apply(lambda x: calc_iv(x["认购权利金"], S, x["行权价"], T, r, q, "call"), axis=1)
+df["认沽波动率(IV)"] = df.apply(lambda x: calc_iv(x["认沽权利金"], S, x["行权价"], T, r, q, "put"), axis=1)
+
+# 剔除极端值
+df_call = remove_outliers(df, "认购波动率(IV)")
+df_put = remove_outliers(df, "认沽波动率(IV)")
+
+# ===================== 控制台输出：全部期权波动率 =====================
+print("="*80)
+print("📊 全部期权隐含波动率（完全相信市场价格，无过滤）")
+print("="*80)
+print(df"行权价", "认购权利金", "认购波动率(IV)", "认沽权利金", "认沽波动率(IV)".to_string(index=False))
+print("="*80)
+print(f"总数据条数：{len(df)}")
+print(f"认购有效（去极端值）：{len(df_call)} 条")
+print(f"认沽有效（去极端值）：{len(df_put)} 条")
+
+# ===================== 绘制 3D 散点 + 光滑曲线（无曲面！） =====================
+plt.rcParams["font.sans-serif"] = ["SimHei"]
+plt.rcParams["axes.unicode_minus"] = False
+fig = plt.figure(figsize=(18, 8))
+
+# -------- 左图：认购期权 3D 光滑曲线 --------
+ax1 = fig.add_subplot(121, projection='3d')
+# 散点
+ax1.scatter(df_call["行权价"], df_call["认购权利金"], df_call["认购波动率(IV)"],
+            c='red', s=100, label='认购散点')
+# 光滑曲线
+x1_sm, y1_sm, z1_sm = smooth_3d_curve(df_call["行权价"], df_call["认购权利金"], df_call["认购波动率(IV)"])
+ax1.plot(x1_sm, y1_sm, z1_sm, c='red', linewidth=3, label='认购拟合曲线')
+
+ax1.set_title('认购期权 | 行权价-权利金-波动率 光滑曲线', fontsize=14)
+ax1.set_xlabel('行权价', fontsize=12)
+ax1.set_ylabel('认购权利金', fontsize=12)
+ax1.set_zlabel('隐含波动率', fontsize=12)
+ax1.legend()
+ax1.grid(True)
+
+# -------- 右图：认沽期权 3D 光滑曲线 --------
+ax2 = fig.add_subplot(122, projection='3d')
+# 散点
+ax2.scatter(df_put["行权价"], df_put["认沽权利金"], df_put["认沽波动率(IV)"],
+            c='blue', s=100, label='认沽散点')
+# 光滑曲线
+x2_sm, y2_sm, z2_sm = smooth_3d_curve(df_put["行权价"], df_put["认沽权利金"], df_put["认沽波动率(IV)"])
+ax2.plot(x2_sm, y2_sm, z2_sm, c='blue', linewidth=3, label='认沽拟合曲线')
+
+ax2.set_title('认沽期权 | 行权价-权利金-波动率 光滑曲线', fontsize=14)
+ax2.set_xlabel('行权价', fontsize=12)
+ax2.set_ylabel('认沽权利金', fontsize=12)
+ax2.set_zlabel('隐含波动率', fontsize=12)
+ax2.legend()
+ax2.grid(True)
+
+plt.tight_layout()
+plt.show()</code></pre>
+</article></html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>价值投资10年成长 DCF</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>价值投资10年成长 DCF</h1><article><pre><code>def dcf_valuation(initial_fcf,            # 基期自由现金流（亿元，仅恒定增长率模式使用）
+                  growth_rates,           # 恒定增长率(float) 或 未来10年自由现金流列表(长度10)
+                  discount_rate,          # 折现率，如 0.14
+                  terminal_growth_rate,   # 永续增长率，如 0.03
+                  shares_outstanding,     # 总股本（亿股）
+                  verbose=True):
+    """
+    DCF估值，支持两种模式：
+    1. 恒定增长率模式：growth_rates 传入数字，用初始现金流 + 恒定增长率预测未来10年。
+    2. 直接预测模式：growth_rates 传入长度为10的列表，直接作为未来10年的自由现金流（支持负数亏损年）。
+    """
+    # ---------- 模式判断 ----------
+    if isinstance(growth_rates, (int, float)):
+        # 恒定增长率模式（原有逻辑）
+        growth_list = [growth_rates] * 10
+        fcf_list = []
+        fcf = initial_fcf
+        for g in growth_list:
+            fcf = fcf * (1 + g)
+            fcf_list.append(fcf)
+    elif isinstance(growth_rates, list):
+        if len(growth_rates) != 10:
+            raise ValueError("growth_rates 若为列表，长度必须为10（未来10年预测值）")
+        # 直接使用传入的列表作为未来10年自由现金流（关键改动）
+        fcf_list = list(growth_rates)
+    else:
+        raise TypeError("growth_rates 必须是数字或长度为10的列表")
+
+    # 永续价值依赖第10年为正
+    if fcf_list[-1] &lt;= 0:
+        raise ValueError("用于计算永续价值的第10年自由现金流必须为正，请调整预测")
+
+    # ---------- 折现计算 ----------
+    pv_sum = 0.0
+    if verbose:
+        print("\n=== 未来10年自由现金流折现 ===")
+        print("年份\t自由现金流(亿元)\t折现因子\t现值(亿元)")
+
+    for i, fcf in enumerate(fcf_list, start=1):
+        pv_factor = 1 / ((1 + discount_rate) ** i)
+        pv = fcf * pv_factor
+        pv_sum += pv
+        if verbose:
+            print(f"{i}\t{fcf:.2f}\t\t{pv_factor:.4f}\t\t{pv:.2f}")
+
+    if verbose:
+        print(f"\n前10年折现总和: {pv_sum:.2f} 亿元")
+
+    # 永续价值
+    fcf_11 = fcf_list[-1] * (1 + terminal_growth_rate)
+    terminal_value = fcf_11 / (discount_rate - terminal_growth_rate)
+    terminal_pv = terminal_value / ((1 + discount_rate) ** 10)
+
+    if verbose:
+        print(f"\n第11年自由现金流: {fcf_11:.2f} 亿元")
+        print(f"永续价值(第11年末): {terminal_value:.2f} 亿元")
+        print(f"永续价值现值: {terminal_pv:.2f} 亿元")
+
+    enterprise_value = pv_sum + terminal_pv
+    price_per_share = enterprise_value / shares_outstanding
+
+    if verbose:
+        print(f"\n企业内在价值合计: {enterprise_value:.2f} 亿元")
+        print(f"总股本: {shares_outstanding:.2f} 亿股")
+        print(f"每股内在价值: {price_per_share:.2f} 元")
+
+    return enterprise_value, price_per_share
+
+if __name__ == "__main__":
+    # ========== 示例1：直接传入未来10年净利润预测列表（支持亏损） ==========
+    print("========== 模式1：直接预测净利润（含亏损年） ==========")
+    profit_forecast = [70, 140,280, 560,560,560,560,560,560,560]  # 亿元
+    value1, price1 = dcf_valuation(
+        initial_fcf=None,          # 列表模式下该参数不会被使用
+        growth_rates=profit_forecast,
+        discount_rate=0.08,
+        terminal_growth_rate=0.01,
+        shares_outstanding=37.56
+    )
+
+    # ========== 示例2：传统恒定增长率模式 ==========
+    print("\n\n========== 模式2：恒定增长率（1%） ==========")
+    value2, price2 = dcf_valuation(
+        initial_fcf=37.94,
+        growth_rates=0.20,        # 每年增长
+        discount_rate=0.03
+,
+        terminal_growth_rate=0.01,
+        shares_outstanding=37.56
+
+    )
+
+    print("\n" + "="*50)
+    print("提示：列表模式下请确保第10年数值为正，否则永续价值计算无效。")</code></pre>
+</article></html>

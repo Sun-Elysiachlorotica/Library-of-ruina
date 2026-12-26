@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="MOCVD 设备系统示意">
+  <style>
+    .bg { fill: #F7F7F8; }
+    .frame { fill: #FFFFFF; stroke: #D4D4D8; }
+    .reactor { fill: #FFFFFF; stroke: #0FDC78; stroke-width: 1.5; }
+    .title { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 600; }
+    .label { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .strong { fill: #171717; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; font-weight: 600; }
+    .muted { fill: #52525B; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; }
+    .green { fill: #004D26; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; font-weight: 600; }
+    .mono { fill: #52525B; font-family: "Consolas","JetBrains Mono",monospace; font-size: 13px; }
+    .wire { stroke: #A1A1AA; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .gas { stroke: #0FDC78; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+    .leader { stroke: #A1A1AA; stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="grayArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="greenArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#0FDC78"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="720" height="430" rx="12"/>
+  <text x="30" y="34" class="title">MOCVD 设备：源、腔、尾气三件事</text>
+
+  <rect x="40" y="56" width="160" height="208" rx="12" class="frame"/>
+  <text x="52" y="80" class="label" font-weight="600">源柜</text>
+
+  <rect x="52" y="92" width="136" height="42" rx="8" class="frame"/>
+  <text x="62" y="110" class="strong">MO 鼓泡器</text>
+  <text x="62" y="126" class="muted">TMGa / TMAl</text>
+
+  <rect x="52" y="144" width="136" height="42" rx="8" class="frame"/>
+  <text x="62" y="162" class="strong">氢化物</text>
+  <text x="62" y="178" class="muted">NH₃ / AsH₃</text>
+
+  <rect x="52" y="196" width="136" height="42" rx="8" class="frame"/>
+  <text x="62" y="214" class="strong">载气</text>
+  <text x="62" y="230" class="muted">H₂ / N₂</text>
+
+  <path d="M200 113 H230" class="wire" marker-end="url(#grayArrow)"/>
+  <path d="M200 165 H230" class="wire" marker-end="url(#grayArrow)"/>
+  <path d="M200 217 H230" class="wire" marker-end="url(#grayArrow)"/>
+
+  <rect x="230" y="96" width="90" height="154" rx="10" class="frame"/>
+  <text x="275" y="132" class="strong" text-anchor="middle">MFC</text>
+  <text x="275" y="152" class="muted" text-anchor="middle">混气 / 切换</text>
+  <text x="275" y="172" class="mono" text-anchor="middle">run / vent</text>
+  <text x="275" y="204" class="muted" text-anchor="middle">按配方切换</text>
+
+  <path d="M320 173 H338 V92 H375" class="wire" marker-end="url(#grayArrow)"/>
+
+  <rect x="350" y="56" width="250" height="274" rx="12" class="reactor"/>
+  <text x="475" y="78" class="muted" text-anchor="middle">喷淋头</text>
+  <rect x="375" y="84" width="200" height="16" rx="4" fill="#E4E4E7" stroke="#A1A1AA"/>
+  <circle cx="390" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="420" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="450" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="480" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="510" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="540" cy="92" r="1.6" fill="#A1A1AA"/>
+  <circle cx="560" cy="92" r="1.6" fill="#A1A1AA"/>
+
+  <path d="M420 104 V220" class="gas" marker-end="url(#greenArrow)"/>
+  <path d="M475 104 V214" class="gas" marker-end="url(#greenArrow)"/>
+  <path d="M530 104 V220" class="gas" marker-end="url(#greenArrow)"/>
+
+  <rect x="400" y="240" width="150" height="18" rx="3" fill="#E4E4E7" stroke="#A1A1AA"/>
+  <rect x="430" y="234" width="90" height="6" fill="#A1A1AA"/>
+  <text x="475" y="230" class="muted" text-anchor="middle">衬底</text>
+
+  <rect x="415" y="258" width="120" height="14" rx="3" fill="#EFEFF2" stroke="#D4D4D8"/>
+  <text x="475" y="269" class="muted" text-anchor="middle">加热</text>
+
+  <text x="475" y="300" class="muted" text-anchor="middle">低压 50–500 Torr</text>
+
+  <path d="M475 330 V358" class="wire" marker-end="url(#grayArrow)"/>
+  <rect x="370" y="358" width="210" height="40" rx="8" class="frame"/>
+  <text x="475" y="383" class="muted" text-anchor="middle">真空泵 + 尾气洗涤</text>
+
+  <path d="M600 180 H620" class="leader"/>
+  <rect x="620" y="150" width="60" height="60" rx="8" class="frame"/>
+  <text x="650" y="174" class="muted" text-anchor="middle">原位</text>
+  <text x="650" y="192" class="muted" text-anchor="middle">监测</text>
+</svg>

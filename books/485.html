@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>面投影微立体光刻在 MEMS 制造中的应用</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>面投影微立体光刻在 MEMS 制造中的应用</h1><article><p>面投影微立体光刻（PµSL）在 MEMS 制造中的应用</p>
+<p>　　机械工程</p>
+<p>概述：PµSL 把整层截面一次投到树脂表面，一次曝光固化一层，既能在微米级特征下成形真正的三维结构，又保住了厘米量级的幅面——这样的优势在微纳加工里并不多见。本文先说明光路与单层成形循环，用固化深度和曝光剂量的关系划出工艺窗口，再从面内分辨率、层厚、深宽比、表面质量和材料体系五个方面给它定位，并与硅基 DRIE、LIGA、软光刻逐项对照。结论：PµSL 的长处是几何自由度和无掩模的快速迭代，短处是最小特征比硅基工艺大一个数量级，深宽比不及 DRIE 与 LIGA，电学功能也不能原生获得。微流控、微针电极、流速传感器和电热执行器的例子都指向同一种分工——PµSL 做结构，导电、敏感与封装交给喷印、金属化或硅基后道。它合适的位置是小批量、真三维、以结构为主的原型验证与中试；批量生产仍旧需要交给平面工艺。</p>
+<p>1　从增材制造到MEMS</p>
+<p>微机电系统（MEMS）的制造长期以硅基平面工艺为核心：光刻定义图形，刻蚀与沉积完成材料转移，键合实现封装与互连。这套体系在特征尺寸、批次一致性和电学集成上优势明显，代价是结构基本被锁在二维平面里，或者靠多层堆叠勉强拼出准三维的形态。如果想要真正的三维几何，就得增加掩模层数和对准次数，周期与成本也随层数迅速上升[1-2]。</p>
+<p>增材制造走的是另一条路：材料逐层累加，几何复杂度几乎不带来额外工序[2-3]。在微米与亚微米尺度上，目前比较成熟的有双光子聚合（2PP）、面投影微立体光刻（PµSL）、激光直写以及喷墨/气溶胶喷印。2PP 靠飞秒激光的非线性吸收把固化限制在焦点附近，特征尺寸能达到亚微米尺度，但它是逐点串行扫描，效率和可加工体积都受限[3]；喷印类方法擅长在既有基底上沉积功能材料，独立构建高深宽比的三维结构却很吃力[4]。PµSL 的位置在两者之间：数字微镜阵列生成整层图案，一次曝光成形一层，在数微米特征与厘米级幅面之间取得折中，也是近年在 MEMS 器件层面真正出现实例较多的一类微纳增材工艺[4-5]。</p>
+<p>选这个题目，一半是因为它卡在 MEMS 与增材制造两门课的交界处。笔者更想弄清楚的是：一种以“打印”为核心的工艺，究竟能在多大程度上嵌进原本属于平面工艺的器件链条。全文按光路与成形机理、工艺窗口、能力边界、与传统工艺的差异、器件应用中的分工依次展开。</p>
+<p>2　原理与装置</p>
+<p>PµSL 的光路并不复杂：光源、准直与匀光、图案发生器、缩微物镜，再加一个树脂槽（图 1）。图案发生器是数字微镜阵列（DMD），每块微镜对应一个像素，整层截面由切片软件栅格化后加载上去；缩微物镜把 DMD 面按倍率 M 缩小，成像于树脂液面。设 DMD 的像素间距为 p，投影像素尺寸 p′ 就是</p>
+<p>p′=pM（1）</p>
+<p>这是面内分辨率的几何上限。p 在十微米量级、M 取十左右时，p′ 可以做到微米以下；但物镜的数值孔径与衍射极限随即接手，实际能分辨的特征通常还是大于投影像素尺寸。同一套光学系统里，缩小倍率和曝光幅面又是一对矛盾：M 越大，投影像素越小，单次覆盖的面积按 M2 缩小。设备因此在工程上分成高分辨率小幅面和低分辨率大幅面两类，选型时得同时盯住最小特征和最大轮廓尺寸。</p>
+<p>图 1　PµSL 光学系统与逐层成形装置原理</p>
+<p>单层成形只有四个动作（图 2）：平台下降，让液态树脂铺满已固化的表面；DMD 加载该层图案，整面曝光；曝光区交联固化，同时与上一层形成化学键合；平台再降一个层厚 Δz，进入下一循环。层厚由平台步距决定，一般几微米到几十微米。层厚小，台阶效应弱，层数却增加，总时长近似线性地涨上去。</p>
+<p>图 2　单层成形循环的四个步骤</p>
+<p>普通 DLP 是等倍投影，投影像素就是光机像素，分辨率被器件像素间距卡住，通常停在数十微米；PµSL 用缩微物镜把像素压小，代价是幅面和景深。分辨率不是免费的，它和可打印尺寸此消彼长。</p>
+<p>3　工艺窗口与能力边界</p>
+<p>光敏树脂的固化深度随累积曝光剂量单调增加，常用经验公式写作</p>
+<p>Cd=DplnEEc（2）</p>
+<p>式中 Cd 是固化深度，E 为曝光剂量（光强与时间的乘积），Ec 是临界剂量，Dp 为树脂的穿透特征深度。图 3 的横轴取了对数，曲线因此是一条直线。回到线性坐标，剂量接近临界值时固化深度对剂量极其敏感，光强稍有波动就能看出差别；剂量继续加大、固化深度远超层厚，又会过固化、特征展宽。</p>
+<p>图 3　固化深度随曝光剂量的变化与工艺窗口</p>
+<p>工艺窗口由两条边界夹出来。下界是保证层间粘接所需的最小固化深度，略大于层厚 Δz；上界是不引起明显展宽的最大固化深度。窗口宽窄取决于树脂的 Dp 和 Ec，也取决于光源的均匀性。Dp 小的树脂窗口窄，分辨率好；Dp 大的树脂窗口宽，单层却固化得更深，展宽容易一层层累积。真正的难处还不在窗口本身，而在层与层之间。曝光多在含氧环境下进行，氧气会淬灭自由基，新固化表面因此留下一层没有完全反应的凝胶层；这层在下一层曝光时参与交联，反而提高了结合强度。阻聚太强，就会出现分层和层间空隙。设备于是靠气氛控制、静置时间和分段曝光来平衡粘接与展宽，实际上是在两个坏结果之间取一个能接受的点。</p>
+<p>固化阈值还有另一个后果：实际固化区总比光斑或像素的几何投影大一点，表现为线宽展宽 Δw（图 4c）。Δw 大致与曝光剂量的对数成正比，于是同一层里不同尺寸的特征并非等量展宽，最小可分辨特征也就有了下限；深宽比同样被侧向展宽压着，达不到深反应离子刻蚀的水平。</p>
+<p>图 4　面内分辨率损失的四个来源</p>
+<p>丙烯酸酯和环氧体系聚合时都伴随体积收缩，收缩率通常在百分之几。收缩不均匀会引入翘曲与尺寸偏差，薄壁、悬臂这类结构尤其敏感。往树脂里填陶瓷或金属颗粒可以改善力学与功能性能，代价是多出脱脂和烧结两道工序，而烧结的线收缩能到 15%—20%，建模阶段就得预补偿。后处理还包括去支撑、清洗残胶与二次固化，残胶清不干净会直接影响器件的生物相容性。</p>
+<p>把这几项放在一起看，能力边界大致为此：面内分辨率由投影像素和缩微倍率共同决定，衍射与阈值展宽再打一次折扣；投影像素进到 1—2 μm 时，单次曝光幅面通常只剩数十毫米见方。要更大的轮廓，只能拼接曝光或者降低倍率，前者引入拼接误差，后者牺牲分辨率。层厚一般在 1—25 μm，与树脂黏度、流平时间和平台精度都有关；深宽比受层间结合与侧向展宽两头拉扯，常见水平在 10 量级，早期系统曾报道 1.2 μm 分辨率、深宽比 16 的微管[6]。表面质量则是两类台阶的叠加——面内像素离散造成的边缘锯齿，层间堆叠造成的侧壁台阶。两者都与像素尺寸、层厚同阶，粗糙度落在亚微米到数微米之间。对低粗糙度有要求的光学面、密封面，还得抛光、涂层，或者干脆换工艺。</p>
+<p>材料仍以丙烯酸酯和环氧类光敏树脂为主，功能化靠填充：陶瓷填料经脱脂烧结变成陶瓷结构，磁性颗粒赋予硬磁特性[8]。导电填料比较麻烦，渗流阈值和固化收缩难以兼顾，直接做电极的例子并不多。填料还会抬高黏度，影响铺层均匀性和最小层厚——材料功能化与分辨率之间的矛盾，主要卡在这里。打印树脂的力学数据目前多来自微梁之类的简单试样[10]，跟硅基材料相比还很不充分。</p>
+<p>表 1　PµSL 典型工艺能力区间</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>典型范围</th>
+<th>主要影响因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面内最小特征</td>
+<td>1—10 μm</td>
+<td>投影像素 p/M、衍射极限、阈值展宽</td>
+</tr>
+<tr>
+<td>单层厚度</td>
+<td>1—25 μm</td>
+<td>平台步距、树脂黏度与流平</td>
+</tr>
+<tr>
+<td>最大成形幅面</td>
+<td>毫米至厘米级</td>
+<td>物镜倍率与 DMD 尺寸</td>
+</tr>
+<tr>
+<td>深宽比</td>
+<td>约 10 量级</td>
+<td>层间结合强度、侧向展宽</td>
+</tr>
+<tr>
+<td>表面粗糙度 Ra</td>
+<td>亚微米至数微米</td>
+<td>像素台阶、层间台阶、收缩</td>
+</tr>
+<tr>
+<td>材料体系</td>
+<td>丙烯酸酯、环氧、陶瓷/磁性填充复合树脂</td>
+<td>填料含量与黏度</td>
+</tr>
+</tbody>
+</table>
+</div><p>注：表中为公开文献与商用系统常见量级的归纳，具体数值随设备配置与树脂牌号变化[1-2,6]。</p>
+<p>4　与传统工艺的对比</p>
+<p>硅基工艺用光刻定义图形，用深反应离子刻蚀（DRIE）做高深宽比结构。Bosch 工艺在刻蚀与钝化之间反复切换，深宽比能到 20—30，侧壁留下扇贝状起伏；特征尺寸可以做到亚微米以下。每层一套掩模，设计迭代以周或月计，换来的是稳定的机械与电学性能，以及与 CMOS 工艺的兼容性。</p>
+<p>LIGA 用同步辐射 X 光对厚胶曝光，再电铸金属，深宽比超过 100，精度到亚微米，适合金属微结构与模具。缺点也明显：X 光掩模、同步辐射源，设备门槛和成本都是最高的，周期长，材料基本限于金属。软光刻走的是另一条路——母模翻制 PDMS，成本低、生物相容性好，微流控里几乎到处是它；但 PDMS 模量低，结构容易塌，深宽比通常不到 10，而且本质上仍是平面工艺，母模本身还得靠光刻做。</p>
+<p>四类工艺的差别汇总在表 2 里。图 5 对比了硅基光刻与 PµSL 的工序链，图 6 是笔者按五个维度给出的定性评分，图 7 把最小特征和深宽比放在同一张量级图上。</p>
+<p>图 5　硅基光刻与 PµSL 的工序链对比</p>
+<p>表 2　PµSL 与传统微加工工艺的对比</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>PµSL</th>
+<th>硅基光刻 + DRIE</th>
+<th>LIGA</th>
+<th>软光刻/PDMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可成形几何</td>
+<td>真三维、自由曲面</td>
+<td>2.5D，多层堆叠近似</td>
+<td>2.5D，高深宽比</td>
+<td>2.5D，平面为主</td>
+</tr>
+<tr>
+<td>最小特征</td>
+<td>1—10 μm</td>
+<td>亚微米至百纳米</td>
+<td>亚微米</td>
+<td>数微米</td>
+</tr>
+<tr>
+<td>深宽比</td>
+<td>10—16</td>
+<td>20—30</td>
+<td>&gt;100</td>
+<td>&lt;10</td>
+</tr>
+<tr>
+<td>结构材料</td>
+<td>树脂及复合体系</td>
+<td>硅、介质、金属</td>
+<td>金属（Ni 等）</td>
+<td>PDMS 等弹性体</td>
+</tr>
+<tr>
+<td>电学功能</td>
+<td>需后处理/异质集成</td>
+<td>原生具备</td>
+<td>金属结构自带</td>
+<td>需另做电极</td>
+</tr>
+<tr>
+<td>掩模/版图</td>
+<td>无掩模</td>
+<td>每层一套掩模</td>
+<td>X 光掩模，成本高</td>
+<td>需母模</td>
+</tr>
+<tr>
+<td>迭代周期</td>
+<td>小时级</td>
+<td>周至月级</td>
+<td>周级</td>
+<td>天级</td>
+</tr>
+<tr>
+<td>批量经济性</td>
+<td>小批量占优</td>
+<td>大批量占优</td>
+<td>中大批量</td>
+<td>中小批量</td>
+</tr>
+<tr>
+<td>CMOS 兼容性</td>
+<td>差</td>
+<td>好</td>
+<td>差</td>
+<td>差</td>
+</tr>
+</tbody>
+</table>
+</div><p>图 6　笔者主观判断的三类工艺的多维能力定性对比</p>
+<p>图 7　最小特征尺寸与深宽比的量级对比</p>
+<p>四类工艺里，只有 PµSL 能直接成形真三维自由曲面，其余三类都得靠多层堆叠去逼近。代价有三条：最小特征比硅基工艺大一个数量级左右；深宽比 10—16，低于 DRIE 的 20—30 和 LIGA 的 100 以上，但高于软光刻；电学功能不能原生获得，电极与互连只能后做。所以 PµSL 替代不了平面工艺，它的价值在于做平面工艺做不出来的几何。</p>
+<p>5　在 MEMS 器件中的应用</p>
+<p>微流控和微针是 PµSL 最直接的应用场景。三维通道、混合单元、锥形针体，都是典型的自由曲面加高深宽比，用平面工艺要多次键合，用 PµSL 一次成形。已有工作用 PµSL 直接打印陶瓷基底微针神经电极的针体，根部直径约 120 μm，单针接触面积小到 0.01 mm2，互连则靠打印时同步成形的自对准掩模完成图形化[5]。多材料 PolyJet 打印也被用来直接组装微流控器件[11]，价值同样在减少键合步骤。</p>
+<p>传感器方面，比较有代表性的是 PµSL 与气溶胶喷印（AJP）混合制作的 MEMS 级毛发式流速传感器，先以会议论文发表，后来扩展成期刊论文[4,12]。器件仿海豹胡须的起伏截面，柱体用 PµSL 以 10 μm 层厚一次打出，根部的人工毛囊里留了一条 500 μm 宽的微通道，灌入石墨烯纳米片压阻墨水，成为敏感单元[12]。柱体本身不导电，敏感功能全靠这道导电层，工艺链因此断成两段（图 8）：PµSL 成形结构，去支撑、清洗、二次固化，表面活化之后由 AJP 沉积导电层，最后退火封装。实测应变系数拉伸 16.57、压缩 10.67，能分辨 0.5 μm 的振动位移（至 70 Hz），3000 次循环后输出仍然稳定[12]。更早的例子是 2013 年，有人用立体光刻做微液压结构，再和硅基压阻单元拼成二维流向传感器阵列[9]。</p>
+<p>图 8　结构与电学功能分离的混合工艺链</p>
+<p>执行器这边，打印主要承担柔性铰链、框架、膜片这些结构件。有研究用 DLP 和 2PP 分别成形同一个电热执行器设计，实测位移 8 μm 和 6 μm，DLP 在表面质量与成形速度上更好[7]。同一个设计换一种工艺，位移差出 25% 左右，跟调整结构参数的量级相当——工艺选择不能只当成实现手段来看。多材料打印把结构之外的功能也并进一次成形：以尼龙与 NdFeB 复合材料熔融沉积共打印，做出层厚 100 μm、内含整体硬磁体的微型磁性执行器，3.1 V 驱动下位移 50 μm，一阶模态约 592 Hz[8]。这个器件的特征尺寸在百微米量级，已经超出严格意义上的 MEMS，此处引用只说明多材料一体成形可行，它的性能数据不能拿来评价 MEMS 器件。</p>
+<p>几个案例摆在一起，工艺分工是同一条：打印负责几何复杂、批量小、无源的结构，电学、敏感与封装交给喷印、金属化或硅基后道。表 3 按这个口径做了汇总。</p>
+<p>表 3　典型 MEMS 器件的工艺分工</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>器件</th>
+<th>工艺组合</th>
+<th>打印承担</th>
+<th>非打印环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三维微通道、微针</td>
+<td>PµSL</td>
+<td>通道、锥形针体</td>
+<td>键合、电极、封装</td>
+</tr>
+<tr>
+<td>毛发式流速传感器</td>
+<td>PµSL + AJP</td>
+<td>高深宽比柱阵列</td>
+<td>导电层、引线</td>
+</tr>
+<tr>
+<td>陶瓷基底微针电极</td>
+<td>PµSL + 金属化</td>
+<td>陶瓷结构体</td>
+<td>导电层、绝缘层</td>
+</tr>
+<tr>
+<td>电热微执行器</td>
+<td>DLP 或 2PP</td>
+<td>柔性臂、支撑</td>
+<td>电极</td>
+</tr>
+<tr>
+<td>磁性微执行器</td>
+<td>多材料 FFF</td>
+<td>框架、膜片、磁体</td>
+<td>驱动线圈</td>
+</tr>
+</tbody>
+</table>
+</div><p>注：据文献[4-5,7-8]整理。</p>
+<p>这条分工线也标出了 PµSL 在 MEMS 里的位置。它不会取代光刻，短期内也很难把电学功能包进来；但在小批量、真三维、结构主导的场合，比如原型验证、中试、封装前的结构件，它的迭代速度和几何自由度是平面工艺给不了的。</p>
+<h2>参考文献</h2>
+<p>[1]　DE PASQUALE G. Additive manufacturing of micro-electro-mechanical systems (MEMS)[J]. Micromachines, 2021, 12(11): 1374. DOI: 10.3390/mi12111374.</p>
+<p>[2]　KUMAR S, BHUSHAN P, PANDEY M, et al. Additive manufacturing as an emerging technology for fabrication of microelectromechanical systems (MEMS)[J]. Journal of Micromanufacturing, 2019. DOI: 10.1177/2516598419843688.</p>
+<p>[3]　BASU P. Advancements in two-photon polymerization (2PP) for micro and nanoscale fabrication[J]. Nanomanufacturing, 2026, 6(1): 1. DOI: 10.3390/nanomanufacturing6010001.</p>
+<p>[4]　TEKIN E, CAO M, KOTTAPALLI A G P. True MEMS-scale hair-like flow sensors fabricated via hybrid projection micro-stereolithography and aerosol jet printing[C]//2026 IEEE 39th International Conference on Micro Electro Mechanical Systems (MEMS). 2026. DOI: 10.1109/MEMS64181.2026.11419331.</p>
+<p>[5]　HUANG Z, LIU R, MA X, et al. Manufacturing ceramic-substrate microneedle neural electrode (c-μNeurode) with projection micro-stereolithography (PµSL) technology[C]//2026 IEEE 39th International Conference on Micro Electro Mechanical Systems (MEMS). 2026. DOI: 10.1109/MEMS64181.2026.11419532.</p>
+<p>[6]　ZHANG X, JIANG X N, SUN C. Micro-stereolithography for MEMS[C]//Proceedings of the ASME International Mechanical Engineering Congress and Exposition. 1998. DOI: 10.1115/IMECE1998-1216.</p>
+<p>[7]　ULKIR O. Design and fabrication of an electrothermal MEMS micro-actuator with 3D printing technology[J]. Materials Research Express, 2020. DOI: 10.1088/2053-1591/aba8e3.</p>
+<p>[8]　TAYLOR A P, VELEZ CUERVO C, ARNOLD D P, et al. Fully 3D-printed, monolithic, mini magnetic actuators for low-cost, compact systems[J]. Journal of Microelectromechanical Systems, 2019. DOI: 10.1109/JMEMS.2019.2910215.</p>
+<p>[9]　SADEGHI M M, PETERSON R L, NAJAFI K. A 2-D directional air flow sensor array made using stereolithography and MEMS micro-hydraulic structures[C]//2013 Transducers &amp; Eurosensors XXVII. 2013. DOI: 10.1109/TRANSDUCERS.2013.6626868.</p>
+<p>[10]　ERTUGRUL I. The fabrication of micro beam from photopolymer by digital light processing 3D printing technology[J]. Micromachines, 2020, 11(5): 518. DOI: 10.3390/mi11050518.</p>
+<p>[11]　CHILDS E H, LATCHMAN A V, LAMONT A C, et al. Additive assembly for PolyJet-based multi-material 3D printed microfluidics[J]. Journal of Microelectromechanical Systems, 2020. DOI: 10.1109/JMEMS.2020.3003858.</p>
+<p>[12]　TEKIN E, CAO M, KOTTAPALLI A G P. Seal whisker-inspired fully printed MEMS flow sensor via micron-scale soft material additive manufacturing[J]. Microsystems &amp; Nanoengineering, 2026, 12(1): 209. DOI: 10.1038/s41378-026-01317-x.</p>
+</article></html>

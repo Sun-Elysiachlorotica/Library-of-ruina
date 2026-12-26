@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刻蚀技术：CCP 与 ICP</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>刻蚀技术：CCP 与 ICP</h1><article><blockquote>
+<p>刻蚀是「减法」。CCP 和 ICP 的区别，不在于能不能刻，而在于谁决定等离子体密度、谁决定离子能量。</p>
+</blockquote>
+<h2>1. 刻蚀在芯片制造中的位置</h2>
+<p>光刻在晶圆上画出图案（光刻胶窗口），刻蚀把窗口下面的材料挖掉，把图形真正「印」进硅片。</p>
+<p>评价一门刻蚀手艺，主要看三件事：</p>
+<ul>
+<li><strong>各向异性</strong>：只往下挖，不往旁边挖</li>
+<li><strong>选择性</strong>：只挖该挖的，不动光刻胶和底层</li>
+<li><strong>速率与均匀性</strong>：挖得快，整片晶圆一致</li>
+</ul>
+<h2>2. 湿法刻蚀：最早的方案</h2>
+<p>1960 年代集成电路刚起步时，刻蚀就是湿法化学：氢氟酸泡二氧化硅，热磷酸泡氮化硅。便宜、快、选择比高。</p>
+<p>但化学反应是<strong>各向同性</strong>的——往下腐蚀的同时，也往光刻胶底下钻，形成「钻蚀」（undercut）。线宽一旦缩到 3 μm 以下，图形就被吃掉了。再加上废液、颗粒、表面张力，湿法在 VLSI 时代撞上了天花板。</p>
+<h2>3. 等离子体刻蚀与 RIE</h2>
+<p>把 CF₄、SF₆、Cl₂、Ar 这类气体送进低气压腔体，加射频电场。电子被加速后撞上气体分子，把它们电离、解离，产生三样东西：</p>
+<ul>
+<li><strong>自由基</strong>（F、CF₃…）：化学活性极高，负责「腐蚀」</li>
+<li><strong>离子</strong>（CF₃⁺、Ar⁺…）：带能量，负责「砸」</li>
+<li><strong>电子和紫外光</strong>：维持放电的副产物</li>
+</ul>
+<p>只用自由基，就是湿法的各向同性；只用离子，就是溅射，慢且没选择性。两者一起上会产生<strong>协同</strong>：离子先把表面化学键打断，自由基再乘虚而入，刻蚀速率远大于两者相加。侧壁上再沉积一层氟碳聚合物挡住自由基，于是「只往下、不往旁边」——这就是 <strong>RIE（反应离子刻蚀）</strong>，1970 年代中后期出现，1980 年代成为 VLSI 的主力。</p>
+<h2>4. 鞘层：各向异性的来源</h2>
+<p>等离子体里电子比离子轻得多、跑得快，会先跑到器壁和电极上。于是器壁附近形成一层「电子很少、正离子很多」的区域——<strong>鞘层（sheath）</strong>。等离子体整体电位高于器壁，鞘层里就有指向晶圆的电场，正离子一进来就被加速，垂直砸下去。低气压下鞘层很薄、几乎无碰撞，方向性极好。</p>
+<p><strong>各向异性不是靠「瞄准」，而是靠鞘层电场自然形成的。</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDAwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDQ1Ag6IWU5L2T5LiO6Z6Y5bGC56S65oSPIj4KICA8c3R5bGU+CiAgICAuYmcgeyBmaWxsOiAjRjdGN0Y4OyB9CiAgICAuZnJhbWUgeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICNENEQ0RDg7IH0KICAgIC50aXRsZSB7IGZpbGw6ICMxNzE3MTc7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAubGFiZWwgeyBmaWxsOiAjMTcxNzE3OyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJweDsgfQogICAgLm11dGVkIHsgZmlsbDogIzUyNTI1QjsgZm9udC1mYW1pbHk6ICJTZWdvZSBVSSIsIlBpbmdGYW5nIFNDIiwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHg7IH0KICAgIC5ncmVlbi1sYWJlbCB7IGZpbGw6ICMwMDREMjY7IGZvbnQtZmFtaWx5OiAiU2Vnb2UgVUkiLCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNjAwOyB9CiAgICAubW9ubyB7IGZpbGw6ICMxNzE3MTc7IGZvbnQtZmFtaWx5OiAiQ29uc29sYXMiLCJKZXRCcmFpbnMgTW9ubyIsbW9ub3NwYWNlOyBmb250LXNpemU6IDEzcHg7IH0KICAgIC5wbGF0ZSB7IGZpbGw6ICNFNEU0RTc7IHN0cm9rZTogI0ExQTFBQTsgfQogICAgLnBsYXNtYSB7IGZpbGw6ICNFNUZGRjI7IH0KICAgIC5zaGVhdGggeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICMwRkRDNzg7IHN0cm9rZS13aWR0aDogMS41OyB9CiAgICAud2FmZXIgeyBmaWxsOiAjRDRENEQ4OyBzdHJva2U6ICNBMUExQUE7IH0KICAgIC53aXJlIHsgc3Ryb2tlOiAjQTFBMUFBOyBzdHJva2Utd2lkdGg6IDEuNTsgZmlsbDogbm9uZTsgfQogICAgLmlvbiB7IHN0cm9rZTogIzBGREM3ODsgc3Ryb2tlLXdpZHRoOiAyOyBmaWxsOiBub25lOyBzdHJva2UtbGluZWNhcDogcm91bmQ7IH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTTEgMSBMNyA0IEwxIDcgWiIgZmlsbD0iIzBGREM3OCIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8cmVjdCBjbGFzcz0iYmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNDAwIiByeD0iMTIiLz4KICA8dGV4dCB4PSIzMCIgeT0iMzQiIGNsYXNzPSJ0aXRsZSI+Q0NQ77ya5bmz6KGM5p2/ICsg6Z6Y5bGC5Yqg6YCfPC90ZXh0PgoKICA8cmVjdCB4PSI5MCIgeT0iNjQiIHdpZHRoPSI1NDAiIGhlaWdodD0iMjYwIiByeD0iMTIiIGNsYXNzPSJmcmFtZSIvPgoKICA8cmVjdCB4PSIxOTAiIHk9IjkyIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjIyIiByeD0iNCIgY2xhc3M9InBsYXRlIi8+CiAgPHRleHQgeD0iMzYwIiB5PSIxMDciIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LiK55S15p6B77yIUkbvvIk8L3RleHQ+CgogIDxyZWN0IHg9IjE1MCIgeT0iMTE0IiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjE0MCIgY2xhc3M9InBsYXNtYSIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMTM2IiBjbGFzcz0iZ3JlZW4tbGFiZWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuetieemu+WtkOS9k++8iOi+ieWFieWMuu+8iTwvdGV4dD4KCiAgPHRleHQgeD0iMjMwIiB5PSIxNjQiIGNsYXNzPSJncmVlbi1sYWJlbCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KzwvdGV4dD4KICA8dGV4dCB4PSIzMDAiIHk9IjE5MiIgY2xhc3M9ImdyZWVuLWxhYmVsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4rPC90ZXh0PgogIDx0ZXh0IHg9IjQzMCIgeT0iMTU2IiBjbGFzcz0iZ3JlZW4tbGFiZWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiPis8L3RleHQ+CiAgPHRleHQgeD0iNTAwIiB5PSIyMDAiIGNsYXNzPSJncmVlbi1sYWJlbCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KzwvdGV4dD4KICA8dGV4dCB4PSIyNjUiIHk9IjIxNCIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJI8L3RleHQ+CiAgPHRleHQgeD0iMzkwIiB5PSIxODIiIGNsYXNzPSJtdXRlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSPC90ZXh0PgogIDx0ZXh0IHg9IjU0MCIgeT0iMjI0IiBjbGFzcz0ibXV0ZWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKIkjwvdGV4dD4KCiAgPHJlY3QgeD0iMTcwIiB5PSIyMzAiIHdpZHRoPSIzODAiIGhlaWdodD0iMzIiIHJ4PSI2IiBjbGFzcz0ic2hlYXRoIi8+CiAgPHRleHQgeD0iMTkwIiB5PSIyNTEiIGNsYXNzPSJncmVlbi1sYWJlbCI+6Z6Y5bGC77ya56a75a2Q5Yqg6YCfPC90ZXh0PgoKICA8cGF0aCBkPSJNMzUwIDE4MCBWMjU2IiBjbGFzcz0iaW9uIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxwYXRoIGQ9Ik00MTAgMTkwIFYyNTYiIGNsYXNzPSJpb24iIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHBhdGggZD0iTTQ3MCAxODAgVjI1NiIgY2xhc3M9ImlvbiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KCiAgPHJlY3QgeD0iMjQwIiB5PSIyNjIiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTQiIGNsYXNzPSJ3YWZlciIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMjczIiBjbGFzcz0ibXV0ZWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaZtuWchjwvdGV4dD4KCiAgPHJlY3QgeD0iMTkwIiB5PSIyNzYiIHdpZHRoPSIzNDAiIGhlaWdodD0iMjQiIHJ4PSI0IiBjbGFzcz0icGxhdGUiLz4KICA8dGV4dCB4PSIzNjAiIHk9IjI5MyIgY2xhc3M9Im11dGVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuIvnlLXmnoHvvIjlgY/ljovvvIk8L3RleHQ+CgogIDxwYXRoIGQ9Ik0zNjAgMzAwIFYzMzIiIGNsYXNzPSJ3aXJlIi8+CiAgPHJlY3QgeD0iMjUwIiB5PSIzMzIiIHdpZHRoPSIyMjAiIGhlaWdodD0iNDIiIHJ4PSI4IiBjbGFzcz0iZnJhbWUiLz4KICA8dGV4dCB4PSIzNjAiIHk9IjM1OCIgY2xhc3M9Im1vbm8iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJGIDEzLjU2IE1IejwvdGV4dD4KPC9zdmc+Cg==" alt="CCP 腔体与鞘层"></p>
+<h2>5. CCP：电容耦合等离子体</h2>
+<p>CCP 的结构就是「两块平行板 + 一个射频」，13.56 MHz 是工业标准频率。晶圆放在电极上，射频让电子在板间来回加速，把气体点亮。</p>
+<p>典型参数：</p>
+<ul>
+<li>等离子体密度：10⁹–10¹⁰ cm⁻³</li>
+<li>工作气压：10–100 mTorr</li>
+<li>离子能量：百 eV–keV</li>
+</ul>
+<p>优点：结构简单、均匀性好、能做大面积，1980 年代到 1990 年代中期是绝对主力。</p>
+<p>问题出在物理上：<strong>离子密度和离子能量由同一个射频功率决定</strong>。想刻得快，加大功率，密度上去了，离子能量也跟着升高 → 光刻胶被打薄、衬底被损伤、绝缘层充电；想低损伤就降功率，密度又不够，深孔挖不动。<strong>密度—能量耦合</strong>是 CCP 的天花板。</p>
+<h2>6. ICP：电感耦合等离子体</h2>
+<p>1990 年代，ICP 换了个产生等离子体的方式：腔体顶上（或侧面）放一个线圈，射频电流通过线圈产生交变磁场，磁场再感应出涡旋电场，把气体电离。线圈相当于变压器的初级，等离子体是那一匝次级。</p>
+<p>关键在于，它多了一个独立旋钮：</p>
+<ul>
+<li><strong>源功率（线圈）</strong> → 决定等离子体密度</li>
+<li><strong>偏压功率（晶圆台）</strong> → 决定离子能量</li>
+</ul>
+<p>典型参数：</p>
+<ul>
+<li>等离子体密度：10¹¹–10¹² cm⁻³</li>
+<li>工作气压：1–10 mTorr</li>
+<li>离子能量：低，可独立调节</li>
+</ul>
+<p>密度比 CCP 高一到两个数量级，气压更低，离子能量可以压得很低。高通量、低损伤，深硅、TSV、MEMS、化合物半导体、金属刻蚀都归它。1990 年代初 Lam 的 TCP 把 ICP 推向量产，之后成为高密度等离子体的主流。</p>
+<h2>7. CCP 与 ICP 对比</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CCP</th>
+<th>ICP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>耦合方式</td>
+<td>电容耦合（平行板）</td>
+<td>电感耦合（线圈）</td>
+</tr>
+<tr>
+<td>等离子体密度</td>
+<td>10⁹–10¹⁰ cm⁻³</td>
+<td>10¹¹–10¹² cm⁻³</td>
+</tr>
+<tr>
+<td>工作气压</td>
+<td>10–100 mTorr</td>
+<td>1–10 mTorr</td>
+</tr>
+<tr>
+<td>离子能量</td>
+<td>高（百 eV–keV）</td>
+<td>低，可独立调</td>
+</tr>
+<tr>
+<td>密度/能量</td>
+<td>耦合</td>
+<td>解耦</td>
+</tr>
+<tr>
+<td>擅长</td>
+<td>介质（SiO₂、SiN、low-k）</td>
+<td>硅、金属、化合物、去胶</td>
+</tr>
+<tr>
+<td>代表应用</td>
+<td>接触孔、通孔、3D NAND 深孔</td>
+<td>深硅、TSV、MEMS、GaN</td>
+</tr>
+</tbody>
+</table>
+</div><h2>8. 现代演进与分工</h2>
+<p>CCP 没有被淘汰，而是进化了：</p>
+<ul>
+<li><strong>双频/三频 CCP</strong>：高频（13.56/60/100 MHz）控密度，低频（2 MHz）控能量</li>
+<li><strong>VHF、脉冲射频</strong>：抑制充电损伤，改善高深宽比</li>
+<li><strong>磁增强、低温刻蚀</strong>：提高效率与形貌控制</li>
+</ul>
+<p>今天的分工大致是：</p>
+<ul>
+<li><strong>CCP 管介质</strong>：接触孔、通孔、侧墙、3D NAND 深孔（&gt;100:1）</li>
+<li><strong>ICP 管硅、金属、化合物半导体和去胶</strong></li>
+</ul>
+<h2>9. 时间线</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年代</th>
+<th>进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1960s</td>
+<td>湿法刻蚀为主</td>
+</tr>
+<tr>
+<td>1970s</td>
+<td>等离子体刻蚀、RIE 出现</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>RIE 成为 VLSI 主力</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>高密度等离子体：ECR、ICP/TCP 量产</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>双频 CCP、脉冲射频、300 mm</td>
+</tr>
+<tr>
+<td>2010s</td>
+<td>3D NAND 深孔、ALE 原子层刻蚀</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>深宽比 &gt;100:1、低温/高频、3D DRAM</td>
+</tr>
+</tbody>
+</table>
+</div><h2>10. 一句话总结</h2>
+<p>CCP 把密度和能量绑在一个旋钮上，ICP 把它们拆成两个。后面所有的双频、脉冲、ALE，都是同一招的继续：把一个耦合的自由度拆开。</p>
+</article></html>

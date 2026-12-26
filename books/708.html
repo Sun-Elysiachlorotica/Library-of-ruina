@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>领口策略</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>领口策略</h1><article><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# ====================== 全局设置与参数 ======================
+CONTRACT_SIZE = 10000  # 期权合约单位 (沪深300ETF期权通常为10000份/手)
+
+# 1. 市场价格参数
+S0 = 4.739             # 当前沪深300ETF价格
+K_put = 4.6            # 认沽期权行权价
+P_put = 0.0545         # 认沽期权权利金 (每份价格)
+K_call = 4.9           # 认购期权行权价
+P_call = 0.0334        # 认购期权权利金 (每份价格)
+
+# 2. 仓位参数
+shares_held = 20000    # 持有沪深300ETF的股数
+put_lots = 4            # 买入认沽期权的手数 (Long Put)
+call_lots = 2           # 卖出认购期权的手数 (Short Call)
+
+# ====================== 计算到期总盈亏与收益率 ======================
+# 生成到期时的标的价格范围
+ST = np.linspace(S0 * 0.7, S0 * 1.3, 1000)
+
+# 1. 计算标的资产盈亏
+pnl_etf = (ST - S0) * shares_held
+
+# 2. 计算认沽期权盈亏 (Long Put)
+intrinsic_put = np.maximum(K_put - ST, 0) * CONTRACT_SIZE * put_lots
+cost_put = P_put * CONTRACT_SIZE * put_lots
+pnl_put = intrinsic_put - cost_put
+
+# 3. 计算认购期权盈亏 (Short Call)
+intrinsic_call = np.maximum(ST - K_call, 0) * CONTRACT_SIZE * call_lots
+premium_call = P_call * CONTRACT_SIZE * call_lots
+pnl_call = premium_call - intrinsic_call
+
+# 4. 计算总盈亏
+total_pnl = pnl_etf + pnl_put + pnl_call
+
+# 5. 计算初始资金占用
+initial_capital = (shares_held * S0) + (put_lots * P_put * CONTRACT_SIZE) - (call_lots * P_call * CONTRACT_SIZE)
+
+# 6. 计算收益率
+return_rate = total_pnl / initial_capital
+
+# ====================== 绘制收益率曲线 ======================
+plt.figure(figsize=(10, 6))
+plt.plot(ST, return_rate, label='Strategy Return', color='#0066cc', linewidth=2)
+
+# 标注关键价格线
+plt.axhline(y=0, color='black', linestyle='--', linewidth=1)
+plt.axvline(x=S0, color='green', linestyle=':', linewidth=1.5, label=f'Current Price ({S0})')
+plt.axvline(x=K_put, color='red', linestyle=':', linewidth=1.5, label=f'Put Strike ({K_put})')
+plt.axvline(x=K_call, color='orange', linestyle=':', linewidth=1.5, label=f'Call Strike ({K_call})')
+
+# ====================== 【修改重点】寻找所有盈亏平衡点 ======================
+# 1. 找到收益率曲线穿过0的索引位置
+# np.diff(np.sign(...)) 会在符号改变时产生非零值
+cross_indices = np.argwhere(np.diff(np.sign(return_rate))).flatten()
+
+# 2. 遍历每一个交叉点，使用线性插值计算精确的X坐标
+be_prices = []
+for idx in cross_indices:
+    # 取相邻的两个点
+    x_left, x_right = ST[idx], ST[idx+1]
+    y_left, y_right = return_rate[idx], return_rate[idx+1]
+
+    # 线性插值公式求解 y=0 时的 x
+    # (x - x_left) / (x_right - x_left) = (0 - y_left) / (y_right - y_left)
+    if y_right - y_left != 0:
+        be_price = x_left - y_left * (x_right - x_left) / (y_right - y_left)
+        be_prices.append(be_price)
+
+# 3. 在图表上标注所有找到的平衡点
+if be_prices:
+    # 为了标注不重叠，调整一下文本位置的逻辑
+    # 这里简单处理：如果是两个点，一个放左边，一个放右边；如果是一个点，放右边
+    for i, bp in enumerate(be_prices):
+        plt.scatter(bp, 0, color='red', s=100, zorder=5)
+
+        # 简单的错位逻辑
+        text_x_offset = 0.05 if i % 2 == 0 else -0.15
+        text_y_offset = 0.02 if i % 2 == 0 else -0.03
+
+        plt.annotate(f'  BEP: {bp:.4f}',
+                     xy=(bp, 0), xytext=(bp + text_x_offset, 0.02 + text_y_offset),
+                     arrowprops=dict(arrowstyle='-&gt;', color='red'),
+                     fontsize=11, color='red', fontweight='bold')
+
+    print(f"找到 {len(be_prices)} 个盈亏平衡点，价格分别为: {[f'{p:.4f}' for p in be_prices]}")
+else:
+    print("未找到盈亏平衡点（策略可能始终盈利或始终亏损）。")
+
+# ====================== 图表收尾 ======================
+plt.xlabel('CSI 300 ETF Price at Expiration', fontsize=12)
+plt.ylabel('Return Rate', fontsize=12)
+title_str = f'Collar Strategy Return (Hold {shares_held} shares, Long {put_lots} Put, Short {call_lots} Call)'
+plt.title(title_str, fontsize=14, pad=20)
+plt.legend(fontsize=10)
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()</code></pre>
+</article></html>

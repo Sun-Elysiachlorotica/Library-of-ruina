@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一阶 RC 电路瞬态分析</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>一阶 RC 电路瞬态分析</h1><article><h2>一、实验目的和要求</h2>
+<h2>实验目的</h2>
+<p>熟悉一阶RC电路的零状态响应、零输入响应、全响应的原理和特点。</p>
+<p>根据响应曲线求出RC电路的时间常数τ。</p>
+<p>体会时间常数τ对瞬态过程的影响。</p>
+<p>掌握积分电路和微分电路的作用和特点。</p>
+<h2>二、实验内容和原理</h2>
+<p>实验内容</p>
+<ol type="1">
+<li>观察并记录一阶RC电路uC(t)的零输入响应、零状态响应。测出电路的时间常数τ。</li>
+</ol>
+<p>2.（1）输入信号uS(t)为UP−P=5V、100Hz的单极性方波，同时观察并记录uS(t)和uR(t)的波形。</p>
+<p>2.（2）分别取输入信号uS(t)的频率为1kHz，10kHz（幅度不变），观察并记录uS(t)和uR(t)的波形，体会微分电路的实现条件。</p>
+<p>3.（1）输入信号 uS 为 UP−P=5 V、1 kHz的单极性方波，取 R=1 kΩ、C=0.1 μF，观察并记录uS(t) 和 uC(t)的波形。</p>
+<p>（2）保持输入信号 uS(t) 和电容C 不变，分别取 R=5.1 kΩ和 R=10 kΩ，同时观察并记录 uS(t) 和 uC(t) 的波形，体会积分电路的实现条件。</p>
+<h2>实验原理</h2>
+<p>1.一阶RC电路的响应</p>
+<p>零输入响应：uC(t)=USe−tτ (t≥0, τ=RC)</p>
+<p>零状态响应：uC(t)=US1−e−tτ (t≥0, τ=RC)</p>
+<p>全响应：uC(t)=US+uC(0+)−USe−tτ (t≥0, τ=RC)</p>
+<ol start="2" type="1">
+<li>一阶RC电路的方波响应</li>
+</ol>
+<p>当tw≫τ时</p>
+<p>uR(t)=RCduC(t)dt≈RCduS(t)dt</p>
+<p>（2）当 tw≪τ时</p>
+<p>uC(t)≈1RCt0tuS(t) dt</p>
+<h2>三、主要仪器设备</h2>
+<p>1.电工电子实验台(用模拟电路代替)</p>
+<p>2.函数信号发生器</p>
+<p>3.数字示波器</p>
+<p>4.数字式万用表（由于不够，所以没了）</p>
+<p>5.电阻、电容、电阻箱（没有电阻箱）</p>
+<h2>四、MOWRKS仿真和结果</h2>
+<p>1.一阶RC电路的响应</p>
+<p>基于MWORKS的一阶RC电路零状态，零输入和全响应仿真。</p>
+<p>操作方法与实验步骤</p>
+<ol type="1">
+<li>观察并记录一阶RC电路uC(t)的零输入响应、零状态响应。测出电路的时间常数τ。</li>
+</ol>
+<p>2.（1）输入信号uS(t)为UP−P=5V、100Hz的单极性方波，同时观察并记录uS(t)和uR(t)的波形。</p>
+<p>2.（2）分别取输入信号uS(t)的频率为1kHz，10kHz（幅度不变），观察并记录uS(t)和uR(t)的波形，体会微分电路的实现条件。</p>
+<p>（1）输入信号 uS 为 UP−P=5 V、1 kHz的单极性方波，取 R=1 kΩ、C=0.1 μF，观察并记录uS(t) 和 uC(t)的波形。</p>
+<p>（2）保持输入信号 uS(t) 和电容C 不变，分别取 R=5.1 kΩ和 R=10 kΩ，同时观察并记录 uS(t) 和 uC(t) 的波形，体会积分电路的实现条件。</p>
+<p>实验数据记录和处理</p>
+<p>观察并记录一阶RC电路uC(t)的零输入响应、零状态响应。测出电路的时间常数τ。</p>
+<p>从示波器测出电路的时间常数τ=0.95s</p>
+<p>2.（1）输入信号uS(t)为UP−P=5V、100Hz的单极性方波，同时观察并记录uS(t)和uR(t)的波形。</p>
+<p>（2）分别取输入信号uS(t)的频率为1kHz，10kHz（幅度不变），观察并记录uS(t)和uR(t)的波形，体会微分电路的实现条件。</p>
+<p>（1）输入信号 uS 为 UP−P=5 V、1 kHz的单极性方波，取 R=1 kΩ、C=0.1 μF，观察并记录uS(t) 和 uC(t)的波形。</p>
+<p>3.（2）保持输入信号 uS(t) 和电容C 不变，分别取 R=5.1 kΩ和 R=10 kΩ，同时观察并记录 uS(t) 和 uC(t) 的波形，体会积分电路的实现条件。</p>
+<p>实验结果与分析</p>
+<p>电路参数对响应的影响:增大电阻R会使时间常数τ增大，电容充放电速度减慢，削弱微分电路的微分特性；减小R会使τ减小，电容充放电加快，可增强微分电路的尖脉冲输出特性。输入信号频率升高会使信号周期缩短，在电路参数不变时，更易满足积分电路的工作条件。</p>
+<p>积分电路实现条件为：τ=RC&gt;&gt;T/2,功能是将输入的方波信号变换为线性度较好的三角波信号，输出电压近似与输入电压对时间的积分成正比，可用于波形变换、平滑滤波及延时控制等。</p>
+<p>微分电路实现条件为：τ=RC&lt;&lt;T/2,功能是将输入的方波信号变换为正负尖脉冲信号，输出电压近似与输入电压对时间的微分成正比，可用于提取信号的跳变沿、检测突变信号。</p>
+<p>讨论、心得</p>
+</article></html>

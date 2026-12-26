@@ -1,0 +1,372 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>表面科学与催化</title>
+<style>body{max-width:760px;margin:3em auto;padding:0 5vw;line-height:1.9;font:18px/1.9 serif;overflow-wrap:anywhere;color:#322920;background:#fcf8ef}h1,h2,h3{line-height:1.4}img{max-width:100%;height:auto}pre,.scroll,math{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #987;padding:5px;min-width:6em}blockquote{margin:0;border-left:3px solid #b98;padding:0 1em}</style><h1>表面科学与催化</h1><article><h2>表面科学：催化与纳米科学基础（第二版）知识点摘要</h2>
+<p><strong>作者</strong>: Kurt W. Kolasinski, West Chester University<br>
+<strong>出版</strong>: John Wiley &amp; Sons, 2008<br>
+<strong>面向</strong>: 催化和纳米科学中的表面科学原理</p>
+<hr>
+<h2>全书概览</h2>
+<p>本书共分为 <strong>引言 + 8 章 + 附录</strong>，约 503 页。全书从表面科学的基本概念出发，系统介绍表面结构、实验技术、吸附动力学、热力学与动力学、液体界面、多相催化、生长与外延、激光与非热化学等核心主题。书的定位是"以动力学家的视角，将表面科学作为多相催化和纳米技术的基础科学"。</p>
+<p>全书结构：</p>
+<ul>
+<li><strong>引言</strong>（Introduction）：多相催化简介、为什么研究表面、Haber-Bosch 过程、Fischer-Tropsch 化学、三效催化剂、半导体加工与纳米技术</li>
+<li><strong>第 1 章</strong>：体相与表面结构（Bulk and Surface Structure）</li>
+<li><strong>第 2 章</strong>：实验探针与技术（Experimental Probes and Techniques）</li>
+<li><strong>第 3 章</strong>：化学吸附、物理吸附与动力学（Chemisorption, Physisorption and Dynamics）</li>
+<li><strong>第 4 章</strong>：吸附与脱附的热力学与动力学（Thermodynamics and Kinetics of Adsorption and Desorption）</li>
+<li><strong>第 5 章</strong>：液体界面（Liquid Interfaces）</li>
+<li><strong>第 6 章</strong>：多相催化（Heterogeneous Catalysis）</li>
+<li><strong>第 7 章</strong>：生长与外延（Growth and Epitaxy）</li>
+<li><strong>第 8 章</strong>：激光与非热化学：光子和电子激发化学与原子操控（Laser and Nonthermal Chemistry）</li>
+<li><strong>附录</strong>：基本常数、缩写、符号、数学表达式</li>
+</ul>
+<hr>
+<h2>引言</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>多相催化（Heterogeneous Catalysis）</strong>：催化剂参与反应但不被消耗，通过降低活化能垒加速反应，同时可实现选择性催化</li>
+<li><strong>Haber-Bosch 过程</strong>：N₂ + 3H₂ → 2NH₃，碱金属促进的 Fe 催化剂，支撑全球农业</li>
+<li><strong>Fischer-Tropsch 化学</strong>：合成气（CO + H₂）转化为液体燃料和化学品</li>
+<li><strong>三效催化剂（Three-way Catalyst）</strong>：Pt、Rh、Pd 组成，将 NOx、CO 和碳氢化合物转化为 H₂O、CO₂、N₂</li>
+<li><strong>STM 的革命性影响</strong>：Binnig 和 Rohrer 于 1983 年发明扫描隧道显微镜，使原子级表面成像成为可能</li>
+<li><strong>原子操控</strong>：Eigler 和 Schweizer 于 1990 年首次演示原子级操控</li>
+<li><strong>表面科学方法论</strong>：需要词汇（vocabulary）、工具包（tools）和一套原理（principles）</li>
+</ol>
+<hr>
+<h2>第 1 章：体相与表面结构</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>Hertz-Knudsen 方程</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>w</mi></msub><mo>=</mo><mfrac><mi>p</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>m</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_w = \frac{p}{(2\pi m k_B T)^{1/2}}</annotation></semantics></math>，关联分子通量与压力，是表面科学最基本的方程</li>
+<li><strong>表面原子密度</strong>：约 10¹⁵ cm⁻²（10¹⁹ m⁻²），在 1×10⁻⁶ Torr 下约 1 秒覆盖一个单层（ML）</li>
+<li><strong>Miller 指数</strong>：描述晶面和方向，(hkl) 表示晶面，[hkl] 表示方向，{hkl} 表示等价面族</li>
+<li><strong>低指数面</strong>：fcc 的 (100)、(110)、(111)；bcc 的 (100)、(110)、(111)；hcp 的 (0001)</li>
+<li><strong>吸附位点</strong>：表面提供不同配位数的位点——顶位（one-fold）、桥位（two-fold）、空洞位（three-fold, four-fold）</li>
+<li><strong>弛豫（Relaxation）与重构（Reconstruction）</strong>：弛豫是键长和键角的微小变化；重构是表面周期性的改变（如 Pt(100) 的 quasi-hexagonal 重构，Pt(110) 的 missing row 重构）</li>
+<li><strong>表面电子态</strong>：表面态存在于体相能带隙中，Tamm 态和 Shockley 态</li>
+<li><strong>纳米尺度的尺寸效应</strong>：量子限域（quantum confinement）使电子和振动性质随尺寸变化</li>
+<li><strong>固体振动</strong>：表面原子振动振幅是体相的 1.4–2.6 倍；纳米晶的 Raman 峰位和峰形依赖于尺寸</li>
+<li><strong>手性表面（Chiral Surfaces）</strong>：可通过对映选择性吸附实现不对称催化</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>表面原子密度（fcc/bcc）：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>Q</mi><mrow><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><msup><mi>l</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_0 = \frac{Q}{a^2(h^2+k^2+l^2)^{1/2}}</annotation></semantics></math></li>
+<li>纳米晶 Raman 强度：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mi>q</mi><mn>2</mn></msup><msup><mi>L</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">[</mo><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ω</mi><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Γ</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><msup><mi>d</mi><mn>3</mn></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">I(\omega, L) = \int \frac{\exp(-q^2 L^2/2a)}{[\omega(q)-\omega]^2 + (\Gamma_0/2)^2} d^3q</annotation></semantics></math></li>
+</ul>
+<hr>
+<h2>第 2 章：实验探针与技术</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>超高真空（UHV）的必要性</strong>：压力低于 10⁻⁹ mbar，保持表面清洁约 1 小时；电子能谱需要平均自由程 &gt; 1 m</li>
+<li><strong>真空泵分类</strong>：压缩泵（位移泵、质量转移泵）与捕集泵（低温泵、离子泵、Ti升华泵）</li>
+<li><strong>分子束</strong>：Knudsen 束（热力学平衡）与超声射流（supersonic jets，显著冷却、高平动能）</li>
+<li><strong>扫描隧道显微镜（STM）</strong>：电子从占据态隧穿到空态，成像的是电子态而非原子本身</li>
+<li><strong>扫描隧道谱（STS）</strong>：测量 dI/dV 获得局域电子态密度</li>
+<li><strong>原子力显微镜（AFM）</strong>：可在绝缘体表面实现原子级成像，直接测量分子间力</li>
+<li><strong>近场扫描光学显微镜（NSOM）</strong>：将光学光谱扩展到纳米尺度乃至单分子水平</li>
+<li><strong>低能电子衍射（LEED）</strong>：20–500 eV 电子仅穿透几个原子层，LEED 图样的对称性反映表面周期性</li>
+<li><strong>X 射线光电子能谱（XPS）</strong>：探测芯能级电子态，适合定量元素分析</li>
+<li><strong>紫外光电子能谱（UPS）</strong>：探测价带电子态，研究化学键合相关的电子变化</li>
+<li><strong>Auger 电子能谱（AES）</strong>：定量元素分析，三电子过程</li>
+<li><strong>红外光谱（IR）</strong>：金属表面严格的偶极选择定则——只有垂直于表面分量的振动可观测；模式包括 RAIRS、DRIFTS、ATR/MIR</li>
+<li><strong>电子能量损失谱（EELS）</strong>：可探测低频区（0–800 cm⁻¹），包括表面–吸附质键和声子；分辨率低于 IR</li>
+</ol>
+<h3>涉及的实验技术一览</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STM</td>
+<td>Scanning Tunnelling Microscopy</td>
+<td>原子级表面成像</td>
+</tr>
+<tr>
+<td>STS</td>
+<td>Scanning Tunnelling Spectroscopy</td>
+<td>局域电子态密度</td>
+</tr>
+<tr>
+<td>AFM</td>
+<td>Atomic Force Microscopy</td>
+<td>绝缘体表面成像、力测量</td>
+</tr>
+<tr>
+<td>NSOM</td>
+<td>Near-field Scanning Optical Microscopy</td>
+<td>纳米尺度光谱</td>
+</tr>
+<tr>
+<td>LEED</td>
+<td>Low Energy Electron Diffraction</td>
+<td>表面结构</td>
+</tr>
+<tr>
+<td>XPS</td>
+<td>X-ray Photoelectron Spectroscopy</td>
+<td>芯能级、元素分析</td>
+</tr>
+<tr>
+<td>UPS</td>
+<td>Ultraviolet Photoelectron Spectroscopy</td>
+<td>价带、化学键合</td>
+</tr>
+<tr>
+<td>AES</td>
+<td>Auger Electron Spectroscopy</td>
+<td>元素分析</td>
+</tr>
+<tr>
+<td>RAIRS</td>
+<td>Reflection Absorption IR Spectroscopy</td>
+<td>金属表面振动光谱</td>
+</tr>
+<tr>
+<td>DRIFTS</td>
+<td>Diffuse Reflectance IR Fourier Transform Spectroscopy</td>
+<td>粉末/粗糙表面</td>
+</tr>
+<tr>
+<td>ATR/MIR</td>
+<td>Attenuated Total Reflectance / Multiple Internal Reflection</td>
+<td>固/液界面</td>
+</tr>
+<tr>
+<td>EELS</td>
+<td>Electron Energy Loss Spectroscopy</td>
+<td>表面振动、声子</td>
+</tr>
+<tr>
+<td>TPD</td>
+<td>Temperature Programmed Desorption</td>
+<td>脱附动力学</td>
+</tr>
+<tr>
+<td>MPPE</td>
+<td>Multiphoton Photoemission</td>
+<td>多光子光电子能谱</td>
+</tr>
+<tr>
+<td>SFG</td>
+<td>Sum Frequency Generation</td>
+<td>时间分辨振动光谱</td>
+</tr>
+<tr>
+<td>MBE</td>
+<td>Molecular Beam Epitaxy</td>
+<td>分子束外延</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2>第 3 章：化学吸附、物理吸附与动力学</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>物理吸附（Physisorption）</strong>：弱相互作用（&lt; 0.3 eV / 30 kJ/mol），van der Waals 力，极化机制，仅在低温稳定</li>
+<li><strong>化学吸附（Chemisorption）</strong>：强相互作用（~1 eV / 100 kJ/mol），电子交换，化学键形成，高度方向性</li>
+<li><strong>吸附位点与扩散</strong>：位点间有能量势垒，表面扩散是活化过程</li>
+<li><strong>化学吸附键理论</strong>：吸附质分子轨道与衬底电子态杂化；第一步与 s 带相互作用导致展宽和位移，第二步与 d 带相互作用形成成键/反键杂化轨道</li>
+<li><strong>d 带中心模型</strong>：d 带中心相对于 Fermi 能级越低，化学吸附键越弱；周期表中左侧过渡金属比右侧结合更强</li>
+<li><strong>Blyholder 模型</strong>：CO 在金属上的化学吸附——5σ 给电子和 2π* 反馈键</li>
+<li><strong>吸附质–表面键增强导致吸附质分子内键减弱</strong>，足够强的化学吸附可导致解离</li>
+<li><strong>非活化吸附与活化吸附</strong>：非活化吸附的 sticking coefficient 在低能时趋于 1；活化吸附需要入射分子克服吸附势垒</li>
+<li><strong>直接吸附 vs 前驱体介导吸附</strong>：前驱体介导中分子先进入可移动的弱束缚态</li>
+<li><strong>微观可逆性（Microscopic Reversibility）</strong>：吸附与脱附通过微观可逆性关联；若 sticking coefficient 依赖于能量，脱附分子能量分布不服从表面温度的平衡分布</li>
+<li><strong>反应机理分类</strong>：Langmuir-Hinshelwood（LH，两种吸附质反应）、Eley-Rideal（ER，气相分子与吸附质直接反应）、Hot Atom 机理</li>
+<li><strong>Sticking Coefficient 测量</strong>：King-Wells 方法、误差函数拟合</li>
+<li><strong>势能面（PES）的维度</strong>：平动、转动、振动自由度对吸附的影响；法向能量标度（normal energy scaling）</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>Sticking coefficient 热平均：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>d</mi><msub><mi>E</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">s_0(T) = \int_0^\infty F(E_n) s_0(E_n) dE_n</annotation></semantics></math></li>
+<li>法向动能通量分布：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>d</mi><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>T</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>E</mi><mi>n</mi></msub><mi>/</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><msub><mi>E</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">F(E_n) dE_n = (kT)^{-1} \exp(-E_n/k_B T) dE_n</annotation></semantics></math></li>
+</ul>
+<hr>
+<h2>第 4 章：吸附与脱附的热力学与动力学</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>Lennard-Jones 图</strong>：定义物理吸附阱和化学吸附阱的相对位置，活化吸附与非活化吸附的区别</li>
+<li><strong>吸附热（Heat of Adsorption）</strong>：依赖于覆盖度——不同位点、横向相互作用、电子结构变化</li>
+<li><strong>吸附等温线（Adsorption Isotherms）</strong>：平衡覆盖度由吸附热、温度和压力决定</li>
+<li><strong>Langmuir 吸附模型</strong>：分子吸附 sticking coefficient 按 (1−θ) 下降；解离吸附按 (1−θ)² 下降</li>
+<li><strong>前驱体介导吸附</strong>：sticking coefficient 不遵循 (1−θ)，分子在可移动态中竞争脱附与寻找空位点</li>
+<li><strong>脱附动力学</strong>：一阶脱附峰不对称且 Tₚ 恒定；二阶脱附峰对称且 Tₚ 随覆盖度增加而降低</li>
+<li><strong>Polanyi-Wigner 方程</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>ν</mi><mi>n</mi></msub><msup><mi>θ</mi><mi>n</mi></msup><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>E</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mi>/</mi><mi>R</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{des} = -\frac{d\theta}{dt} = \nu_n \theta^n \exp(-E_{des}/RT)</annotation></semantics></math></li>
+<li><strong>程序升温脱附（TPD）</strong>：定性分析——峰位、峰形、峰面积；定量分析——完全分析法（complete analysis）、Falconer-Madix 方法</li>
+<li><strong>补偿效应（Compensation Effect）</strong>：活化焓和活化熵相互抵消，速率常数随覆盖度变化很小</li>
+<li><strong>吸附等温线分类</strong>：六种类型（I–VI），反映不同的孔结构和吸附质–表面相互作用</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>TPD 中的 Redhead 分析：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><mi>R</mi><msub><mi>T</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi mathvariant="normal">ln</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ν</mi><msub><mi>T</mi><mi>p</mi></msub></mrow><mi>β</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3.64</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">E_{des} = RT_p \left[\ln\left(\frac{\nu T_p}{\beta}\right) - 3.64\right]</annotation></semantics></math>（一阶）</li>
+<li>Falconer-Madix 方法：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mi>/</mi><msubsup><mi>T</mi><mi>p</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(\beta/T_p^2)</annotation></semantics></math> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">1/T_p</annotation></semantics></math> 作图，斜率 = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>E</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">-E_{des}/R</annotation></semantics></math></li>
+<li>完全分析法：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>θ</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mrow><msub><mi>E</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>R</mi></mfrac><mfrac><mn>1</mn><mi>T</mi></mfrac></mrow><annotation encoding="application/x-tex">\ln(r_{des}(\theta)) = \ln(\nu_n(\theta)\theta^n) - \frac{E_{des}(\theta)}{R}\frac{1}{T}</annotation></semantics></math></li>
+</ul>
+<hr>
+<h2>第 5 章：液体界面</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>液/固界面结构</strong>：比气/固界面更复杂，包含吸附层和近表面液体区域，其结构和组成与体相液体显著不同</li>
+<li><strong>Stern 层模型</strong>：内 Helmholtz 层（部分溶剂化离子）+ 外 Helmholtz 层（完全溶剂化离子）+ Gouy 扩散层</li>
+<li><strong>特异性吸附（Specific Adsorption）</strong>：离子脱去至少部分溶剂化壳层，与表面形成化学键</li>
+<li><strong>非特异性吸附（Nonspecific Adsorption）</strong>：离子保留溶剂化壳层，与表面仅物理吸附</li>
+<li><strong>水/金属界面</strong>：水在过渡金属上的结合能（~23 kJ/mol）与氢键能相当，水结构需同时优化水–金属和水–水相互作用</li>
+<li><strong>表面能与表面张力</strong>：对液体二者等同；表面能可视为二维压力；Gibbs 表面能始终为正，增加表面积总是不利的</li>
+<li><strong>弯曲界面</strong>：蒸气压变化导致小液滴不稳定，毛细凝聚（capillary condensation）发生在小孔和小颗粒间</li>
+<li><strong>Langmuir 膜与 Langmuir-Blodgett 膜</strong>：单分子膜在液面/转移到固体衬底</li>
+<li><strong>自组装单分子层（SAMs）</strong>：化学势提供热力学驱动力；头基与表面化学吸附，链间弱非共价作用导致有序</li>
+<li><strong>Gibbs 吸附模型</strong>：表面过剩（surface excess），Gibbs 吸附等温线</li>
+<li><strong>电化学界面</strong>：电化学势与化学势的关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>μ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>z</mi><mi>i</mi></msub><mi>e</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\bar{\mu}_i = \mu_i + z_i e\phi</annotation></semantics></math>；Nernst 方程；标准氢电极（SHE）功函数 = 4.44 eV</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>Gibbs 吸附等温线：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>γ</mi><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mi>d</mi><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d\gamma = -\sum_i \Gamma_i d\mu_i</annotation></semantics></math></li>
+<li>Nernst 方程：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msup><mi>E</mi><mn>0</mn></msup><mo>−</mo><mfrac><mrow><mi>R</mi><mi>T</mi></mrow><mrow><mi>n</mi><mi>F</mi></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">E = E^0 - \frac{RT}{nF} \ln Q</annotation></semantics></math></li>
+<li>毛细凝聚 Kelvin 方程关联</li>
+</ul>
+<hr>
+<h2>第 6 章：多相催化</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>压力鸿沟与材料鸿沟</strong>：UHV 单晶研究到工业高压催化剂的鸿沟并非内在障碍，而是知识应用不足</li>
+<li><strong>催化剂分散度（Dispersion）</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mi>M</mi><mi>/</mi><mi>π</mi><mi>ρ</mi><msub><mi>N</mi><mi>A</mi></msub><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D = (48M/\pi\rho N_A r)^{1/3}</annotation></semantics></math>，粒径越小分散度越高</li>
+<li><strong>结构敏感反应（Structure Sensitive）</strong>：动力学强烈依赖于特定晶面或位点（如 NH₃ 合成）；结构不敏感反应在不同位点上动力学参数相似</li>
+<li><strong>活性位点（Active Sites）</strong>：特别活泼的位点，如台阶、扭折（kinks）</li>
+<li><strong>速率决定步骤（RDS）</strong>：一系列反应中速率最慢的基元步骤控制整体动力学</li>
+<li><strong>De Donder 关系</strong>：净速率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mi>/</mi><mi>R</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r_i = r_{i,f}[1 - \exp(A_i/RT)]</annotation></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math> 为亲和势</li>
+<li><strong>Haber-Bosch 过程</strong>：N₂ 解离是速率决定步骤；Fe 催化剂上 K 促进剂提供电子效应</li>
+<li><strong>Fischer-Tropsch 合成</strong>：选择性是主要挑战；Fe 或 Co 催化剂；产物遵循 Anderson-Schulz-Flory 分布</li>
+<li><strong>三效催化剂</strong>：Pt、Rh、Pd；Pb 快速毒化催化剂</li>
+<li><strong>促进剂（Promoters）与毒物（Poisons）</strong>：促进剂通过电子效应或直接与反应物相互作用增强活性/选择性</li>
+<li><strong>双金属和双功能催化剂</strong>：结合不同金属的优点</li>
+<li><strong>速率振荡与时空图案形成</strong>：CO 氧化中 Pt 表面重构驱动的振荡</li>
+<li><strong>Sabatier 原理与火山图</strong>：最佳催化剂与中间体结合强度适中；BEP 关系（Bronsted-Evans-Polanyi）将活化能垒与反应热关联</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>反应速率：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>k</mi><mo stretchy="false" form="prefix">[</mo><msubsup><mi>θ</mi><mi>A</mi><mi>m</mi></msubsup><msubsup><mi>θ</mi><mi>B</mi><mi>n</mi></msubsup><mi>.</mi><mi>.</mi><mi>.</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r = k[\theta_A^m \theta_B^n ...]</annotation></semantics></math></li>
+<li>可逆反应净速率：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">[</mo><msubsup><mi>θ</mi><mi>A</mi><mi>m</mi></msubsup><msubsup><mi>θ</mi><mi>B</mi><mi>n</mi></msubsup><mi>.</mi><mi>.</mi><mi>.</mi><mo stretchy="false" form="postfix">]</mo><mo>−</mo><msub><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">[</mo><msubsup><mi>θ</mi><msup><mi>A</mi><mo>′</mo></msup><mi>m</mi></msubsup><msubsup><mi>θ</mi><msup><mi>B</mi><mo>′</mo></msup><mi>n</mi></msubsup><mi>.</mi><mi>.</mi><mi>.</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r = k_1[\theta_A^m \theta_B^n ...] - k_{-1}[\theta_{A'}^m \theta_{B'}^n ...]</annotation></semantics></math></li>
+<li>分散度：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>48</mn><mi>M</mi></mrow><mrow><mi>π</mi><mi>ρ</mi><msub><mi>N</mi><mi>A</mi></msub><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D = \left(\frac{48M}{\pi\rho N_A r}\right)^{1/3}</annotation></semantics></math></li>
+</ul>
+<hr>
+<h2>第 7 章：生长与外延</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>应力（Stress）与应变（Strain）</strong>：施加应力导致晶格变形（应变）；表面通常呈现 tensile strain</li>
+<li><strong>同质外延（Homoepitaxy）与异质外延（Heteroepitaxy）</strong>：异质外延中晶格失配导致应变，需通过缺陷引入来弛豫</li>
+<li><strong>赝晶层（Pseudomorphic Layer）</strong>：近似采取衬底结构而非自身体相结构的薄层</li>
+<li><strong>临界厚度（Critical Thickness）</strong>：超过此厚度，异质外延层通过引入界面缺陷弛豫应变</li>
+<li><strong>表面能 vs 表面张力</strong>：固体应用"表面能"（surface energy），液体用"表面张力"（surface tension）</li>
+<li><strong>三种生长模式</strong>：Frank-van der Merwe（层状）、Stranski-Krastanov（层+岛）、Volmer-Weber（岛状）</li>
+<li><strong>平衡生长模式</strong>：由 A–A、A–B、B–B 相互作用相对强度和应变效应决定</li>
+<li><strong>非平衡生长</strong>：动力学因素（吸附、脱附、扩散）可导致偏离平衡生长模式</li>
+<li><strong>成核理论（Nucleation Theory）</strong>：临界核大小、成核速率</li>
+<li><strong>Ostwald 熟化</strong>：大岛长大、小岛消失</li>
+<li><strong>生长技术</strong>：MBE（分子束外延）、CVD（化学气相沉积）、烧蚀技术（ablation）</li>
+<li><strong>纳米管与纳米线的催化生长</strong>：VLS（气-液-固）机理</li>
+<li><strong>刻蚀（Etching）</strong>：各向同性 vs 各向异性刻蚀；湿法刻蚀 vs 干法刻蚀；多孔固体形成；Si 在含氟溶液中的刻蚀</li>
+</ol>
+<h3>重要公式</h3>
+<ul>
+<li>表面应力张量：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{ij}</annotation></semantics></math>（3×3 张量）</li>
+<li>应变张量：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϵ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\epsilon_{ij}</annotation></semantics></math></li>
+<li>临界核半径：依赖于过饱和度和表面能</li>
+</ul>
+<hr>
+<h2>第 8 章：激光与非热化学</h2>
+<h3>核心知识点</h3>
+<ol type="1">
+<li><strong>电子激发</strong>：电子和光子可产生类似的激发，但电子还可引起共振捕获和直接动量转移（impact scattering）</li>
+<li><strong>光吸收</strong>：依赖带结构；带隙内无法吸收；吸收系数与入射角、偏振有关</li>
+<li><strong>弛豫时间尺度</strong>：电子–电子弛豫 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≪</mo><annotation encoding="application/x-tex">\ll</annotation></semantics></math> 电子–声子弛豫；吸附质激发态寿命（不在带隙中时）约 1 fs</li>
+<li><strong>纳米秒激光加热</strong>：升温速率可达 10¹⁰ K/s</li>
+<li><strong>热解（Pyrolytic/Photothermal）与光解（Photolytic/Photochemical）</strong>：激光驱动化学反应的两种途径</li>
+<li><strong>DIET（Desorption Induced by Electronic Transitions）</strong>：MGR 模型和 Antoniewicz 模型——激发→传播→猝灭→脱附</li>
+<li><strong>DIMET（Desorption Induced by Multiple Electronic Transitions）</strong>：飞秒激光激发的多电子跃迁脱附，用电子摩擦模型描述</li>
+<li><strong>直接 vs 衬底介导过程</strong>：激发可直接发生在吸附质上或通过衬底传递</li>
+<li><strong>电化学电荷转移</strong>：Franck-Condon 跃迁机制；阳极/阴极电流在过电位使电解质电子态与 Fermi 能级对齐时流动</li>
+<li><strong>SPM 针尖诱导过程</strong>：电场效应、针尖诱导 ESD、振动阶梯爬升（vibrational ladder climbing）</li>
+<li><strong>原子操控模式</strong>：推动（pushing）、拉动（pulling）、横向操控（lateral manipulation）、纵向操控（vertical manipulation）</li>
+<li><strong>量子围栏（Quantum Corral）</strong>：Manoharan、Lutz 和 Eigler 用 Co 原子在 Cu(111) 上构建椭圆量子围栏</li>
+</ol>
+<h3>重要概念</h3>
+<ul>
+<li>非线性过程：速率与激发源通量的关系（线性 vs 非线性）</li>
+<li>飞秒化学：电子摩擦模型、摩擦系数</li>
+<li>共价力操控：通过电场开关原子转移</li>
+</ul>
+<hr>
+<h2>附录</h2>
+<ul>
+<li><strong>附录 I</strong>：基本物理常数和转换因子</li>
+<li><strong>附录 II</strong>：缩写表（AES, AFM, LEED, STM, XPS, UPS, TPD, CVD, MBE, SAM, UHV 等）</li>
+<li><strong>附录 III</strong>：符号表</li>
+<li><strong>附录 IV</strong>：常用数学表达式</li>
+</ul>
+<hr>
+<h2>全书最重要的公式总结</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>公式</th>
+<th>名称</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>w</mi></msub><mo>=</mo><mfrac><mi>p</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>m</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_w = \frac{p}{(2\pi m k_B T)^{1/2}}</annotation></semantics></math></td>
+<td>Hertz-Knudsen 方程</td>
+<td>分子通量与压力关系</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>ν</mi><mi>n</mi></msub><msup><mi>θ</mi><mi>n</mi></msup><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>E</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi></mrow></msub><mi>/</mi><mi>R</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{des} = -\frac{d\theta}{dt} = \nu_n \theta^n \exp(-E_{des}/RT)</annotation></semantics></math></td>
+<td>Polanyi-Wigner 方程</td>
+<td>脱附速率</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mi>/</mi><msubsup><mi>T</mi><mi>p</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(\beta/T_p^2)</annotation></semantics></math> vs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">1/T_p</annotation></semantics></math></td>
+<td>Falconer-Madix 方法</td>
+<td>TPD 定量分析</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mi>M</mi><mi>/</mi><mi>π</mi><mi>ρ</mi><msub><mi>N</mi><mi>A</mi></msub><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D = (48M/\pi\rho N_A r)^{1/3}</annotation></semantics></math></td>
+<td>分散度公式</td>
+<td>催化剂表面原子比例</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mi>/</mi><mi>R</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r_i = r_{i,f}[1 - \exp(A_i/RT)]</annotation></semantics></math></td>
+<td>De Donder 关系</td>
+<td>净反应速率</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>μ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>z</mi><mi>i</mi></msub><mi>e</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\bar{\mu}_i = \mu_i + z_i e\phi</annotation></semantics></math></td>
+<td>电化学势</td>
+<td>带电物种热力学</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>Q</mi><mrow><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><msup><mi>l</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_0 = \frac{Q}{a^2(h^2+k^2+l^2)^{1/2}}</annotation></semantics></math></td>
+<td>表面原子密度</td>
+<td>晶面原子密度计算</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2>全书核心主题线索</h2>
+<ol type="1">
+<li><strong>表面结构决定反应性</strong>：弛豫、重构、位点异质性</li>
+<li><strong>超高真空是表面科学的基础</strong>：保证表面清洁和电子能谱可行性</li>
+<li><strong>吸附是理解表面化学的核心</strong>：物理吸附/化学吸附、活化/非活化、前驱体介导</li>
+<li><strong>动力学与热力学并重</strong>：TPD 是最重要的实验工具之一</li>
+<li><strong>从模型系统到真实催化</strong>：跨越压力和材料鸿沟</li>
+<li><strong>纳米科学的本质是表面科学</strong>：尺寸效应、量子限域</li>
+<li><strong>非热过程开辟新维度</strong>：激光、电子束、STM 针尖操控原子</li>
+</ol>
+<hr>
+<blockquote>
+<p>本摘要基于 Kolasinski <em>Surface Science: Foundations of Catalysis and Nanoscience</em> (2nd Ed., 2008) 的已提取文本整理，供物理化学、表面科学和纳米科学方向的研究生学习参考。</p>
+</blockquote>
+</article></html>
