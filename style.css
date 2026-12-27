@@ -145,3 +145,6 @@ mark{background:#674b24;color:#ffdf95}.copy h3{overflow-wrap:anywhere}
 @media(max-width:1080px){#folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.dirHead{height:32px}#folders{gap:9px;margin-top:12px}.folder{padding:10px 5px;gap:6px;min-height:76px;justify-content:center}.folder svg{width:35px}.folder em{display:none}.folder strong{font-size:15px;letter-spacing:0}.folder small{font-size:11px;margin-top:3px;white-space:nowrap;word-spacing:-2px}#directory{margin-bottom:14px;padding-bottom:17px}#trail{gap:6px;font-size:13px}#trail strong{font-size:16px}#toBooks{font-size:13px}#trail{margin-bottom:11px;padding-bottom:11px}}
 @media(max-width:380px){.folder svg{width:28px}.folder small{font-size:10px}.folder strong{font-size:14px}.folder{gap:4px}}
+
+@media(min-width:1081px){#folders:has([data-open="10"]) .folder:last-child{grid-column:1/-1;min-height:84px;background:linear-gradient(110deg,#342818,#1c1916 70%,#292115)}#folders .folder[data-open="10"] svg{width:56px}#folders .folder[data-open="10"] strong:after{content:"　·　论坛文集";color:#cea264;font-size:15px}}
+article a{overflow-wrap:anywhere}

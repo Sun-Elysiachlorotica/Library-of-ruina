@@ -1,12 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const floors = ['全部楼层','微纳科技','自然科学','机械工程','机电控制','编程算法','产业研究','经济金融','历史人文','文学创作'];
+const floors = ['全部楼层','微纳科技','自然科学','机械工程','机电控制','编程算法','产业研究','经济金融','历史人文','文学创作','浮生杂记'];
 const groups = [...new Set(catalog.map(b=>b.group))].sort((a,b)=>a-b);
 const groupNames = new Map(catalog.map(b=>[b.group,b.folder]));
 const modes = {all:'全部馆藏',recent:'阅读记录',saved:'我的收藏'};
-const inks = ['#dfb266','#3f9691','#536caa','#a66437','#515ba0','#66854d','#8c6834','#3a7862','#775187','#a1374b'];
-const tones = ['#e7ba74','#7bccbc','#92baf5','#efac73','#a3a9f6','#aaca84','#dfbc77','#84c8a5','#c4a1d9','#f2989f'];
+const inks = ['#dfb266','#3f9691','#536caa','#a66437','#515ba0','#66854d','#8c6834','#3a7862','#775187','#a1374b','#98612c'];
+const tones = ['#e7ba74','#7bccbc','#92baf5','#efac73','#a3a9f6','#aaca84','#dfbc77','#84c8a5','#c4a1d9','#f2989f','#eec17f'];
 const icons = {
   folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20',
   shelf:'M3 4h4v16H3zM10 4v16m3-15 4-1 4 15-4 1zM3 8h4m-4 8h4',
@@ -31,6 +31,7 @@ const icons = {
   6:'M2 20h20M4 17V9h4v8m2 0V3h4v14m2 0v-6h4v6',
   7:'M12 2v19M7 21h10M3 7l9-3 9 3M5 7l-4 8q4 5 8 0zm14 0-4 8q4 5 8 0zM2 15h6m8 0h6',
   8:'M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20',
+  10:'M3 5h18v14H3zM3 5l9 8 9-8M3 19l7-8m11 8-7-8',
   9:'M3 22 17 8M7 18Q6 3 22 2q0 6-2 9l-5 1 3 1q-4 5-11 5Z'
 };
 function symbol(name){
@@ -42,7 +43,7 @@ const icon = n => '<i>'+symbol(n)+'</i>';
 document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=symbol(i.dataset.i));
 
 function cover({c,id}) {
-  const gold='#ffdb8d', color=inks[c], roman=['','I','II','III','IV','V','VI','VII','VIII','IX'][c];
+  const gold='#ffdb8d', color=inks[c], roman=['','I','II','III','IV','V','VI','VII','VIII','IX','X'][c];
   return `<div class="cover"><svg viewBox="0 0 86 120" aria-hidden="true">
     <defs><linearGradient id="v${id}" x2=".85" y2="1">
     <stop stop-color="#fff" stop-opacity=".07"/><stop offset=".28" stop-opacity=".34"/><stop offset=".73" stop-opacity=".52"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
@@ -74,10 +75,10 @@ function persist(){
 }
 const normalize = text => text.normalize('NFKC').toLowerCase();
 const title = b => normalize(b.t);
-const meta = b => normalize([b.t,b.k,b.d,floors[b.c],b.folder,b.p?'PDF':'网页'].join(' '));
+const meta = b => normalize([b.t,b.k,b.d,b.date,floors[b.c],b.folder,b.p?'PDF':'网页'].join(' '));
 let mode='all',floor=0,group=0,page=1,index=null,indexRequest,toastTimer;
 function loadIndex(){
-  if(!indexRequest) indexRequest=fetch('search.json').then(res=>res.json()).then(data=>{
+  if(!indexRequest) indexRequest=fetch('search.json?v=journal1').then(res=>res.json()).then(data=>{
     for(const b of catalog) data[b.id]=normalize(data[b.id]||'');
     index=data;
   }).catch(()=>{index=false;indexRequest=null;}).finally(()=>{if($('query').value)render();});
@@ -111,9 +112,9 @@ function excerpt(b,words){
 function card(b,words){
   return `<div class="item" style="--tone:${tones[b.c]}">
     <button class="book" data-read="${b.id}" title="${esc(b.t)}">${cover(b)}
-    <div class="copy"><b>${esc(b.k)}</b><h3>${esc(b.t)}</h3><p>${excerpt(b,words)}</p></div></button>
+    <div class="copy"><b>${b.group===1007?(b.seq===8?"结业汇总":"第 "+b.seq+" 章") : esc(b.k)}</b><h3>${esc(b.t)}</h3><p>${excerpt(b,words)}</p></div></button>
     <button class="flag" data-fav="${b.id}">${icon('bookmark')}</button>
-    <div class="foot"><span>${b.p?'PDF':'WEB'}</span><span>约 ${Math.max(1,Math.ceil(b.n/420))} 分钟</span>
+    <div class="foot"><span>${b.date?'POST':b.p?'PDF':'WEB'}</span><span>${b.date||('约 '+Math.max(1,Math.ceil(b.n/420))+' 分钟')}</span>
     <button data-read="${b.id}">阅读 ${icon('arrow')}</button></div></div>`;
 }
 function paginate(pages){
@@ -139,6 +140,7 @@ function render(){
     case 'long':items.sort((a,b)=>b.n-a.n);break;
     case 'short':items.sort((a,b)=>a.n-b.n);break;
     default:if(q)items.sort((a,b)=>score(b)-score(a));
+      else if(mode==='all'&&group&&items[0]?.seq)items.sort((a,b)=>a.seq-b.seq);
   }
   document.querySelectorAll('[data-mode]').forEach(el=>mark(el,mode===el.dataset.mode));
   $('sort').options[0].textContent=q?'相关程度':mode==='recent'?'最近阅读':'馆藏顺序';
@@ -150,7 +152,7 @@ function render(){
   });
   directory(q);
   $('label').textContent=q?'检索结果':mode!=='all'?modes[mode]:group?'书目':floor?'本层书目':'全部书目';
-  $('count').textContent=items.length+' 本';
+  $('count').textContent=items.length+(floor===10?' 篇':floor?' 本':' 项');
   $('status').innerHTML=[q?'“'+esc(q)+'”':'',mode!=='all'&&q?modes[mode]:'',
     q&&!index?(index===false?'当前仅检索书目':'正在检索正文…'):'',
     q?'<button data-clear>清除搜索</button>':'',
@@ -171,7 +173,7 @@ function folderCard(c,g=0){
   const n=catalog.filter(b=>g?b.group===g:b.c===c).length;
   const label=g?groupNames.get(g):floors[c];
   const sub=groups.filter(id=>Math.floor(id/100)===c).length;
-  const desc=(g?'':sub+' 个文件夹　·　')+n+' 本';
+  const desc=(g?'':sub+' 个文件夹　·　')+n+(c===10?' 篇':' 本');
   return `<button class="folder" style="--tone:${tones[c]};--ink:${inks[c]}" ${g?'data-group="'+g+'"':'data-open="'+c+'"'}>
     <svg viewBox="0 0 80 65" aria-hidden="true">
       <path d="M4 56V6h27l7 7h37v43Z" fill="var(--ink)" stroke="var(--tone)"/>
@@ -293,7 +295,7 @@ async function show(b){
     if(!article)throw new Error();
     if(current!==b)return;
     paper.innerHTML=`<div class="inner"><div class="kicker">${floors[b.c]}　◆　${esc(b.k)}</div>
-      <h1>${esc(b.t)}</h1><div class="memo">${b.folder}　·　约 ${b.n.toLocaleString('zh-CN')} 字</div></div>`;
+      <h1>${esc(b.t)}</h1><div class="memo">${b.folder}　·　${b.date||('约 '+b.n.toLocaleString('zh-CN')+' 字')}</div></div>`;
     const content=paper.firstElementChild;
     const headings=[...article.querySelectorAll('h2')];
     if(headings.length>=3){
@@ -308,11 +310,12 @@ async function show(b){
       content.append(toc);
     }
     content.append(article);
-    const vol=volumes.indexOf(b.id);
+    const series=b.seq?catalog.filter(x=>x.group===b.group).sort((a,b)=>a.seq-b.seq).map(x=>x.id):volumes;
+    const vol=series.indexOf(b.id);
     if(vol>=0){
       for(const dir of [-1,1]){
-        const other=bookById.get(volumes[vol+dir]);
-        if(other)content.insertAdjacentHTML('beforeend',`<button class="next" data-read="${other.id}">${dir===1?'下一卷　':'上一卷　'}${esc(other.t)}</button>`);
+        const other=bookById.get(series[vol+dir]);
+        if(other)content.insertAdjacentHTML('beforeend',`<button class="next" data-read="${other.id}">${b.seq?(dir===1?'下一篇　':'上一篇　'):dir===1?'下一卷　':'上一卷　'}${esc(other.t)}</button>`);
       }
     }
     updateProgress();
