@@ -114,7 +114,7 @@ function card(b,words){
     <button class="book" data-read="${b.id}" title="${esc(b.t)}">${cover(b)}
     <div class="copy"><b>${b.group===1007?(b.seq===8?"结业汇总":"第 "+b.seq+" 章") : esc(b.k)}</b><h3>${esc(b.t)}</h3><p>${excerpt(b,words)}</p></div></button>
     <button class="flag" data-fav="${b.id}">${icon('bookmark')}</button>
-    <div class="foot"><span>${b.date?'POST':b.p?'PDF':'WEB'}</span><span>${b.date||('约 '+Math.max(1,Math.ceil(b.n/420))+' 分钟')}</span>
+    ${window.progressMark?.(b)||""}<div class="foot"><span>${b.date?'POST':b.p?'PDF':'WEB'}</span><span>${b.date||('约 '+Math.max(1,Math.ceil(b.n/420))+' 分钟')}</span>
     <button data-read="${b.id}">阅读 ${icon('arrow')}</button></div></div>`;
 }
 function paginate(pages){
@@ -130,6 +130,7 @@ function paginate(pages){
   $('pages').innerHTML=links+btn(page+1,'›',page===pages);
 }
 function render(){
+  window.hallRefresh?.();
   const q=$('query').value.trim(),words=q?normalize(q).split(/\s+/):[];
   const initial=mode==='all'?catalog:prefs[mode].map(id=>bookById.get(id));
   const hit=initial.filter(b=>words.every(w=>meta(b).includes(w)||index?.[b.id]?.includes(w)));
@@ -226,7 +227,7 @@ $('search').onsubmit=e=>{e.preventDefault();$('query').blur();loadIndex();refres
 $('sort').onchange=refresh;
 $('grid').onclick=$('list').onclick=e=>{prefs.rows=e.currentTarget.id==='list';persist();render();};
 document.addEventListener('keydown',e=>{
-  if($('info').open||$('reader').open||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='/'&&document.activeElement!==$('query')){e.preventDefault();$('query').focus();$('query').select();}
 });
 function toggle(id){
@@ -248,7 +249,7 @@ document.addEventListener('click',e=>{
   else if(d.group){selectDirectory(Math.floor(+d.group/100),+d.group);return;}
   else if(d.floor||d.open||d.up){selectDirectory(+(d.floor||d.open||d.up));return;}
   else if('clear' in d)$('query').value='';
-  else if('forget' in d){prefs.recent=[];persist();}
+  else if('forget' in d){prefs.recent=[];prefs.places={};prefs.read=[];persist();}
   else return;
   refresh();
   if(d.mode||$('library').getBoundingClientRect().top<0)goTop();
@@ -257,6 +258,7 @@ document.addEventListener('click',e=>{
 const reader=$('reader'),paper=$('paper');
 let current=null;
 function updateProgress(){
+  if(current?.p)return;
   const range=paper.scrollHeight-paper.clientHeight;
   reader.style.setProperty('--prog',(current?.p?0:range>0?paper.scrollTop/range*100:100)+'%');
 }
@@ -267,6 +269,7 @@ function appearance(){
   updateProgress();
 }
 async function show(b){
+  window.keepPlace?.();window.onReading?.(b);
   current=b;
   prefs.recent=[b.id,...prefs.recent.filter(id=>id!==b.id)];
   persist();
@@ -284,6 +287,7 @@ async function show(b){
   paper.focus({preventScroll:true});
   appearance();
   if(b.p){
+    if(window.viewPDF){window.viewPDF(b,url);return;}
     paper.innerHTML=`<div class="pdf"><a href="${url}" target="_blank" rel="noopener">在新标签页打开 PDF ↗</a>
       <iframe title="${esc(b.t)}" src="${url}"></iframe></div>`;
     return;
@@ -318,7 +322,7 @@ async function show(b){
         if(other)content.insertAdjacentHTML('beforeend',`<button class="next" data-read="${other.id}">${b.seq?(dir===1?'下一篇　':'上一篇　'):dir===1?'下一卷　':'上一卷　'}${esc(other.t)}</button>`);
       }
     }
-    updateProgress();
+    window.restorePlace?.(b);updateProgress();
   }catch{
     if(current===b)paper.innerHTML=`<div class="inner">暂时无法加载正文。<a class="next" href="${url}" target="_blank" rel="noopener">直接打开文档 ↗</a></div>`;
   }
@@ -327,9 +331,9 @@ function route(){
   const b=bookById.get(Number(location.hash.match(/^#book-(\d+)$/)?.[1]));
   if(b){show(b);return;}
   if(reader.open){
-    reader.close();current=null;paper.replaceChildren();
+    window.keepPlace?.();reader.close();current=null;paper.replaceChildren();
     document.title='海天的图书馆 · Library of Ruina';
-    if(mode==='recent'||mode==='saved')render();
+    render();
   }
   const match=location.hash.match(/^#(floor|folder)-(\d+)$/);
   const id=Number(match?.[2]);
@@ -361,5 +365,3 @@ $('smaller').onclick=$('bigger').onclick=e=>{
 $('about').onclick=()=>$('info').showModal();
 $('dismiss').onclick=()=>$('info').close();
 window.addEventListener('hashchange',route);
-render();
-route();

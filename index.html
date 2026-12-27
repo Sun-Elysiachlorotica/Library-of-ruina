@@ -6,28 +6,30 @@
 <meta name="description" content="海天的个人数字图书馆。按十个楼层浏览工程实验、科技产业研究、经济金融、人文、小说与随笔，检索正文，在线阅读。">
 <title>海天的图书馆 · Library of Ruina</title>
 <link rel="icon" href="assets/mark.svg"><link rel="preload" href="assets/archive.webp" as="image">
-<link rel="stylesheet" href="style.css?v=journal1">
-<script defer src="catalog.js?v=journal1"></script><script defer src="app.js?v=journal1"></script>
-</head>
+<link rel="stylesheet" href="style.css?v=atelier2">
+<script defer src="catalog.js?v=atelier2"></script><script defer src="app.js?v=atelier2"></script>
+<link rel="stylesheet" href="hall.css?v=2">
+<script defer src="hall.js?v=2"></script></head>
 <body>
 <header><div class="wrap top">
 <a class="brand" href="./" aria-label="返回图书馆首页"><img src="assets/mark.svg" width="44" height="48" alt=""><span>海天藏书阁<small>LIBRARY OF RUINA</small></span></a>
 <nav id="nav" aria-label="个人馆藏"><button data-mode="all" class="active"><i data-i="shelf"></i>全部馆藏</button><button data-mode="saved"><i data-i="bookmark"></i>我的收藏</button><button data-mode="recent"><i data-i="history"></i>阅读记录</button></nav>
 <a href="https://github.com/Sun-Elysiachlorotica" class="git" target="_blank" rel="noopener" aria-label="海天的 GitHub 个人主页"><i data-i="github"></i>GitHub<i data-i="external"></i></a>
 </div></header>
-<main>
+<div id="paths"></div><main>
 <section class="hero"><div class="wrap">
 <div class="overline"><b>✦</b> LIBRARY OF RUINA <em></em></div>
 <h1>海天的图书馆</h1>
 <p>愿你在此，找到属于你的那本书。</p>
 <form role="search" id="search"><i data-i="search"></i><input aria-label="搜索馆藏" type="search" autocomplete="off" placeholder="搜索书名、主题或正文…" id="query"><button type="button" id="reset" hidden aria-label="清除搜索"><i data-i="x"></i></button><kbd>/</kbd><button type="submit" id="find">检索</button></form>
 </div><div class="ornament"><span>✦</span></div></section>
+<section id="hall" class="wrap"></section>
 <section class="wrap library" id="library">
 <aside><h2 class="sectionTitle"><i data-i="tower"></i>楼层索引</h2>
 <div id="floors"></div>
 </aside>
 <div class="core" id="core">
-<div id="trail" aria-label="当前位置"></div>
+<div id="panorama"></div><div id="trail" aria-label="当前位置"></div>
 <section id="directory" aria-label="文件夹">
 <div class="dirHead"><h2 class="sectionTitle"><i data-i="folder"></i><span id="dirTitle">馆藏目录</span></h2><button id="toBooks">浏览书目 ↓</button></div>
 <div id="folders"></div></section>
@@ -41,6 +43,10 @@
 <div id="results"></div><div id="pages" aria-label="分页"></div>
 </div></section>
 </main>
+<p class="epitaph">此处所藏，皆是一个普通人试图理解世界时，留下的些许痕迹。<small>—— 馆长 · 海天</small></p>
+<div id="pet"></div>
+<dialog id="desk" aria-labelledby="deskTitle"></dialog>
+<dialog id="gate" aria-label="图书馆邀请函"></dialog>
 <footer><div class="wrap"><span>海天藏书阁 · 个人学习与创作档案</span><a href="https://github.com/Sun-Elysiachlorotica" target="_blank" rel="noopener">@Sun-Elysiachlorotica ↗</a><button id="about">关于本馆</button><a href="#top" id="toTop" aria-label="回到页首">回到页首 ↑</a></div></footer>
 <dialog id="reader" aria-label="阅读馆藏"><div class="readerBar"><button id="back"><i data-i="back"></i>返回</button><strong id="rTitle"></strong><button id="theme" title="切换纸张颜色" aria-label="切换纸张颜色"><i data-i="sun"></i></button><button id="smaller" aria-label="缩小字号">A−</button><button id="bigger" aria-label="放大字号">A+</button><button id="save" aria-label="收藏"></button><a id="download" download><i data-i="download"></i><span>下载</span></a></div>
 <div class="progress"></div><div id="paper" tabindex="0"></div></dialog>
