@@ -1,0 +1,62 @@
+#pet .callEly,.elyEntry button,.leaveFocus,.elyNotice{padding:6px 10px;background:#21171b;color:#ffd9b1;border:1px solid #bc945d;box-shadow:inset 0 0 0 2px #100f11,0 3px 12px #0007;font:14px var(--serif)}
+#pet .callEly{width:100%;padding:4px 0;display:block;letter-spacing:1px}
+#hush{z-index:2}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #hello:not(:active) img{animation:elyIdle 5s ease-in-out infinite}}
+@keyframes elyIdle{50%{transform:translateY(-3px)}}
+.elyEntry{display:flex;gap:10px;margin-top:20px}
+.readEly{color:#fcbacc}
+.leaveFocus,#reader.focused .readerBar{display:none}
+#reader.focused{width:100vw;height:100dvh;max-width:none;max-height:none;border:none}
+.focused .leaveFocus{display:block;position:absolute;right:14px;bottom:14px;opacity:.75}
+.elyNotice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:80vw;z-index:10;pointer-events:none;padding:12px 16px}
+#ely{width:min(580px,96vw);height:min(735px,93dvh);max-height:96dvh;background:radial-gradient(ellipse at top right,#382327,transparent 70%),#151315;color:#eadac4;box-shadow:0 20px 90px #000c,inset 0 0 0 3px #141114,inset 0 0 0 4px #8a6745;font:15px/1.65 var(--serif);overflow:hidden}
+#ely[open]{display:flex;flex-direction:column;padding:5px}
+#ely::backdrop{background:#06050899;backdrop-filter:blur(4px)}
+#ely header{display:flex;align-items:center;gap:14px;padding:0 14px;min-height:96px;background:linear-gradient(90deg,#361f31c9,#171018cc 50%,#100e11a8),url(assets/archive.webp) center 47%/cover}
+#ely header img{width:82px;height:92px;object-fit:contain;align-self:end;filter:drop-shadow(0 0 12px #f6a6c43d)}
+#ely header strong{display:block;font-size:24px;color:#ffdfad;letter-spacing:4px}
+#ely header small{letter-spacing:2px;font:11px Georgia,serif;color:#edbb7c}
+#ely header span{margin-left:auto;text-align:right;color:#ffc2d7;font-size:14px}
+#ely header button{font-size:25px;width:32px}
+.elyTabs{display:flex;border-block:1px solid #ae8349;background:#130f10}
+.elyTabs button{flex:1;padding:10px 0;color:#dfbf89}
+#ely .goldKey,#ely button:hover,.elyEntry button:hover{background:linear-gradient(115deg,#b98951,#ffe1a2,#c79558);color:#20181a}
+#elyPage{padding:18px 24px 32px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#916b48 transparent;overflow-wrap:anywhere}
+#elyPage h3{margin:16px 0 10px;font-size:17px;color:#ffd797;letter-spacing:1px}
+#elyPage h3:first-child{margin-top:0}
+#elyPage h3:before{content:'◆';font-size:11px;margin-right:9px}
+#elyPage small{font-size:13px;color:#b9a58d}
+#elyPage p{margin:12px 0;line-height:1.85}
+#elyPage input:not([type=checkbox]),#elyPage textarea{display:block;min-width:0;width:100%;color:#fff0da;background:#0e0d10bb;border:1px solid #806347;padding:10px;font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;margin:4px 0;outline-color:#ffcb91;color-scheme:dark}
+#elyPage input[type=checkbox]{accent-color:#dbad73}
+#elyPage input[type=date]{width:auto}
+.elyPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.elyPair label{min-width:0}
+.elyRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:13px 0}
+#elyPage button:not(.linkBook){padding:6px 12px;border:1px solid #96734e;font-size:14px}
+#elyPage .linkBook:hover small{color:#362319}
+#elyPage .linkBook{width:100%}
+#elyPage .linkBook span{min-width:0}
+.elyRank,#ely details{padding:8px 2px;border-bottom:1px solid #cca77738;color:#ac9988}
+.elyRank span{float:right;font-size:13px}
+.elyRank.lit,#ely details{color:#ffcf99}
+#ely summary{cursor:pointer}
+#ely .excerpt{white-space:pre-wrap;overflow-wrap:anywhere;color:#efdccc}
+.elyWatch{text-align:center;padding:18px;border:1px solid #886144;background:repeating-radial-gradient(circle at center,#c997531f 0 1px,transparent 1px 43px),#0d0c0e}
+.elyWatch b{display:block;font:54px/1.4 Georgia;color:#ffdb95;letter-spacing:4px}
+.elyBars{display:flex;justify-content:space-between;align-items:end;color:#bca385;font:12px Georgia}
+.elyBars i{display:block;width:16px;background:linear-gradient(#ffdc90,#916744);margin:0 auto 6px}
+@media(max-width:600px){
+ #ely header{gap:6px;padding:0 7px;min-height:76px}
+ #ely header img{width:60px;height:72px}
+ #ely header strong{font-size:19px}
+ #ely header small{font-size:9px}
+ #ely header span{font-size:12px}
+ #elyPage{padding:14px}
+ .elyTabs button{font-size:13px}
+ #elyPage button:not(.linkBook){padding:6px 8px;font-size:13px}
+ .elyRow{gap:5px}
+ .readerBar a span{display:none}
+ #reader .readerBar{gap:3px;padding:5px}
+ #reader .readerBar button{padding:0 5px}
+}

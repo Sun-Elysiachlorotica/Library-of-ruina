@@ -65,6 +65,7 @@ function openPanel(x){
  const pane=$('pane');
  const content={tower,special,settings,guest,host,time:timeline,draw:randomBook,new:()=>strip(dated.slice(0,6)),map:()=>'',1:elysia,2:novel,3:finance,4:engineering};
  pane.innerHTML=content[x]();desk.scrollTop=0;
+ if(['host','guest','settings'].includes(x))window.elyEntry?.(pane);
  if(x==='map')atlas(pane);
  if(x==='time')showYear(dated[0].date.slice(0,4));
  if(x==='3')review(0);
@@ -301,7 +302,8 @@ function guide(){
  $('hush').onclick=()=>{prefs.quiet=true;persist();pet.hidden=true;notify('可在设置里重新显示爱莉')};
  const hello=$('hello');
  hello.firstChild.draggable=false;hello.firstChild.onload=recallPet;
- hello.title='点击互动，拖动换位置';
+ hello.title='单击摸头，双击打开司书台，长按陪读，拖动停靠';
+ window.bindEly?.(hello);
  hello.onpointerdown=e=>{
    dragged=false;
    const x=e.clientX,y=e.clientY,left=pet.offsetLeft,top=pet.offsetTop;
@@ -313,13 +315,14 @@ function guide(){
    };
    hello.onlostpointercapture=()=>{
      hello.onpointermove=null;
-     if(dragged){prefs.petXY=[pet.offsetLeft/innerWidth,pet.offsetTop/innerHeight];persist();}
+     if(dragged){positionPet(pet.offsetLeft+pet.offsetWidth/2<innerWidth/2?7:innerWidth,pet.offsetTop);prefs.petXY=[pet.offsetLeft/innerWidth,pet.offsetTop/innerHeight];persist();}
    };
  };
  hello.onclick=e=>{
- if(dragged&&e.detail)return;
+ if((dragged||hello.held)&&e.detail)return;
  taps++;const hidden=taps%5===0;
  if(hidden){prefs.secret=true;persist()}
+ window.patEly?.(hidden);
  $('hello').firstChild.src='assets/'+(hidden?'kiss':taps%2?'cheer':'smile')+'.png';
  $('speech').hidden=false;
  $('speech').textContent=hidden?'找到了！你是粉色妖精的朋友啦 ♪':hour<6||hour>=23?'这么晚了，也要记得休息呀。':['今天，要拆开哪一封信呢？','小小的芯片里也有大大的世界。','抬头看一眼星空吧。','这么多齿轮，你都看懂了吗？','要和机械臂打个招呼吗？','遇到报错，也别忘了喝水。','一起看看这条产业链吧。','今天也要记得控制风险哦 ♪','旧书里会藏着谁的故事呢？','这次，又有什么样的故事在等着我们呢？','一起翻翻过去写的信吧。'][floor];
@@ -392,6 +395,7 @@ window.viewPDF=async(b,url)=>{
  async function pageAt(i){
  n=Math.max(1,Math.min(doc.numPages,i));
  const num=n;
+ sheet.extractText=null;
  $('prior').disabled=n===1;$('after').disabled=n===doc.numPages;
  $('jumpPage').value=n;$('pageNo').textContent='/ '+doc.numPages;
  const pg=await doc.getPage(n);
@@ -400,6 +404,7 @@ window.viewPDF=async(b,url)=>{
  await pg.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
  if(n!==num||!sheet.isConnected)return;
  sheet.replaceChildren(canvas);paper.scrollTop=0;
+ sheet.extractText=async()=>(await pg.getTextContent()).items.map(x=>x.str).join(' ');
  prefs.places[b.id]={page:n,ratio:n/doc.numPages};persist();
  reader.style.setProperty('--prog',100*n/doc.numPages+'%');
  }
