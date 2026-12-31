@@ -18,9 +18,18 @@ time{font:15px/2 monospace}article a{display:block;font-size:14px;margin-top:6px
 <p id="info">正在读取简讯…</p><nav aria-label="新闻类别"></nav><main aria-live="polite"></main>
 <script>
 const nav=document.querySelector('nav'),main=document.querySelector('main'),info=document.querySelector('#info')
-fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
+async function read(url){
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ const rows=await r.json()
+ if(!r.ok||!Array.isArray(rows)||!rows.length)throw Error()
+ return rows
+}
+async function refresh(){
+ const rows=await read('https://raw.githubusercontent.com/Sun-Elysiachlorotica/Library-of-ruina/main/news.json').catch(()=>read('news.json'))
+ const active=nav.querySelector('[aria-pressed=true]')?.textContent
+ nav.replaceChildren()
  const date=r=>new Date(Date.parse(r.time)+28800000).toISOString()
- info.textContent='最新收录 '+date(rows[0]).slice(0,10)+' · 北京时间 · 根据公开 RSS 标题编译，原文可能需订阅。'
+ info.textContent=(rows[0].checked?'最近检查 '+date({time:rows[0].checked}).slice(0,16).replace('T',' '):'备用快照 '+date(rows[0]).slice(0,10))+' · 北京时间 · 每小时抓取公开 RSS，标题含机器翻译，原文可能需订阅。'
  function show(category){
   main.replaceChildren()
   for(const b of nav.children)b.setAttribute('aria-pressed',b.textContent===category)
@@ -32,6 +41,11 @@ fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
    t.dateTime=r.time;t.textContent=date(r).slice(5,16).replace('T',' ')
    item.querySelector('span').textContent=r.category
    item.querySelector('div div').textContent=r.summary
+   if(r.title){
+    const original=document.createElement('p')
+    original.lang='en';original.textContent=r.title
+    a.before(original)
+   }
    if(new URL(r.url).protocol==='https:')a.href=r.url
    a.textContent=r.source+' ↗'
    main.append(item)
@@ -40,6 +54,8 @@ fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
  for(const c of ['全部',...new Set(rows.map(r=>r.category))]){
   const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);nav.append(b)
  }
- show('全部')
-}).catch(()=>info.textContent='简讯加载失败，请刷新重试。')
+ show(rows.some(r=>r.category===active)?active:'全部')
+}
+setInterval(()=>refresh().catch(()=>{}),3600000)
+refresh().catch(()=>info.textContent='简讯加载失败，请刷新重试。')
 </script></html>
