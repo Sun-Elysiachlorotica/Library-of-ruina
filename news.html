@@ -29,7 +29,7 @@ footer button{margin-left:auto}#health{margin:0 0 15px}#status{display:grid;grid
 details p{margin:5px 0}#meta{margin:16px 0 10px}
 @media(max-width:620px){article{display:block}nav{justify-content:space-between;gap:3px}nav button{font-size:14px}h1{font-size:30px}.title{gap:0}header{font-size:13px}section.row{gap:6px}#filters button{padding:3px 10px}h3{font-size:16px}}
 </style>
-<header><a href="./?v=brief1#directory">← 海天藏书阁</a><small>✦　WORLD BRIEF</small></header>
+<header><a href="./?v=brief2#directory">← 海天藏书阁</a><small>✦　WORLD BRIEF</small></header>
 <div class="title"><h1>时事简报</h1><small id="stamp">正在读取…</small></div>
 <details id="health"><summary id="healthLabel">新闻源状态</summary><div id="status"></div>
 公开标题经自动翻译，点击「原标题」核对。原文可能需要订阅。相似标题自动归组，重要标记依据关键词、官方来源与多家报道，仅供筛选。每日 21 点后按北京时间生成大事记，当日仍会补充。收藏、关注与阅读进度仅存于本浏览器。</details>
@@ -105,7 +105,7 @@ function article(r){
  add(a,'time',bj(r.time).slice(5,r.dateOnly?10:16))
  const box=add(a,'div','')
  if(r.important)add(box,'b','◆ 重要　')
- add(box,'span',r.category+(r.china&&r.category!=='中国'?' · 中国':'')+(r.machine?' · 机译':''))
+ add(box,'span',r.category+(r.china&&r.category!=='中国'?' · 中国':'')+(r.machine?' · 机译':r.originalOnly?' · 仅原文':''))
  if(!mode&&before.size&&!before.has(r.url))add(box,'b','　新')
  add(box,'h3',r.summary)
  const foot=add(box,'footer','')
@@ -114,7 +114,7 @@ function article(r){
   const link=add(foot,'a',x.source+(x.via?'（Google 新闻）':'')+' ↗')
   link.href=x.url;link.target='_blank';link.rel='noopener noreferrer'
  }
- if(r.title&&!r.dateOnly){
+ if(r.title&&!r.dateOnly&&!r.originalOnly){
   const d=add(foot,'details','');add(d,'summary','原标题')
   for(const x of [r,...(r.related||[])])add(d,'p',x.title)
  }

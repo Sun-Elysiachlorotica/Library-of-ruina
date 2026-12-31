@@ -53,7 +53,7 @@ def fetch(feed):
         state['ok']=bool(items)
         for link,title,d in sorted(items,key=lambda x:x[2],reverse=True):
             t=' '.join(html.unescape(title).split())
-            if 'Company Announcement' in t or re.search('Best High-Yield|^Opinion |^Form [0-9]',t):continue
+            if 'Business, Politics, Economy and Tech News' in t or 'charts - FT.com' in t or 'Company Announcement' in t or re.search('Best High-Yield|^Opinion |^Form [0-9]',t):continue
             if not 5<len(t)<250 or not now-timedelta(days=2)<d<=now+timedelta(minutes=5):continue
             c=cat
             for label,words in [('军事','military|missiles?|airstrikes?|war|army|troops|ceasefire|strikes on'),('科技','semiconductor|ai|artificial intelligence|chipmaker|nvidia'),('金融','stocks?|bonds?|yields?|treasuries|dollar|oil prices'),('经济','inflation|tariffs?|gdp|trade deal|economy|interest rates?')]:
@@ -82,7 +82,10 @@ def group(rs):
     out=[]
     for r in rs:
         r=r.copy()
+        if 'title' in r and re.search(r'\b(airstrikes?|drone strike|military|missiles?|troops|ceasefire|army|strikes on)\b',r['title'],re.I):r['category']='军事'
         other=next((o for o in out if similar(o.get('title'),r.get('title'))),None)
+        if not other:
+            other=next((o for o in out if o['summary']==r['summary'] and '公告' not in r['summary']),None)
         if other:
             other.setdefault('related',[]).append(r)
         else:out.append(r)
@@ -111,13 +114,13 @@ for batch,state in batches:
 pending=[r for r in fresh if 'summary' not in r]
 if pending:
     p=subprocess.run(['node','scripts/translate.mjs'],input=json.dumps([r['title'] for r in pending]),text=True,capture_output=True)
-    if p.returncode:print(p.stderr[-600:]);raise RuntimeError('Translation failed')
+    if p.returncode:print('::warning::Translation failed, retaining source titles');p.stdout=json.dumps(['']*len(pending))
     for r,s in zip(pending,json.loads(p.stdout),strict=True):
         if s and re.search('[一-龥]',s):
             r['summary']=s.replace('联邦储备局','美联储').replace('美联储局','美联储').replace('英维迪亚','英伟达').replace('唐纳德·特朗普','特朗普').strip()
             r['machine']=True
 for r in fresh:
-    if not r.get('summary'):continue
+    if not r.get('summary'):r.update(summary=r['title'],originalOnly=True)
     if 'summary' in r:days[day(r)]['items'].append(r)
 live=[]
 for dt,obj in days.items():
