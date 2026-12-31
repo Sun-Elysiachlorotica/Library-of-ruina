@@ -242,7 +242,7 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const d=button.dataset;
-  if('news' in d){location.href='news.html';return;}
+  if('news' in d){location.href='news.html?v=brief2';return;}
   if(d.read){openBook(+d.read);return;}
   if(d.fav){toggle(+d.fav);return;}
   if(d.page){page=+d.page;render();showBooks();return;}
