@@ -15,6 +15,7 @@ jobs:
         with:
           sparse-checkout: |
             scripts
+            briefs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,5 +29,6 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add news.json
+          git add news.json briefs/
           git diff --cached --quiet || (git commit -m 'Refresh public news feeds' && git pull --rebase && git push)
+
