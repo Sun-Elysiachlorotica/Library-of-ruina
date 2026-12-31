@@ -172,17 +172,17 @@ function render(){
 $('floors').innerHTML=floors.map((f,c)=>`<button class="floor" data-floor="${c}" style="--tone:${tones[c]}">${icon(c)}${f}<small></small></button>`).join('');
 function folderCard(c,g=0){
   const n=catalog.filter(b=>g?b.group===g:b.c===c).length;
-  const label=g?groupNames.get(g):floors[c];
+  const label=c===0?'时事简报':g?groupNames.get(g):floors[c];
   const sub=groups.filter(id=>Math.floor(id/100)===c).length;
-  const desc=(g?'':sub+' 个文件夹　·　')+n+(c===10?' 篇':' 本');
-  return `<button class="folder" style="--tone:${tones[c]};--ink:${inks[c]}" ${g?'data-group="'+g+'"':'data-open="'+c+'"'}>
+  const desc=c===0?'全球快讯　·　中文摘要':(g?'':sub+' 个文件夹　·　')+n+(c===10?' 篇':' 本');
+  return `<button class="folder" style="--tone:${tones[c||1]};--ink:${inks[c||1]}" ${c===0?'data-news':g?'data-group="'+g+'"':'data-open="'+c+'"'}>
     <svg viewBox="0 0 80 65" aria-hidden="true">
       <path d="M4 56V6h27l7 7h37v43Z" fill="var(--ink)" stroke="var(--tone)"/>
       <path d="M10 41V14h57v27" fill="#99815c"/><path d="M14 41V17h57v24" fill="#e4c797"/>
       <path d="M3 20h74l-4 40H7Z" fill="var(--ink)" stroke="var(--tone)"/>
       <path d="M3 20h74l-4 40H7Z" fill="#100e12" opacity=".47"/>
       <path d="M7 23h66l-3 34H10Z M40 22l19 18-19 18-19-18Z M13 40h8m38 0h8" fill="none" stroke="#efcd88" opacity=".85" stroke-width=".85"/>
-      <path transform="translate(30.4 30.4) scale(.8)" d="${icons[c]}" fill="none" stroke="#ffdf9b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path transform="translate(30.4 30.4) scale(.8)" d="${c===0?'M3 4h18v16H3z M6 8h12M6 12h5v5H6zM14 12h4M14 16h4':icons[c]}" fill="none" stroke="#ffdf9b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
     </svg>
     <span><strong>${label}</strong><small>${desc}</small></span><em>›</em>
   </button>`;
@@ -199,7 +199,7 @@ function directory(q){
   $('dirTitle').textContent=floor?'主题文件夹':'馆藏目录';
   $('folders').innerHTML=floor?
     groups.filter(g=>Math.floor(g/100)===floor).map(g=>folderCard(floor,g)).join(''):
-    floors.slice(1).map((_,i)=>folderCard(i+1)).join('');
+    folderCard(0)+floors.slice(1).map((_,i)=>folderCard(i+1)).join('');
 }
 function showBooks(){ $('bookBar').scrollIntoView({block:'start'}); }
 $('toBooks').onclick=showBooks;
@@ -242,6 +242,7 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const d=button.dataset;
+  if('news' in d){location.href='news.html';return;}
   if(d.read){openBook(+d.read);return;}
   if(d.fav){toggle(+d.fav);return;}
   if(d.page){page=+d.page;render();showBooks();return;}
