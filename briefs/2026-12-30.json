@@ -36,6 +36,26 @@
    "summary": "美国施压下，支撑古巴经济的军方商业体系正在瓦解"
   },
   {
+   "time": "2026-12-30T10:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews",
+   "title": "Trump’s Strike on Cuba Has Made It Harder to Negotiate the Deal He Wants",
+   "via": false,
+   "summary": "特朗普对古巴的袭击使他想达成的交易更难谈",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T10:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "军事",
+   "url": "https://www.wsj.com/world/elon-musk-superpower-ukraine-3e9fbe8a?mod=rss_worldnews",
+   "title": "How Elon Musk Became a One-Man Superpower in the Ukraine War",
+   "via": false,
+   "summary": "埃隆·马斯克成为俄乌战争中的超级英雄",
+   "machine": true
+  },
+  {
    "time": "2026-12-29T22:24:29+00:00",
    "source": "纽约时报",
    "category": "科技",
@@ -83,6 +103,8 @@
  "digest": [
   "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
   "https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews",
+  "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews",
+  "https://www.wsj.com/world/elon-musk-superpower-ukraine-3e9fbe8a?mod=rss_worldnews",
   "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
   "https://www.wsj.com/economy/global/new-bank-lending-to-eurozone-businesses-jumped-in-november-575ad6d8?mod=rss_worldnews",
   "https://www.wsj.com/world/americas/the-military-empire-behind-cubas-economy-is-unraveling-under-u-s-pressure-94d953fb?mod=rss_worldnews",
@@ -137,6 +159,32 @@
    "summary": "美国施压下，支撑古巴经济的军方商业体系正在瓦解",
    "china": false,
    "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T10:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews",
+   "title": "Trump’s Strike on Cuba Has Made It Harder to Negotiate the Deal He Wants",
+   "via": false,
+   "summary": "特朗普对古巴的袭击使他想达成的交易更难谈",
+   "machine": true,
+   "china": false,
+   "rank": 2,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T10:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "军事",
+   "url": "https://www.wsj.com/world/elon-musk-superpower-ukraine-3e9fbe8a?mod=rss_worldnews",
+   "title": "How Elon Musk Became a One-Man Superpower in the Ukraine War",
+   "via": false,
+   "summary": "埃隆·马斯克成为俄乌战争中的超级英雄",
+   "machine": true,
+   "china": false,
+   "rank": 2,
    "important": false
   },
   {
