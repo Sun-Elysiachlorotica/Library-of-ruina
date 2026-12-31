@@ -1,0 +1,94 @@
+{
+ "checked": "2027-01-01T02:20:14.941616+08:00",
+ "feeds": [
+  {
+   "name": "彭博社",
+   "category": "金融",
+   "via": false,
+   "ok": true,
+   "count": 20
+  },
+  {
+   "name": "华尔街日报",
+   "category": "国际",
+   "via": false,
+   "ok": true,
+   "count": 29
+  },
+  {
+   "name": "纽约时报",
+   "category": "国际",
+   "via": false,
+   "ok": true,
+   "count": 45
+  },
+  {
+   "name": "纽约时报",
+   "category": "科技",
+   "via": false,
+   "ok": true,
+   "count": 10
+  },
+  {
+   "name": "BBC",
+   "category": "国际",
+   "via": false,
+   "ok": true,
+   "count": 33
+  },
+  {
+   "name": "CNBC",
+   "category": "经济",
+   "via": false,
+   "ok": true,
+   "count": 30
+  },
+  {
+   "name": "美联储",
+   "category": "经济",
+   "via": false,
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "白宫",
+   "category": "国际",
+   "via": false,
+   "ok": false,
+   "count": 0
+  },
+  {
+   "name": "中国外交部",
+   "category": "中国",
+   "via": false,
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "路透社",
+   "category": "国际",
+   "via": true,
+   "ok": true,
+   "count": 100
+  },
+  {
+   "name": "金融时报",
+   "category": "经济",
+   "via": true,
+   "ok": true,
+   "count": 99
+  },
+  {
+   "name": "日经亚洲",
+   "category": "经济",
+   "via": true,
+   "ok": true,
+   "count": 22
+  }
+ ],
+ "dates": [
+  "2027-01-01",
+  "2026-12-31",
+  "2026-12-30"
+ ]
+}

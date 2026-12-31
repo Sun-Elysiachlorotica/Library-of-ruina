@@ -1,0 +1,144 @@
+{
+ "items": [
+  {
+   "time": "2026-12-30T10:17:27+00:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+   "summary": "报道追踪 Megaspeed 如何成为英伟达芯片流向中国的渠道。"
+  },
+  {
+   "time": "2026-12-29T22:24:29+00:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+   "summary": "据《纽约时报》报道，Meta 人工智能负责人在闭门会议上贬低人类，称人工智能将取代人类。"
+  },
+  {
+   "time": "2026-12-30T05:31:26+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "via": false,
+   "summary": "穆斯克、阿尔特曼、扎克伯格等在国会上证明关于A.I.安全",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T03:40:21+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
+   "title": "Judge Sets Next Steps in Elizabeth Holmes’s Attempt to Overturn Sentence",
+   "via": false,
+   "summary": "法官在伊丽莎白·霍姆斯试图推翻判决时设定下一步步骤",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T03:17:00+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+   "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
+   "via": false,
+   "summary": "谷歌说来自两个双子子星A. I. 模型的 攻击者偷盗代码",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T03:00:00+08:00",
+   "source": "美联储",
+   "category": "经济",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "via": false,
+   "summary": "根据《社区再投资法》条例,各机构发布年度资产规模阈值",
+   "machine": true
+  }
+ ],
+ "digest": [
+  "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+  "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+  "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+  "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+  "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
+  "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
+ ],
+ "events": [
+  {
+   "time": "2026-12-30T10:17:27+00:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+   "summary": "报道追踪 Megaspeed 如何成为英伟达芯片流向中国的渠道。",
+   "china": true,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-29T22:24:29+00:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+   "summary": "据《纽约时报》报道，Meta 人工智能负责人在闭门会议上贬低人类，称人工智能将取代人类。",
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T05:31:26+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "via": false,
+   "summary": "穆斯克、阿尔特曼、扎克伯格等在国会上证明关于A.I.安全",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T03:40:21+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
+   "title": "Judge Sets Next Steps in Elizabeth Holmes’s Attempt to Overturn Sentence",
+   "via": false,
+   "summary": "法官在伊丽莎白·霍姆斯试图推翻判决时设定下一步步骤",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T03:17:00+08:00",
+   "source": "纽约时报",
+   "category": "科技",
+   "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+   "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
+   "via": false,
+   "summary": "谷歌说来自两个双子子星A. I. 模型的 攻击者偷盗代码",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T03:00:00+08:00",
+   "source": "美联储",
+   "category": "经济",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "via": false,
+   "summary": "根据《社区再投资法》条例,各机构发布年度资产规模阈值",
+   "machine": true,
+   "china": false,
+   "rank": 3,
+   "important": true
+  }
+ ]
+}
