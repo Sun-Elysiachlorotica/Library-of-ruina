@@ -22,9 +22,14 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/news-model
-          key: news-onnx-v1
+          key: news-qwen-v1
       - run: |
-          npm install --no-save @huggingface/transformers@3.7.2
+          npm install --no-save node-llama-cpp@3.22.5
+          mkdir -p ~/.cache/news-model
+          FILE=~/.cache/news-model/qwen.gguf
+          if [ ! -s "$FILE" ]; then
+            curl -fsSL --retry 3 https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf -o "$FILE"
+          fi
           python scripts/news.py
       - run: |
           git config user.name 'github-actions[bot]'

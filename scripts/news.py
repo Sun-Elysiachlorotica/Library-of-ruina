@@ -21,9 +21,9 @@ feeds=[
 ('BBC','bbc.co.uk','国际','https://feeds.bbci.co.uk/news/world/rss.xml'),
 ('CNBC','cnbc.com','经济','https://www.cnbc.com/id/100003114/device/rss/rss.html'),
 ('美联储','federalreserve.gov','经济','https://www.federalreserve.gov/feeds/press_all.xml'),
-('白宫','whitehouse.gov','国际','https://www.whitehouse.gov/feed/'),
+
 ('中国外交部','mfa.gov.cn','中国','https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/')]
-for name,domain,cat in [('路透社','reuters.com','国际'),('金融时报','ft.com','经济'),('日经亚洲','asia.nikkei.com','经济')]:
+for name,domain,cat in [('白宫','whitehouse.gov','国际'),('路透社','reuters.com','国际'),('金融时报','ft.com','经济'),('日经亚洲','asia.nikkei.com','经济')]:
     feeds.append((name,domain,cat,'https://news.google.com/rss/search?q=site%3A'+domain+'+when%3A1d&hl=en-US&gl=US&ceid=US:en'))
 official={'美联储','白宫','中国外交部'}
 def host(link,domain):
@@ -53,6 +53,7 @@ def fetch(feed):
         state['ok']=bool(items)
         for link,title,d in sorted(items,key=lambda x:x[2],reverse=True):
             t=' '.join(html.unescape(title).split())
+            if 'Company Announcement' in t or re.search('Best High-Yield|^Opinion |^Form [0-9]',t):continue
             if not 5<len(t)<250 or not now-timedelta(days=2)<d<=now+timedelta(minutes=5):continue
             c=cat
             for label,words in [('军事','military|missiles?|airstrikes?|war|army|troops|ceasefire|strikes on'),('科技','semiconductor|ai|artificial intelligence|chipmaker|nvidia'),('金融','stocks?|bonds?|yields?|treasuries|dollar|oil prices'),('经济','inflation|tariffs?|gdp|trade deal|economy|interest rates?')]:
@@ -71,7 +72,7 @@ def score(r):
     r['china']=bool(re.search(r'\b(china|chinese|beijing|taiwan|hong kong)\b|中国|北京|台湾|香港',t,re.I))
     return 3*(r['source'] in official)+3*bool(re.search(r'ceasefire|declares|invasion|earthquake|interest rate|tariff|sanctions|central bank|election|missile|停火|利率|制裁|空袭|地震|关税|导弹|大选',t,re.I))+2*bool(re.search(r'\b(trump|fed|war|nato|opec|gdp|inflation|strikes)\b|特朗普|战争',t,re.I))+min(3,len(r.get('related',[])))*2
 def similar(a,b):
-    if not a or not b:return False
+    if not a or not b or 'Company Announcement' in a:return False
     def words(t):return re.findall('[a-z0-9]+',t.lower())
     x,y=words(a),words(b)
     if re.findall(r'\d+',a)!=re.findall(r'\d+',b):return False
@@ -112,10 +113,11 @@ if pending:
     p=subprocess.run(['node','scripts/translate.mjs'],input=json.dumps([r['title'] for r in pending]),text=True,capture_output=True)
     if p.returncode:print(p.stderr[-600:]);raise RuntimeError('Translation failed')
     for r,s in zip(pending,json.loads(p.stdout),strict=True):
-        if re.search('[一-龥]',s):
+        if s and re.search('[一-龥]',s):
             r['summary']=s.replace('联邦储备局','美联储').replace('美联储局','美联储').replace('英维迪亚','英伟达').replace('唐纳德·特朗普','特朗普').strip()
             r['machine']=True
 for r in fresh:
+    if not r.get('summary'):continue
     if 'summary' in r:days[day(r)]['items'].append(r)
 live=[]
 for dt,obj in days.items():
