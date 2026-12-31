@@ -9,6 +9,36 @@
    "summary": "报道追踪 Megaspeed 如何成为英伟达芯片流向中国的渠道。"
   },
   {
+   "time": "2026-12-30T18:06:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/economy/global/new-bank-lending-to-eurozone-businesses-jumped-in-november-575ad6d8?mod=rss_worldnews",
+   "title": "New Bank Lending to Eurozone Businesses Jumped in November",
+   "via": false,
+   "summary": "欧元区企业贷款在十一月大幅增加",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T16:46:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews",
+   "title": "Kim Rebukes U.S. for Strike on Cuba but Praises Trump",
+   "via": false,
+   "summary": "对古巴的打击：朝鲜驳斥，特朗普获赞",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T11:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "军事",
+   "url": "https://www.wsj.com/world/americas/the-military-empire-behind-cubas-economy-is-unraveling-under-u-s-pressure-94d953fb?mod=rss_worldnews",
+   "title": "The Military Empire Behind Cuba’s Economy Is Unraveling Under U.S. Pressure",
+   "via": false,
+   "summary": "美国压力下，古巴经济军事帝国解体",
+   "machine": true
+  },
+  {
    "time": "2026-12-29T22:24:29+00:00",
    "source": "纽约时报",
    "category": "科技",
@@ -55,7 +85,10 @@
  ],
  "digest": [
   "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+  "https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews",
   "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+  "https://www.wsj.com/economy/global/new-bank-lending-to-eurozone-businesses-jumped-in-november-575ad6d8?mod=rss_worldnews",
+  "https://www.wsj.com/world/americas/the-military-empire-behind-cubas-economy-is-unraveling-under-u-s-pressure-94d953fb?mod=rss_worldnews",
   "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
   "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
   "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
@@ -70,6 +103,45 @@
    "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
    "summary": "报道追踪 Megaspeed 如何成为英伟达芯片流向中国的渠道。",
    "china": true,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T18:06:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/economy/global/new-bank-lending-to-eurozone-businesses-jumped-in-november-575ad6d8?mod=rss_worldnews",
+   "title": "New Bank Lending to Eurozone Businesses Jumped in November",
+   "via": false,
+   "summary": "欧元区企业贷款在十一月大幅增加",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T16:46:00+08:00",
+   "source": "华尔街日报",
+   "category": "国际",
+   "url": "https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews",
+   "title": "Kim Rebukes U.S. for Strike on Cuba but Praises Trump",
+   "via": false,
+   "summary": "对古巴的打击：朝鲜驳斥，特朗普获赞",
+   "machine": true,
+   "china": false,
+   "rank": 2,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T11:00:00+08:00",
+   "source": "华尔街日报",
+   "category": "军事",
+   "url": "https://www.wsj.com/world/americas/the-military-empire-behind-cubas-economy-is-unraveling-under-u-s-pressure-94d953fb?mod=rss_worldnews",
+   "title": "The Military Empire Behind Cuba’s Economy Is Unraveling Under U.S. Pressure",
+   "via": false,
+   "summary": "美国压力下，古巴经济军事帝国解体",
+   "machine": true,
+   "china": false,
    "rank": 0,
    "important": false
   },
@@ -91,8 +163,7 @@
    "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
    "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
    "via": false,
-   "summary": "穆斯克、阿尔特曼、扎克伯格等在国会上证明关于A.I.安全",
-   "machine": true,
+   "summary": "马斯克、奥尔特曼、扎克伯格等人将就人工智能安全问题在美国国会作证",
    "china": false,
    "rank": 0,
    "important": false
@@ -104,8 +175,7 @@
    "url": "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
    "title": "Judge Sets Next Steps in Elizabeth Holmes’s Attempt to Overturn Sentence",
    "via": false,
-   "summary": "法官在伊丽莎白·霍姆斯试图推翻判决时设定下一步步骤",
-   "machine": true,
+   "summary": "法官就伊丽莎白·霍姆斯申请推翻判决确定下一步程序",
    "china": false,
    "rank": 0,
    "important": false
@@ -117,8 +187,7 @@
    "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
    "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
    "via": false,
-   "summary": "谷歌说来自两个双子子星A. I. 模型的 攻击者偷盗代码",
-   "machine": true,
+   "summary": "谷歌称攻击者窃取了两款 Gemini 人工智能模型的代码",
    "china": false,
    "rank": 0,
    "important": false
@@ -130,8 +199,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
    "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
    "via": false,
-   "summary": "根据《社区再投资法》条例,各机构发布年度资产规模阈值",
-   "machine": true,
+   "summary": "美国监管机构公布《社区再投资法》年度资产规模门槛",
    "china": false,
    "rank": 3,
    "important": true
