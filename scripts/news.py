@@ -46,18 +46,13 @@ for batch in batches:
             seen.add(key)
             fresh.append(r)
 if fresh:
-    from transformers import MarianMTModel, MarianTokenizer
-    model='Helsinki-NLP/opus-mt-en-zh'
-    tok=MarianTokenizer.from_pretrained(model)
-    mt=MarianMTModel.from_pretrained(model)
-    for i in range(0,len(fresh),6):
-        chunk=fresh[i:i+6]
-        inputs=tok([r['title'] for r in chunk],return_tensors='pt',padding=True)
-        out=mt.generate(**inputs,max_new_tokens=100,num_beams=3)
-        for r,s in zip(chunk,tok.batch_decode(out,skip_special_tokens=True)):
-            if re.search('[一-龥]',s):
-                r['summary']=s.strip()
-                rows.append(r)
+    import subprocess
+    out=subprocess.run(['node','scripts/translate.mjs'],input=json.dumps([r['title'] for r in fresh]),text=True,stdout=subprocess.PIPE,check=True)
+    for r,s in zip(fresh,json.loads(out.stdout)):
+        if re.search('[一-龥]',s):
+            r['summary']=s.strip()
+            rows.append(r)
+    if not any('summary' in r for r in fresh): raise RuntimeError('No translations')
 rows.sort(key=lambda r:datetime.fromisoformat(r['time']),reverse=True)
 rows=rows[:80]
 rows[0]['checked']=now.isoformat()
