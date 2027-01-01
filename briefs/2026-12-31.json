@@ -518,6 +518,16 @@
    "summary": "美国打击古巴后，万斯和鲁比奥在备战 2028 年大选时面临两难。"
   },
   {
+   "time": "2026-12-31T10:57:41+08:00",
+   "source": "白宫",
+   "category": "国际",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWWlRV3hicWkxQnliMVJrclAwTGtZRWFBZjgwU3Z4ZjcteGtSQkZPQlRoR3RON2JvVUdNS1NCMjMwZ3I5U2hwY2dXOTU5WklrckdGSnNlNEFpRFJnVTFBWWFFbnB6d0JVLXFzUlVJVUs0dDEyRFFoRXliQXBaakM0QXdmclR2UUdJZ3lN?oc=5",
+   "title": "Annex A. Effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01",
+   "via": true,
+   "summary": "Annex A. Effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01",
+   "originalOnly": true
+  },
+  {
    "time": "2026-12-31T02:43:03+00:00",
    "source": "纽约时报",
    "category": "科技",
@@ -1597,6 +1607,19 @@
    "url": "https://www.wsj.com/world/vance-and-rubio-are-navigating-a-2028-tightrope-after-u-s-strike-on-cuba-67baf742?mod=rss_worldnews",
    "title": "Vance and Rubio Are Navigating a 2028 Tightrope After U.S. Strike on Cuba",
    "summary": "美国打击古巴后，万斯和鲁比奥在备战 2028 年大选时面临两难。",
+   "china": false,
+   "rank": 3,
+   "important": true
+  },
+  {
+   "time": "2026-12-31T10:57:41+08:00",
+   "source": "白宫",
+   "category": "国际",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWWlRV3hicWkxQnliMVJrclAwTGtZRWFBZjgwU3Z4ZjcteGtSQkZPQlRoR3RON2JvVUdNS1NCMjMwZ3I5U2hwY2dXOTU5WklrckdGSnNlNEFpRFJnVTFBWWFFbnB6d0JVLXFzUlVJVUs0dDEyRFFoRXliQXBaakM0QXdmclR2UUdJZ3lN?oc=5",
+   "title": "Annex A. Effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01",
+   "via": true,
+   "summary": "Annex A. Effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01",
+   "originalOnly": true,
    "china": false,
    "rank": 3,
    "important": true
