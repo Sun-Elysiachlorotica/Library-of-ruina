@@ -749,6 +749,16 @@
    "machine": true
   },
   {
+   "time": "2026-12-31T03:59:03+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: On the ground in Cuba after US strikes",
+   "via": false,
+   "summary": "美国轰炸后的古巴现场直播",
+   "machine": true
+  },
+  {
    "time": "2026-12-31T03:47:49+08:00",
    "source": "CNBC",
    "category": "经济",
@@ -766,6 +776,16 @@
    "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
    "via": false,
    "summary": "美联储官员预计未来将有更多加息，部分官员表示可能采取更大幅度的加息",
+   "machine": true
+  },
+  {
+   "time": "2026-12-31T03:17:46+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&at_campaign=rss",
+   "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+   "via": false,
+   "summary": "鲨咬俱乐部：你希望永远不要加入的幸存者群体",
    "machine": true
   },
   {
@@ -849,6 +869,16 @@
    "title": "Philomena Lee, Who Helped Drive a Reckoning Over Ireland’s Forced Adoptions, Dies at 93",
    "via": false,
    "summary": "爱尔兰收养驱逐运动倡导者菲利莫娜·李去世，享年93",
+   "machine": true
+  },
+  {
+   "time": "2026-12-31T00:02:34+08:00",
+   "source": "CNBC",
+   "category": "经济",
+   "url": "https://www.cnbc.com/2026/12/30/2027-commercial-real-estate-outlook-for-investors.html",
+   "title": "Where investors see opportunity in commercial real estate in 2027",
+   "via": false,
+   "summary": "2027年投资者在商业地产中看到的机会",
    "machine": true
   },
   {
@@ -1878,6 +1908,19 @@
    "important": true
   },
   {
+   "time": "2026-12-31T03:59:03+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: On the ground in Cuba after US strikes",
+   "via": false,
+   "summary": "美国轰炸后的古巴现场直播",
+   "machine": true,
+   "china": false,
+   "rank": 2,
+   "important": false
+  },
+  {
    "time": "2026-12-31T03:47:49+08:00",
    "source": "CNBC",
    "category": "经济",
@@ -1901,6 +1944,19 @@
    "machine": true,
    "china": false,
    "rank": 2,
+   "important": false
+  },
+  {
+   "time": "2026-12-31T03:17:46+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&at_campaign=rss",
+   "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+   "via": false,
+   "summary": "鲨咬俱乐部：你希望永远不要加入的幸存者群体",
+   "machine": true,
+   "china": false,
+   "rank": 0,
    "important": false
   },
   {
@@ -2008,6 +2064,19 @@
    "title": "Philomena Lee, Who Helped Drive a Reckoning Over Ireland’s Forced Adoptions, Dies at 93",
    "via": false,
    "summary": "爱尔兰收养驱逐运动倡导者菲利莫娜·李去世，享年93",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-31T00:02:34+08:00",
+   "source": "CNBC",
+   "category": "经济",
+   "url": "https://www.cnbc.com/2026/12/30/2027-commercial-real-estate-outlook-for-investors.html",
+   "title": "Where investors see opportunity in commercial real estate in 2027",
+   "via": false,
+   "summary": "2027年投资者在商业地产中看到的机会",
    "machine": true,
    "china": false,
    "rank": 0,
