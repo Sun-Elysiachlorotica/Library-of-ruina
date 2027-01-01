@@ -1,6 +1,26 @@
 {
  "items": [
   {
+   "time": "2026-12-30T21:42:03+08:00",
+   "source": "纽约时报",
+   "category": "国际",
+   "url": "https://www.nytimes.com/2026/12/30/world/australia/kailum-graves-writer-ai.html",
+   "title": "Award-Winning Australian Writer Denies Using A.I.",
+   "via": false,
+   "summary": "澳大利亚获奖作家否认使用人工智能",
+   "machine": true
+  },
+  {
+   "time": "2026-12-30T21:33:52+08:00",
+   "source": "纽约时报",
+   "category": "军事",
+   "url": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "via": false,
+   "summary": "古巴军队燃料短缺，装备老旧",
+   "machine": true
+  },
+  {
    "time": "2026-12-30T10:17:27+00:00",
    "source": "纽约时报",
    "category": "科技",
@@ -105,15 +125,42 @@
   "https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews",
   "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews",
   "https://www.wsj.com/world/elon-musk-superpower-ukraine-3e9fbe8a?mod=rss_worldnews",
+  "https://www.nytimes.com/2026/12/30/world/australia/kailum-graves-writer-ai.html",
+  "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
   "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
   "https://www.wsj.com/economy/global/new-bank-lending-to-eurozone-businesses-jumped-in-november-575ad6d8?mod=rss_worldnews",
   "https://www.wsj.com/world/americas/the-military-empire-behind-cubas-economy-is-unraveling-under-u-s-pressure-94d953fb?mod=rss_worldnews",
   "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
   "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-  "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
-  "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
+  "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html"
  ],
  "events": [
+  {
+   "time": "2026-12-30T21:42:03+08:00",
+   "source": "纽约时报",
+   "category": "国际",
+   "url": "https://www.nytimes.com/2026/12/30/world/australia/kailum-graves-writer-ai.html",
+   "title": "Award-Winning Australian Writer Denies Using A.I.",
+   "via": false,
+   "summary": "澳大利亚获奖作家否认使用人工智能",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2026-12-30T21:33:52+08:00",
+   "source": "纽约时报",
+   "category": "军事",
+   "url": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "via": false,
+   "summary": "古巴军队燃料短缺，装备老旧",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
   {
    "time": "2026-12-30T10:17:27+00:00",
    "source": "纽约时报",
