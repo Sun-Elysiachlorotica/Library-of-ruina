@@ -11,6 +11,16 @@
    "machine": true
   },
   {
+   "time": "2027-01-01T23:21:46+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+   "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+   "via": false,
+   "summary": "一年前，瑞士滑雪胜地悲剧：每一步都是胜利",
+   "machine": true
+  },
+  {
    "time": "2027-01-01T23:16:47+08:00",
    "source": "彭博社",
    "category": "金融",
@@ -38,6 +48,16 @@
    "title": "MBA blog",
    "via": true,
    "summary": "MBA博客",
+   "machine": true
+  },
+  {
+   "time": "2027-01-01T22:39:55+08:00",
+   "source": "BBC",
+   "category": "军事",
+   "url": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
+   "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+   "via": false,
+   "summary": "2027年，俄罗斯人对战争的希望和恐惧",
    "machine": true
   },
   {
@@ -1583,6 +1603,19 @@
    "important": false
   },
   {
+   "time": "2027-01-01T23:21:46+08:00",
+   "source": "BBC",
+   "category": "国际",
+   "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+   "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+   "via": false,
+   "summary": "一年前，瑞士滑雪胜地悲剧：每一步都是胜利",
+   "machine": true,
+   "china": false,
+   "rank": 0,
+   "important": false
+  },
+  {
    "time": "2027-01-01T23:16:47+08:00",
    "source": "彭博社",
    "category": "金融",
@@ -1619,6 +1652,19 @@
    "machine": true,
    "china": false,
    "rank": 0,
+   "important": false
+  },
+  {
+   "time": "2027-01-01T22:39:55+08:00",
+   "source": "BBC",
+   "category": "军事",
+   "url": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
+   "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+   "via": false,
+   "summary": "2027年，俄罗斯人对战争的希望和恐惧",
+   "machine": true,
+   "china": false,
+   "rank": 2,
    "important": false
   },
   {
